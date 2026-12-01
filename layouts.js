@@ -1480,51 +1480,51 @@ function strokes(text, layout) {
   return Array.from(text).flatMap((ch) => Array.from(layout.compose?.get(ch) ?? ch));
 }
 
-// Apply `layout`'s dead keys: a dead key followed by a letter it accents
-// becomes the accented letter, as the keyboard itself would produce.
-function applyDeadKeys(text, layout) {
-  if (!layout.decompose) return text;
-  const chars = Array.from(text);
-  let out = "";
-  for (let i = 0; i < chars.length; i++) {
-    const three = chars.slice(i, i + 3).join("");
-    const two = chars.slice(i, i + 2).join("");
-    if (layout.decompose.has(three)) {
-      out += layout.decompose.get(three);
-      i += 2;
-    } else if (layout.decompose.has(two)) {
-      out += layout.decompose.get(two);
-      i += 1;
-    } else out += chars[i];
+// Apply `layout`'s dead keys to typed pieces ({ ch, slot }): a dead key followed
+// by a letter it accents becomes the accented letter, as the keyboard itself
+// would produce; the merged piece keeps the letter's key.
+function applyDeadKeys(pieces, layout) {
+  if (!layout.decompose) return pieces;
+  const out = [];
+  for (let i = 0; i < pieces.length; i++) {
+    const len = [3, 2].find((n) => i + n <= pieces.length && layout.decompose.has(pieces.slice(i, i + n).map((p) => p.ch).join("")));
+    if (len) {
+      const keys = pieces.slice(i, i + len);
+      out.push({ ch: layout.decompose.get(keys.map((p) => p.ch).join("")), slot: keys[len - 1].slot });
+      i += len - 1;
+    } else out.push(pieces[i]);
   }
   return out;
 }
 
 // Convert a string typed in `fromKey` layout into what it would be
 // if the same physical keystrokes had happened in `toKey` layout.
+// `slots` gives, per code point of the result, the key it came from (-1 for
+// characters on no key), so the page can strike the right key as it types out.
 function convertText(text, fromKey, toKey) {
   const from = LAYOUTS[fromKey];
   const to = LAYOUTS[toKey];
-  let out = "";
+  const pieces = [];
   let misses = 0;
 
   for (const ch of strokes(text, from)) {
     const hit = from.reverse.get(ch);
     if (!hit) {
-      out += ch; // space, newline, punctuation not on the map, digits already same, etc.
+      pieces.push({ ch, slot: -1 }); // space, newline, punctuation not on the map, etc.
       continue;
     }
     const mapped = hit.shifted
       ? to.shifted[hit.slotIndex]
       : to.unshifted[hit.slotIndex];
-    if (mapped === undefined) {
-      out += ch;
-      misses++;
-    } else {
-      out += mapped;
-    }
+    if (mapped === undefined) misses++;
+    pieces.push({ ch: mapped ?? ch, slot: hit.slotIndex });
   }
-  return { text: applyDeadKeys(out, to), misses };
+  const typed = applyDeadKeys(pieces, to);
+  return {
+    text: typed.map((p) => p.ch).join(""),
+    misses,
+    slots: typed.flatMap((p) => Array.from(p.ch, () => p.slot)),
+  };
 }
 
 // Which physical key, and which Shift level, produced each character of `text`

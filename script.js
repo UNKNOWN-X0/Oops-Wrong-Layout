@@ -30,11 +30,12 @@ const KB_ROWS = [
 let caps = []; // slot index -> cap element
 let capLevel = []; // slot index -> the level its legends show: "unshifted" | "shifted"
 let sourceSlots = []; // code-point index of the input -> slot index (or -1)
+let resultSlots = []; // code-point index of the result -> slot index (or -1)
 
 const writer = createTypewriter(els.output, {
   placeholder: "The fixed text appears here as you type.",
   onStroke: (start, end) => {
-    for (let i = start; i < end; i++) strike(sourceSlots[i]);
+    for (let i = start; i < end; i++) strike(resultSlots[i]);
   },
 });
 
@@ -174,7 +175,8 @@ function doConvert({ animate = false } = {}) {
 
   let result = text;
   let misses = 0;
-  if (fromKey !== toKey) ({ text: result, misses } = convertText(text, fromKey, toKey));
+  resultSlots = sourceSlots; // same layout: the result is the input
+  if (fromKey !== toKey) ({ text: result, misses, slots: resultSlots } = convertText(text, fromKey, toKey));
 
   writer.set(result, { animate });
   if (animate && text) replay(els.status, "tick", 500);
