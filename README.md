@@ -112,7 +112,14 @@ The conversion engines have tests that run with Node 18 or newer and need no ins
 node --test tests/*.test.cjs
 ```
 
-They check that every layout covers all 47 keys with no duplicate characters; a known word for every layout, both ways; seeded random round trips between every pair of layouts; that a character keeps its Shift level; pass-through of off-keyboard and AltGr characters; auto-detect scoring; every kana table entry on its own in hiragana and katakana; and each spelling rule from the Romaji page notes (small tsu, ん, `n'`, doubled n, long vowels, the は exceptions). The interface is checked in Chromium and WebKit at phone, tablet and desktop widths; [STANDARDS.md](STANDARDS.md#definition-of-done) has the full definition of done.
+They check that every layout covers all 47 keys with no duplicate characters; a known word for every layout, both ways; seeded random round trips between every pair of layouts; that a character keeps its Shift level; pass-through of off-keyboard and AltGr characters; auto-detect scoring; every kana table entry on its own in hiragana and katakana; and each spelling rule from the Romaji page notes (small tsu, ん, `n'`, doubled n, long vowels, the は exceptions). The interface has its own browser tests in `tests/browser/` (Playwright, dev tooling only, so the site stays dependency-free), covering both pages in Chromium and WebKit at phone, tablet and desktop widths:
+
+```sh
+npm ci --prefix tests/browser && npx --prefix tests/browser playwright install chromium webkit
+npm test --prefix tests/browser
+```
+
+Both suites run on every pull request; [STANDARDS.md](STANDARDS.md#definition-of-done) has the full definition of done.
 
 The **Checks** workflow runs them, plus a syntax check of every script, on each push and pull request to `main`, so a broken mapping table cannot reach the live site. If you change a mapping table, run the tests before opening a PR.
 

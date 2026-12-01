@@ -89,8 +89,8 @@ None yet.
 Run these in order for every change:
 
 1. **Engine tests:** `node --test tests/*.test.cjs` (also run by the workspace's **Test: all projects** task, and by the **Checks** workflow on every push and pull request, which must pass before a merge).
-2. **Pages load cleanly** in the workspace browser smoke test (**Browser: smoke test web apps**): no console errors on either page.
-3. **Chromium and WebKit** at 390, 820 and 1440 px for anything visual or interactive. WebKit matters because the main user browses in Safari.
+2. **Browser tests:** `npm test --prefix tests/browser` (first `npm ci --prefix tests/browser`) runs both pages in Chromium and WebKit at 390, 820 and 1440 px; the **Checks** workflow's `browser` job runs it on every pull request. A new interactive feature adds its spec under `tests/browser/specs/`. The workspace smoke test (**Browser: smoke test web apps**) still loads both pages.
+3. **Look at it** in Chromium and WebKit at those widths for anything visual. WebKit matters because the main user browses in Safari.
 4. **Design check:** `impeccable detect --json index.html romaji.html style.css` reports nothing, or each remaining finding is a documented exception.
 5. **Project graph:** refresh it with the workspace's `scripts/refresh-graph.sh --changed`.
 
