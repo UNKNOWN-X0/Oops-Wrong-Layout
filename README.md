@@ -60,7 +60,7 @@ English (US QWERTY) · Thai (Kedmanee) · German (QWERTZ) · Russian (ЙЦУКЕ
 1. Paste the garbled text into box **A**.
 2. Set **Typed as** and **Should have been** to the two layouts involved. Each picker previews the layout's home-row keys (a s d f g on that layout).
 3. The fix types itself out as you go, and the key map below lights up the keys your text used. Click **Auto-detect direction** if you're not sure which way round the layouts go.
-4. Click **Copy**.
+4. Click **Copy**, or press ⌘/Ctrl + Enter. ⌘/Ctrl + Shift + S swaps the two layouts. Both are announced to screen readers and listed in the page notes; the Romaji page has the same copy shortcut.
 
 The address bar keeps the chosen pair (`index.html?from=us&to=thai`), so you can send someone a link that opens with the right layouts picked. Only the two layout names go in the link, never your text.
 

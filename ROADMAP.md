@@ -8,9 +8,7 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 ## Now
 
-Faster hands, and Japanese spelled right in sentences.
-
-**Keyboard shortcuts** (stated 2026-11-12, [#7](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/7)). ⌘/Ctrl+Enter to copy the result, ⌘/Ctrl+Shift+S to swap layouts, shown in a small hint. *Done when* every shortcut is announced and listed in the page notes.
+Japanese spelled right in sentences.
 
 **Sentence-aware kana exceptions** (stated 2026-11-12, [#8](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/8)). `konnichiwa` becomes こんにちは only when it is the whole input; inside a sentence it is spelled phonetically. Applying the whole-word exceptions per word fixes that without changing the Hepburn rules. *Done when* `konnichiwa sensei` gives こんにちは せんせい.
 

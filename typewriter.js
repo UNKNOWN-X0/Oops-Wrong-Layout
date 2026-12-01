@@ -77,9 +77,21 @@ function createTypewriter(outEl, { placeholder = "", onStroke } = {}) {
   return { set, get value() { return value; } };
 }
 
-// Copy with a "Copied" slip that slides out of the button.
+// Shortcuts use ⌘ on Apple devices and Ctrl elsewhere; key hints say which.
+const isApple = /mac|iphone|ipad|ipod/i.test(navigator.userAgentData?.platform || navigator.platform || "");
+const hasMod = (e) => (isApple ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey) && !e.altKey;
+for (const kbd of document.querySelectorAll("kbd.mod")) kbd.textContent = isApple ? "⌘" : "Ctrl";
+
+// Copy with a "Copied" slip that slides out of the button; ⌘/Ctrl+Enter copies too.
 function wireCopy(button, getText, statusEl) {
   const slip = button.parentElement.querySelector(".slip");
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.shiftKey || !hasMod(e)) return;
+    e.preventDefault();
+    if (button.disabled) {
+      if (statusEl) statusEl.textContent = "Nothing to copy yet.";
+    } else button.click();
+  });
   button.addEventListener("click", async () => {
     const text = getText();
     if (!text) return;

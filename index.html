@@ -78,7 +78,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
           </div>
         </div>
-        <button id="swapBtn" class="btn icon-only" title="Swap layouts" aria-label="Swap layouts">
+        <button id="swapBtn" class="btn icon-only" title="Swap layouts (Ctrl+Shift+S)" aria-label="Swap layouts" aria-keyshortcuts="Meta+Shift+S Control+Shift+S">
           <svg class="icon" aria-hidden="true"><use href="#i-swap" /></svg>
         </button>
         <div class="field">
@@ -107,7 +107,8 @@
           <div id="output" class="text-out" role="textbox" aria-readonly="true" aria-multiline="true" aria-labelledby="outLabel" tabindex="0"></div>
           <div class="copy-wrap">
             <span class="slip" aria-hidden="true">Copied</span>
-            <button id="copyBtn" class="btn primary" disabled>
+            <span class="keys" aria-hidden="true"><kbd class="mod">Ctrl</kbd><kbd>Enter</kbd></span>
+            <button id="copyBtn" class="btn primary" aria-keyshortcuts="Meta+Enter Control+Enter" disabled>
               <svg class="icon i-copy" aria-hidden="true"><use href="#i-copy" /></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check" /></svg>Copy
             </button>
           </div>
@@ -137,6 +138,10 @@
             same key in the layout you meant. No dictionary and no guessing, the same trick tools like Punto Switcher use. On
             the key map, each key shows its <em>typed as</em> character top-left and its <em>should have been</em> character
             bottom-right. A key your text mostly typed with Shift shows its Shift characters.
+          </p>
+          <p>
+            Shortcuts: <kbd class="mod">Ctrl</kbd> <kbd>Enter</kbd> copies the result, and <kbd class="mod">Ctrl</kbd>
+            <kbd>Shift</kbd> <kbd>S</kbd> swaps the layouts.
           </p>
         </div>
         <div>

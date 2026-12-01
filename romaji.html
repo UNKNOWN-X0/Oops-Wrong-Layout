@@ -92,7 +92,8 @@
           <div id="kanaOutput" class="text-out" lang="ja" role="textbox" aria-readonly="true" aria-multiline="true" aria-labelledby="outLabel" tabindex="0"></div>
           <div class="copy-wrap">
             <span class="slip" aria-hidden="true">Copied</span>
-            <button id="copyBtn" class="btn primary" disabled>
+            <span class="keys" aria-hidden="true"><kbd class="mod">Ctrl</kbd><kbd>Enter</kbd></span>
+            <button id="copyBtn" class="btn primary" aria-keyshortcuts="Meta+Enter Control+Enter" disabled>
               <svg class="icon i-copy" aria-hidden="true"><use href="#i-copy" /></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check" /></svg>Copy
             </button>
           </div>
@@ -123,6 +124,7 @@
             contract into the long-vowel mark (<code>kyuuto</code> → キュート). <code>konnichiwa</code> and
             <code>konbanwa</code> are spelled with は, matching real usage.
           </p>
+          <p>Shortcut: <kbd class="mod">Ctrl</kbd> <kbd>Enter</kbd> copies the result.</p>
         </div>
         <div>
           <h2>Why no pinyin → hanzi</h2>
