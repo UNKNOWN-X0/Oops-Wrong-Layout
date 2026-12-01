@@ -2,6 +2,7 @@
 
 <img src="icons/icon-512.png" alt="" width="96" align="right">
 
+[![Checks](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/actions/workflows/checks.yml/badge.svg)](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/actions/workflows/checks.yml)
 [![Live site](https://img.shields.io/badge/live%20site-GitHub%20Pages-2ea44f?logo=github)](https://unknown-x0.github.io/Oops-Wrong-Layout/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -103,7 +104,7 @@ node --test tests/*.test.cjs
 
 They check that every layout covers all 47 keys with no duplicate characters, that each layout's characters survive a round trip through every other layout, the README's known words, pass-through of off-keyboard characters, and the Hepburn spelling rules. The interface is checked in Chromium and WebKit at phone, tablet and desktop widths; [STANDARDS.md](STANDARDS.md#definition-of-done) has the full definition of done.
 
-If you change a mapping table, run the tests before opening a PR.
+The **Checks** workflow runs them, plus a syntax check of every script, on each push and pull request to `main`, so a broken mapping table cannot reach the live site. If you change a mapping table, run the tests before opening a PR.
 
 ## Project structure
 

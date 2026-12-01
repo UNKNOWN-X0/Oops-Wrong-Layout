@@ -18,4 +18,4 @@ not a separate workflow guide.
 - **Browser checks:** the shared smoke test covers both pages. For visual or interactive changes, also check Chromium and WebKit at 390, 820 and 1440 px.
 - **Design check:** run `impeccable detect --json index.html romaji.html style.css` once a UI change is finished. No design hook is installed for this project.
 - **Engines are pure:** `layouts.js`, `kana-data.js` and `kana.js` must not touch the DOM or storage; the UI files call them.
-- **Deployment:** the site is served from `main` by GitHub Pages; pushing `main` publishes it.
+- **Deployment:** the site is served from `main` by GitHub Pages as plain files (`.nojekyll`, no Jekyll build); pushing `main` publishes it. `.github/workflows/checks.yml` runs the script syntax check and engine tests on every push and pull request.
