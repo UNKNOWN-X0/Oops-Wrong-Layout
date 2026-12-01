@@ -1445,6 +1445,110 @@ const LAYOUTS = {
       "य़",
     ],
   },
+  korean: {
+    // Korean 2-set (Dubeolsik, KS X 5002) as libhangul's hangul-keyboard-2 defines it;
+    // Shift changes only Q W E R T O P, so other letters repeat on both levels.
+    label: "Korean (2-set)",
+    hangul: true,
+    unshifted: [
+      "`",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "0",
+      "-",
+      "=",
+      "ㅂ",
+      "ㅈ",
+      "ㄷ",
+      "ㄱ",
+      "ㅅ",
+      "ㅛ",
+      "ㅕ",
+      "ㅑ",
+      "ㅐ",
+      "ㅔ",
+      "[",
+      "]",
+      "\\",
+      "ㅁ",
+      "ㄴ",
+      "ㅇ",
+      "ㄹ",
+      "ㅎ",
+      "ㅗ",
+      "ㅓ",
+      "ㅏ",
+      "ㅣ",
+      ";",
+      "'",
+      "ㅋ",
+      "ㅌ",
+      "ㅊ",
+      "ㅍ",
+      "ㅠ",
+      "ㅜ",
+      "ㅡ",
+      ",",
+      ".",
+      "/",
+    ],
+    shifted: [
+      "~",
+      "!",
+      "@",
+      "#",
+      "$",
+      "%",
+      "^",
+      "&",
+      "*",
+      "(",
+      ")",
+      "_",
+      "+",
+      "ㅃ",
+      "ㅉ",
+      "ㄸ",
+      "ㄲ",
+      "ㅆ",
+      "ㅛ",
+      "ㅕ",
+      "ㅑ",
+      "ㅒ",
+      "ㅖ",
+      "{",
+      "}",
+      "|",
+      "ㅁ",
+      "ㄴ",
+      "ㅇ",
+      "ㄹ",
+      "ㅎ",
+      "ㅗ",
+      "ㅓ",
+      "ㅏ",
+      "ㅣ",
+      ":",
+      "\"",
+      "ㅋ",
+      "ㅌ",
+      "ㅊ",
+      "ㅍ",
+      "ㅠ",
+      "ㅜ",
+      "ㅡ",
+      "<",
+      ">",
+      "?",
+    ],
+  },
 };
 
 // Build a fast reverse lookup per layout: char -> { slotIndex, shifted }
@@ -1483,6 +1587,69 @@ Object.values(LAYOUTS).forEach((layout) => {
   Object.assign(layout, buildMulti(layout));
 });
 
+// Hangul (Korean 2-set): keys type jamo, and the keyboard assembles them into
+// syllable blocks (ㅎ ㅏ ㄴ → 한) by Unicode's arithmetic: 0xAC00 + (L × 21 + V) × 28 + T.
+// Compound vowels and finals are typed as two keys (ㅘ = ㅗ ㅏ, ㄺ = ㄹ ㄱ). A
+// doubled consonant comes only from its Shift key (ㄲ is Shift+R, never ㄱ ㄱ),
+// so every syllable has exactly one key sequence and converts back unchanged.
+const HANGUL = {
+  L: Array.from("ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"),
+  V: Array.from("ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"),
+  T: ["", ...Array.from("ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ")],
+  pairs: { ㅘ: "ㅗㅏ", ㅙ: "ㅗㅐ", ㅚ: "ㅗㅣ", ㅝ: "ㅜㅓ", ㅞ: "ㅜㅔ", ㅟ: "ㅜㅣ", ㅢ: "ㅡㅣ", ㄳ: "ㄱㅅ", ㄵ: "ㄴㅈ", ㄶ: "ㄴㅎ", ㄺ: "ㄹㄱ", ㄻ: "ㄹㅁ", ㄼ: "ㄹㅂ", ㄽ: "ㄹㅅ", ㄾ: "ㄹㅌ", ㄿ: "ㄹㅍ", ㅀ: "ㄹㅎ", ㅄ: "ㅂㅅ" },
+};
+HANGUL.join = Object.fromEntries(Object.entries(HANGUL.pairs).map(([one, two]) => [two, one]));
+
+// The keys (jamo) behind one character of Korean text, or null if it is not Hangul.
+function splitHangul(ch) {
+  const code = ch.codePointAt(0) - 0xac00;
+  const split = (jamo) => Array.from(HANGUL.pairs[jamo] ?? jamo);
+  if (code >= 0 && code < 11172) {
+    const t = code % 28;
+    const v = Math.floor(code / 28) % 21;
+    const l = Math.floor(code / 588);
+    return [HANGUL.L[l], ...split(HANGUL.V[v]), ...(t ? split(HANGUL.T[t]) : [])];
+  }
+  return HANGUL.pairs[ch] ? split(ch) : null;
+}
+
+// Typed jamo pieces ({ ch, slot }) assembled into syllables, as a 2-set
+// keyboard does: initial + vowel (+ second vowel) + final (+ second final),
+// where a final stays with the next syllable when a vowel follows it.
+// A merged syllable keeps the key of its last piece.
+function composeHangul(pieces) {
+  const ch = (i) => pieces[i]?.ch;
+  const isV = (i) => HANGUL.V.includes(ch(i));
+  const isL = (i) => HANGUL.L.includes(ch(i));
+  const out = [];
+  for (let i = 0; i < pieces.length; ) {
+    if (isL(i) && isV(i + 1)) {
+      let j = i + 2;
+      let vowel = ch(i + 1);
+      if (HANGUL.join[vowel + ch(j)] && HANGUL.V.includes(HANGUL.join[vowel + ch(j)])) vowel = HANGUL.join[vowel + ch(j++)];
+      let final = "";
+      if (HANGUL.T.includes(ch(j)) && ch(j) && !isV(j + 1)) {
+        final = ch(j++);
+        const pair = HANGUL.join[final + ch(j)];
+        if (pair && HANGUL.T.includes(pair) && !isV(j + 1)) {
+          final = pair;
+          j++;
+        }
+      }
+      const code = 0xac00 + (HANGUL.L.indexOf(ch(i)) * 21 + HANGUL.V.indexOf(vowel)) * 28 + HANGUL.T.indexOf(final);
+      out.push({ ch: String.fromCodePoint(code), slot: pieces[j - 1].slot });
+      i = j;
+    } else if (isV(i) && HANGUL.V.includes(HANGUL.join[ch(i) + ch(i + 1)])) {
+      out.push({ ch: HANGUL.join[ch(i) + ch(i + 1)], slot: pieces[i + 1].slot }); // a lone compound vowel
+      i += 2;
+    } else {
+      out.push(pieces[i]);
+      i++;
+    }
+  }
+  return out;
+}
+
 // Keys that type more than one character (Arabic لا), longest first, and the
 // single compatibility characters that mean the same key (the ligature ﻻ),
 // found through Unicode compatibility normalization, not a hand-kept list.
@@ -1514,7 +1681,8 @@ function strokes(text, layout) {
       continue;
     }
     const ch = layout.aliases?.get(chars[i]) ?? chars[i];
-    tokens.push({ keys: layout.compose?.has(ch) ? Array.from(layout.compose.get(ch)) : [ch], span: 1 });
+    const keys = layout.compose?.has(ch) ? Array.from(layout.compose.get(ch)) : layout.hangul ? splitHangul(ch) : null;
+    tokens.push({ keys: keys ?? [ch], span: 1 });
     i++;
   }
   return tokens;
@@ -1559,7 +1727,7 @@ function convertText(text, fromKey, toKey) {
     if (mapped === undefined) misses++;
     pieces.push({ ch: mapped ?? ch, slot: hit.slotIndex });
   }
-  const typed = applyDeadKeys(pieces, to);
+  const typed = to.hangul ? composeHangul(pieces) : applyDeadKeys(pieces, to);
   return {
     text: typed.map((p) => p.ch).join(""),
     misses,
@@ -1675,6 +1843,7 @@ const SCRIPT_RANGES = {
   arabic: [[0x0600, 0x06ff], [0xfb50, 0xfdff], [0xfe70, 0xfeff]],
   persian: [[0x0600, 0x06ff], [0xfb50, 0xfdff], [0xfe70, 0xfeff]],
   hindi: [[0x0900, 0x097f]],
+  korean: [[0x1100, 0x11ff], [0x3130, 0x318f], [0xac00, 0xd7af]],
 };
 
 function scriptScore(text, key) {

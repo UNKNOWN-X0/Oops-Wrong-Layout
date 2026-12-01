@@ -8,9 +8,7 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 ## Now
 
-Cover what auto-detect and the layouts still miss.
-
-**Korean (2-set) engine** (stated 2026-12-01, [#20](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/20)). Split from More layouts: Korean composes jamo into syllable blocks, so it needs its own pure engine and design before it is promised. *Done when* a design is agreed and, if built, `gksrmf` ↔ 한글 round-trips with tests.
+Nothing in progress: the owner-run items under Next are what remains.
 
 ## Next
 

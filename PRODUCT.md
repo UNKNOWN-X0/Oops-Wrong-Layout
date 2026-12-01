@@ -28,7 +28,7 @@ Users visit either standalone page in a browser, enter or paste text, choose set
 - Vanilla HTML, CSS, and JavaScript; no build step or runtime dependencies.
 - Installable as a web app (manifest plus a service worker) and usable offline; pages opened from disk work without it.
 - Existing conversion engines, supported layouts, and conversion behavior are product functionality to preserve.
-- Layout Fix supports English (US QWERTY, Dvorak, Colemak), Thai Kedmanee, German QWERTZ, Russian, Ukrainian, French AZERTY, Spanish, Hebrew, Greek, Arabic, Persian, and Hindi InScript.
+- Layout Fix supports English (US QWERTY, Dvorak, Colemak), Thai Kedmanee, German QWERTZ, Russian, Ukrainian, French AZERTY, Spanish, Hebrew, Greek, Arabic, Persian, Hindi InScript, and Korean 2-set.
 - The interface is in English, Thai and Japanese: it follows the browser, with a Language choice in Display settings.
 - Display settings separate Mode (System, Light, Dark) from Paper, the colouring: Parchment (default), Carbon Copy, Ledger Green, Blueprint, and Kraft, each with a light and a dark version.
 
