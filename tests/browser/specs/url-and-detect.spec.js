@@ -41,8 +41,7 @@ test("Auto-detect between two Latin layouts: swap, keep, or say it can't tell (#
   await page.goto("/index.html?from=dvorak&to=us");
   await paste(page, "#input", await page.evaluate((s) => convertText(s, "dvorak", "us").text, en));
   await page.click("#autoBtn");
-  await page.waitForTimeout(900);
-  expect(await page.evaluate(() => location.search)).toBe("?from=us&to=dvorak");
+  await expect.poll(() => page.evaluate(() => location.search)).toBe("?from=us&to=dvorak");
   expect(await result(page)).toBe(en);
   expect(await announced(page)).toBe("Layouts swapped: the text looked like it was typed the other way round.");
   await page.click("#autoBtn");
@@ -63,7 +62,6 @@ test("Mixed text keeps the parts already right, shows each decision, and reverse
   expect(await page.isHidden("#runs")).toBe(true);
 
   await page.click("#autoBtn"); // mixed text: Auto-detect turns Mixed text on instead of swapping
-  await page.waitForTimeout(900);
   await expect(page.locator("#mixedBtn")).toHaveAttribute("aria-pressed", "true");
   expect(await result(page)).toBe("hello there\nhello");
   expect(await chips()).toEqual(["kept:hello there", "converted:hello"]);

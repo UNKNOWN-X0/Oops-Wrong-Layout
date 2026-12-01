@@ -2,7 +2,7 @@
 // legends, lit keys), every non-Latin layout in its bundled font, and the
 // key strikes while the result types out.
 import { test, expect } from "@playwright/test";
-import { setPair, paste, result, watchErrors, expectNoOverflow } from "./helpers.js";
+import { setPair, paste, result, typed, watchErrors, expectNoOverflow } from "./helpers.js";
 
 const capOf = (page, slot) =>
   page.evaluate((i) => {
@@ -90,7 +90,8 @@ async function strikes(page, query, text) {
     input.value = t;
     input.dispatchEvent(new InputEvent("input", { inputType: "insertFromPaste" }));
   }, text);
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(50);
+  await typed(page);
   return page.evaluate(() => window.__struck.filter((k, i, all) => k !== all[i - 1]).join(" "));
 }
 

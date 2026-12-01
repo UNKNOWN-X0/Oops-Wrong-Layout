@@ -13,8 +13,7 @@ test("no request leaves the site, and script fonts load only when needed", async
     if (!r.url().startsWith(site) && !r.url().startsWith("data:")) outside.push(r.url());
     if (r.url().endsWith(".woff2")) fonts.add(r.url().split("/").pop());
   });
-  await page.goto("/index.html?from=us&to=thai");
-  await page.waitForTimeout(800);
+  await page.goto("/index.html?from=us&to=thai", { waitUntil: "networkidle" });
   expect([...fonts].filter((f) => /jp|sc|kr/.test(f))).toEqual([]); // no CJK on Layout Fix
 
   await page.goto("/romaji.html");
@@ -36,7 +35,7 @@ test("installable, then both pages load and convert offline", async ({ page, con
   const errors = watchErrors(page);
   await page.goto("/index.html");
   expect(await page.evaluate(async () => !!(await navigator.serviceWorker.ready).active)).toBe(true);
-  await page.waitForTimeout(500);
+  await page.waitForLoadState("networkidle"); // the worker has cached every file
   if (browserName === "chromium") {
     const cdp = await context.newCDPSession(page);
     const { installabilityErrors } = await cdp.send("Page.getInstallabilityErrors");

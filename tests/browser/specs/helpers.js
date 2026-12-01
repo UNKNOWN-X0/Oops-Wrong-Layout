@@ -20,14 +20,22 @@ export async function setPair(page, from, to) {
   );
 }
 
+// The typewriter marks the result .typing while it types out; wait for it to
+// finish rather than sleeping, since CI machines are slower.
+export const typed = (page) => page.waitForFunction(() => !document.querySelector(".text-out.typing"));
+
 // Paste text into box A as one input event, then wait for the typed-out result.
 export async function paste(page, selector, text) {
   await page.locator(selector).fill(text);
-  await page.waitForTimeout(900); // the typed-out animation runs up to ~0.7 s
+  await page.waitForTimeout(50); // let the input event start the typewriter
+  await typed(page);
 }
 
-// The result text, without the placeholder.
-export const result = (page, id = "output") => page.locator(`#${id} > span`).first().textContent();
+// The result text, without the placeholder, once it has finished typing out.
+export async function result(page, id = "output") {
+  await typed(page);
+  return page.locator(`#${id} > span`).first().textContent();
+}
 
 export const announced = (page) => page.locator("#announce").textContent();
 
