@@ -3,8 +3,9 @@
 // following standard Hepburn typing conventions:
 //   - doubled consonant -> small tsu (kitte -> きって)
 //   - "n" before a consonant, or at the end of the word -> ん
-//   - "nn" -> ん + continue (konnichiwa -> こんにちは)
-//   - "n'" -> ん explicitly (gen'in -> げんいん)
+//   - "nn" -> ん + continue (konnichiwa -> こんにちは); a trailing "nn" is one ん,
+//     as IME typists end a word (honn -> ほん)
+//   - "n'" -> ん explicitly, the way to get ん before a vowel or y (gen'in -> げんいん)
 //   - repeated vowel: hiragana spells it out (kyuu -> きゅう),
 //     katakana contracts it to a long-vowel mark (kyuu -> キュー)
 
@@ -60,7 +61,8 @@ function romajiToKana(input, kanaType) {
       if (lower[1] === "n") {
         out += kanaType === "katakana" ? "ン" : "ん";
         lastVowel = null;
-        i += 1;
+        // nothing left for the second n to start, so it was typed only to close ん
+        i += /[a-z']/.test(lower[2] || "") ? 1 : 2;
         continue;
       }
       const nextIsVowelOrY = lower[1] && /[aiueoy]/.test(lower[1]);

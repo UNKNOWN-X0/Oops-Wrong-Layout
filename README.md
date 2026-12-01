@@ -72,7 +72,7 @@ gen'in      →  げんいん    (apostrophe forces an explicit ん)
 kyuuto      →  キュート    (katakana contracts repeated vowels into ー)
 ```
 
-Handles the standard Hepburn conventions: doubled consonants → small tsu, ん before a consonant or at word-end, `nn` / `n'` for an explicit ん before a vowel, and — in katakana only — repeated vowels contract into the long-vowel mark.
+Handles the standard Hepburn conventions: doubled consonants → small tsu, ん before a consonant or at word-end (a trailing `nn` is also one ん), `n'` for an explicit ん before a vowel or y, a doubled `n` for ん before an n syllable (`kanna` → かんな), and — in katakana only — repeated vowels contract into the long-vowel mark.
 
 **Why no Mandarin pinyin?** Kana conversion works because romaji → kana is a direct, one-to-one mapping. Pinyin isn't: a single syllable maps to several unrelated Chinese characters (`ma` → 妈 / 麻 / 马 / 骂, depending on tone and meaning), so a real converter needs a dictionary and a candidate picker — a genuinely different kind of tool, not an extension of this one.
 
@@ -102,7 +102,7 @@ The conversion engines have tests that run with Node 18 or newer and need no ins
 node --test tests/*.test.cjs
 ```
 
-They check that every layout covers all 47 keys with no duplicate characters, that each layout's characters survive a round trip through every other layout, the README's known words, pass-through of off-keyboard characters, and the Hepburn spelling rules. The interface is checked in Chromium and WebKit at phone, tablet and desktop widths; [STANDARDS.md](STANDARDS.md#definition-of-done) has the full definition of done.
+They check that every layout covers all 47 keys with no duplicate characters; a known word for every layout, both ways; seeded random round trips between every pair of layouts; that a character keeps its Shift level; pass-through of off-keyboard and AltGr characters; auto-detect scoring; every kana table entry on its own in hiragana and katakana; and each spelling rule from the Romaji page notes (small tsu, ん, `n'`, doubled n, long vowels, the は exceptions). The interface is checked in Chromium and WebKit at phone, tablet and desktop widths; [STANDARDS.md](STANDARDS.md#definition-of-done) has the full definition of done.
 
 The **Checks** workflow runs them, plus a syntax check of every script, on each push and pull request to `main`, so a broken mapping table cannot reach the live site. If you change a mapping table, run the tests before opening a PR.
 

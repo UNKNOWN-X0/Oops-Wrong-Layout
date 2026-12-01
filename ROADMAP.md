@@ -10,8 +10,6 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 Foundations.
 
-**Grow the engine tests back to full coverage** (stated 2026-11-12, [#2](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/2)). The README once described 117 layout and 342 kana checks that never made it into the repository. Rebuild them in `tests/`: every kana table entry in isolation, every layout's known words, randomized round trips, and the katakana long-vowel cases. *Done when* every rule in the page notes has a test.
-
 **Self-host the fonts** (stated 2026-11-12, [#3](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/3)). Public Sans, Martian Mono and the Noto faces load from Google Fonts, the project's only external request. Shipping the font files (subset to the characters used) makes the pages fully offline and removes a third-party call. *Done when* the network panel shows no request outside the site and NOTICE.md lists the bundled files.
 
 ## Next

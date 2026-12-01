@@ -14,8 +14,8 @@ for (const file of ["layouts.js", "kana-data.js", "kana.js"]) {
   // const/function declarations stay in the script scope; expose what we need.
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
 }
-const { LAYOUTS, SLOTS, convertText, scriptScore, romajiToKana } = vm.runInContext(
-  "({ LAYOUTS, SLOTS, convertText, scriptScore, romajiToKana })",
+const { LAYOUTS, SLOTS, convertText, scriptScore, romajiToKana, KANA_TABLE, SOKUON_CONSONANTS } = vm.runInContext(
+  "({ LAYOUTS, SLOTS, convertText, scriptScore, romajiToKana, KANA_TABLE, SOKUON_CONSONANTS })",
   sandbox,
 );
 const keys = Object.keys(LAYOUTS);
@@ -53,10 +53,79 @@ test("each layout's own characters survive a round trip through every other layo
   }
 });
 
-test("known words convert as documented in the README", () => {
-  assert.equal(convertText("l;ylfu", "us", "thai").text, "สวัสดี");
-  assert.equal(convertText("ghbdtn", "us", "russian").text, "привет");
-  assert.equal(convertText("สวัสดี", "thai", "us").text, "l;ylfu");
+// One word per layout, typed on US keys: [layout, typed on US QWERTY, meant].
+// Each pair is checked both ways, so it also pins the reverse lookup.
+const KNOWN_WORDS = [
+  ["thai", "l;ylfu", "สวัสดี"],
+  ["russian", "ghbdtn", "привет"],
+  ["ukrainian", "ghbdsn", "привіт"], // і sits where Russian has ы
+  ["german", "Y[rich", "Zürich"], // QWERTZ swaps y/z; ü is on [
+  ["french", ";qison", "maison"], // AZERTY: m on ;, a on q
+  ["spanish", "a;o", "año"], // ñ on ;
+  ["hebrew", "akuo", "שלום"],
+];
+
+test("every layout has a known word, and each converts both ways", async (t) => {
+  assert.deepEqual(
+    keys.filter((k) => k !== "us").sort(),
+    KNOWN_WORDS.map(([k]) => k).sort(),
+    "a new layout needs a KNOWN_WORDS entry",
+  );
+  for (const [layout, typed, meant] of KNOWN_WORDS) {
+    await t.test(layout, () => {
+      assert.equal(convertText(typed, "us", layout).text, meant);
+      assert.equal(convertText(meant, layout, "us").text, typed);
+    });
+  }
+});
+
+// Small seeded generator (mulberry32) so a failing round trip reproduces.
+function rng(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+test("random text mixing keys and off-keyboard characters round-trips between every pair (seeded)", () => {
+  const random = rng(20261201);
+  const extra = [" ", "\n", "✓", "…", "😀"]; // never on a key map: must pass through untouched
+  for (const from of keys) {
+    const pool = [...LAYOUTS[from].unshifted, ...LAYOUTS[from].shifted, ...extra];
+    for (const to of keys) {
+      if (from === to) continue;
+      for (let n = 0; n < 25; n++) {
+        const text = Array.from({ length: 1 + Math.floor(random() * 30) }, () => pool[Math.floor(random() * pool.length)]).join("");
+        const there = convertText(text, from, to);
+        assert.equal(there.misses, 0, `${from} → ${to}: ${JSON.stringify(text)}`);
+        assert.equal(convertText(there.text, to, from).text, text, `${from} → ${to} → ${from}: ${JSON.stringify(text)}`);
+      }
+    }
+  }
+});
+
+test("a character keeps its Shift level: unshifted maps to unshifted, shifted to shifted", () => {
+  for (const from of keys) {
+    for (const to of keys) {
+      SLOTS.forEach((_, i) => {
+        assert.equal(convertText(LAYOUTS[from].unshifted[i], from, to).text, LAYOUTS[to].unshifted[i]);
+        assert.equal(convertText(LAYOUTS[from].shifted[i], from, to).text, LAYOUTS[to].shifted[i]);
+      });
+    }
+  }
+});
+
+test("converting to the same layout changes nothing", () => {
+  for (const key of keys) {
+    const text = [...LAYOUTS[key].unshifted, ...LAYOUTS[key].shifted].join("") + " ✓";
+    assert.equal(convertText(text, key, key).text, text);
+  }
+});
+
+test("every layout has a label for the pickers", () => {
+  for (const key of keys) assert.ok(LAYOUTS[key].label, key);
 });
 
 test("digits convert by key position; spaces, newlines and off-keyboard symbols pass through", () => {
@@ -68,7 +137,17 @@ test("digits convert by key position; spaces, newlines and off-keyboard symbols 
 test("auto-detect scoring recognises the script of non-Latin layouts", () => {
   assert.equal(scriptScore("สวัสดี", "thai"), 6);
   assert.equal(scriptScore("привет", "russian"), 6);
+  assert.equal(scriptScore("привіт", "ukrainian"), 6);
+  assert.equal(scriptScore("שלום", "hebrew"), 4);
   assert.equal(scriptScore("hello", "thai"), 0);
+});
+
+test("auto-detect prefers the right direction for each known word", () => {
+  for (const [layout, typed, meant] of KNOWN_WORDS) {
+    if (layout === "german" || layout === "french" || layout === "spanish") continue; // Latin vs Latin: no script signal
+    assert.ok(scriptScore(meant, layout) > scriptScore(meant, "us"), `${layout}: ${meant}`);
+    assert.ok(scriptScore(typed, "us") > scriptScore(typed, layout), `${layout}: ${typed}`);
+  }
 });
 
 test("romaji → kana follows the Hepburn rules the page documents", () => {
@@ -89,6 +168,83 @@ test("romaji → kana follows the Hepburn rules the page documents", () => {
 
 test("letters that form no syllable are left as Latin", () => {
   assert.equal(romajiToKana("qx", "hiragana"), "qx");
+  assert.equal(romajiToKana("sh", "hiragana"), "sh");
+});
+
+test("every kana table entry converts on its own, in hiragana and katakana", async (t) => {
+  for (const [romaji, entry] of Object.entries(KANA_TABLE)) {
+    await t.test(romaji, () => {
+      assert.equal(romajiToKana(romaji, "hiragana"), entry.hira);
+      assert.equal(romajiToKana(romaji, "katakana"), entry.kata);
+      assert.match(entry.vowel, /^[aiueo]$/, "the long-vowel rule needs the ending vowel");
+      assert.equal(romaji.at(-1), entry.vowel, "an entry ends on the vowel it records");
+    });
+  }
+});
+
+test("rule: a doubled consonant becomes a small tsu, for every consonant that can double", () => {
+  assert.equal(romajiToKana("kitte", "hiragana"), "きって");
+  assert.equal(romajiToKana("zasshi", "hiragana"), "ざっし");
+  assert.equal(romajiToKana("kakko", "katakana"), "カッコ");
+  for (const c of SOKUON_CONSONANTS) {
+    // pick any table entry that starts with this consonant, then double the consonant
+    const [romaji, entry] = Object.entries(KANA_TABLE).find(([r]) => r[0] === c);
+    assert.equal(romajiToKana("a" + c + romaji, "hiragana"), "あっ" + entry.hira, c);
+    assert.equal(romajiToKana("a" + c + romaji, "katakana"), "アッ" + entry.kata, c);
+  }
+});
+
+test("rule: n is ん before a consonant or at the end of a word", () => {
+  assert.equal(romajiToKana("shinbun", "hiragana"), "しんぶん");
+  assert.equal(romajiToKana("hon", "hiragana"), "ほん");
+  assert.equal(romajiToKana("hon desu", "hiragana"), "ほん です");
+  assert.equal(romajiToKana("n", "katakana"), "ン");
+});
+
+test("rule: n' gives ん before a vowel or y; a bare n there starts a syllable", () => {
+  assert.equal(romajiToKana("gen'in", "hiragana"), "げんいん");
+  assert.equal(romajiToKana("genin", "hiragana"), "げにん");
+  assert.equal(romajiToKana("kan'ya", "hiragana"), "かんや");
+  assert.equal(romajiToKana("kanya", "hiragana"), "かにゃ");
+});
+
+test("rule: a doubled n is ん before an n syllable, and a trailing nn is one ん", () => {
+  assert.equal(romajiToKana("kanna", "hiragana"), "かんな");
+  assert.equal(romajiToKana("konnichiwa sensei", "hiragana"), "こんにちわ せんせい");
+  assert.equal(romajiToKana("honn", "hiragana"), "ほん");
+  assert.equal(romajiToKana("honn desu", "katakana"), "ホン デス");
+});
+
+test("rule: hiragana spells repeated vowels out; katakana contracts them to ー", () => {
+  assert.equal(romajiToKana("okaasan", "hiragana"), "おかあさん");
+  assert.equal(romajiToKana("okaasan", "katakana"), "オカーサン");
+  assert.equal(romajiToKana("raamen", "katakana"), "ラーメン");
+  assert.equal(romajiToKana("kyuu", "katakana"), "キュー");
+  assert.equal(romajiToKana("kyouto", "hiragana"), "きょうと");
+});
+
+test("rule: only the same vowel contracts, and a break resets it", () => {
+  assert.equal(romajiToKana("aoi", "katakana"), "アオイ");
+  assert.equal(romajiToKana("a a", "katakana"), "ア ア"); // a space ends the word
+  assert.equal(romajiToKana("kitte", "katakana"), "キッテ"); // sokuon is not a vowel
+  assert.equal(romajiToKana("onna", "katakana"), "オンナ"); // ん breaks a run too
+});
+
+test("rule: konnichiwa and konbanwa are spelled with は only when they are the whole input", () => {
+  for (const [word, hira, kata] of [
+    ["konnichiwa", "こんにちは", "コンニチハ"],
+    ["konbanwa", "こんばんは", "コンバンハ"],
+    ["Konnichiwa", "こんにちは", "コンニチハ"],
+  ]) {
+    assert.equal(romajiToKana(word, "hiragana"), hira);
+    assert.equal(romajiToKana(word, "katakana"), kata);
+  }
+  assert.equal(romajiToKana("konbanwa minna", "hiragana"), "こんばんわ みんな");
+});
+
+test("romaji is matched without regard to case; other characters pass through", () => {
+  assert.equal(romajiToKana("KITTE", "hiragana"), "きって");
+  assert.equal(romajiToKana("Tokyo-eki, 3!", "hiragana"), "ときょ-えき, 3!");
 });
 
 test("Hebrew keeps letter case: Shift gives Latin capitals, as real Hebrew keyboards do", () => {
@@ -99,4 +255,14 @@ test("Hebrew keeps letter case: Shift gives Latin capitals, as real Hebrew keybo
 test("Thai shift row matches the Kedmanee standard", () => {
   // Shift + ` i o [ ] j n / on Kedmanee (TIS 820-2538, as xkeyboard-config th(basic) and Windows ship it).
   assert.equal(convertText("~IO{}JN?", "us", "thai").text, "%ณฯฐ,๋์ฦ");
+});
+
+test("AltGr characters are not mapped, so they pass through unchanged", () => {
+  assert.equal(convertText("€", "german", "us").text, "€");
+  // € is AltGr-only on these layouts: on no key's plain or Shift level
+  for (const key of ["german", "french", "spanish"]) {
+    const onKeys = new Set([...LAYOUTS[key].unshifted, ...LAYOUTS[key].shifted]);
+    assert.ok(!onKeys.has("€"), key);
+    assert.equal(convertText("€", key, "thai").text, "€");
+  }
 });
