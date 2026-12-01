@@ -14,8 +14,8 @@ for (const file of ["layouts.js", "kana-data.js", "kana.js"]) {
   // const/function declarations stay in the script scope; expose what we need.
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
 }
-const { LAYOUTS, SLOTS, convertText, keyUsage, scriptScore, romajiToKana, KANA_TABLE, SOKUON_CONSONANTS } = vm.runInContext(
-  "({ LAYOUTS, SLOTS, convertText, keyUsage, scriptScore, romajiToKana, KANA_TABLE, SOKUON_CONSONANTS })",
+const { LAYOUTS, SLOTS, convertText, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS } = vm.runInContext(
+  "({ LAYOUTS, SLOTS, convertText, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS })",
   sandbox,
 );
 const keys = Object.keys(LAYOUTS);
@@ -293,5 +293,35 @@ test("AltGr characters are not mapped, so they pass through unchanged", () => {
     const onKeys = new Set([...LAYOUTS[key].unshifted, ...LAYOUTS[key].shifted]);
     assert.ok(!onKeys.has("€"), key);
     assert.equal(convertText("€", key, "thai").text, "€");
+  }
+});
+
+// Mora strip: segments are [romaji, kana] pairs; plain arrays for deepEqual across realms.
+const segs = (text, type = "hiragana") => Array.from(romajiSegments(text, type), ([r, k]) => [r, k]);
+
+test("mora segments split sokuon, ん and long vowels into their own chunks", () => {
+  assert.deepEqual(segs("kitte"), [["ki", "き"], ["t", "っ"], ["te", "て"]]);
+  assert.deepEqual(segs("shinbun"), [["shi", "し"], ["n", "ん"], ["bu", "ぶ"], ["n", "ん"]]);
+  assert.deepEqual(segs("gen'in"), [["ge", "げ"], ["n'", "ん"], ["i", "い"], ["n", "ん"]]);
+  assert.deepEqual(segs("kanna"), [["ka", "か"], ["n", "ん"], ["na", "な"]]);
+  assert.deepEqual(segs("honn"), [["ho", "ほ"], ["nn", "ん"]]);
+  assert.deepEqual(segs("kyuuto", "katakana"), [["kyu", "キュ"], ["u", "ー"], ["to", "ト"]]);
+  assert.deepEqual(segs("konnichiwa sensei"), [["konnichiwa", "こんにちは"], [" ", " "], ["se", "せ"], ["n", "ん"], ["se", "せ"], ["i", "い"]]);
+  assert.deepEqual(segs("qa!"), [["q", "q"], ["a", "あ"], ["!", "!"]]);
+});
+
+test("mora segments always join back to the input and to the output (seeded)", () => {
+  const random = rng(10);
+  const alphabet = "aiueokstnhmyrwgzdbpjcfvlqxKN' ,.-!\n";
+  const words = ["konnichiwa", "Konbanwa", "kitte", "honn", "gen'in", "kyuuto"];
+  for (let n = 0; n < 3000; n++) {
+    let text = Array.from({ length: 1 + Math.floor(random() * 25) }, () => alphabet[Math.floor(random() * alphabet.length)]).join("");
+    if (random() < 0.3) text += " " + words[Math.floor(random() * words.length)];
+    for (const type of ["hiragana", "katakana"]) {
+      const pairs = romajiSegments(text, type);
+      assert.equal(pairs.map(([r]) => r).join(""), text, JSON.stringify(text));
+      assert.equal(pairs.map(([, k]) => k).join(""), romajiToKana(text, type), JSON.stringify(text));
+      assert.ok(pairs.every(([r]) => r.length > 0), "no empty chunk");
+    }
   }
 });

@@ -18,99 +18,86 @@ const WORD_EXCEPTIONS = {
 };
 
 function romajiToKana(input, kanaType) {
-  const key = kanaType === "katakana" ? "kata" : "hira";
-  // Words are runs of letters and apostrophes. Every rule below already stops
-  // at a non-letter, so converting word by word gives the same result as
-  // converting the whole string, except that exceptions now match per word.
-  return input.replace(/[a-zA-Z']+/g, (word) => WORD_EXCEPTIONS[word.toLowerCase()]?.[key] ?? hepburn(word, kanaType));
+  return romajiSegments(input, kanaType)
+    .map(([, kana]) => kana)
+    .join("");
 }
 
-// The Hepburn rules for one word.
-function hepburn(input, kanaType) {
+// The conversion as [source, output] pairs that join back to the input and to
+// the result: one pair per mora, small tsu, ん, long-vowel mark, exception word,
+// and per character left as it is. The Romaji page draws its mora strip from it.
+function romajiSegments(input, kanaType) {
   const key = kanaType === "katakana" ? "kata" : "hira";
+  const segments = [];
+  // Words are runs of letters and apostrophes. Every rule below stops at a
+  // non-letter, so converting word by word changes nothing except that the
+  // exceptions match per word.
+  for (const [, word, other] of input.matchAll(/([a-zA-Z']+)|([^a-zA-Z']+)/g)) {
+    if (other) {
+      for (const ch of other) segments.push([ch, ch]);
+      continue;
+    }
+    const exception = WORD_EXCEPTIONS[word.toLowerCase()];
+    if (exception) segments.push([word, exception[key]]);
+    else segments.push(...hepburn(word, kanaType));
+  }
+  return segments;
+}
 
-  let out = "";
+// The Hepburn rules for one word (letters and apostrophes only), as segments.
+function hepburn(word, kanaType) {
+  const key = kanaType === "katakana" ? "kata" : "hira";
+  const tsu = kanaType === "katakana" ? "ッ" : "っ";
+  const n = kanaType === "katakana" ? "ン" : "ん";
+  const segments = [];
   let lastVowel = null;
   let i = 0;
+  // take `len` letters of the word as one segment that became `kana`
+  const take = (len, kana, vowel = null) => {
+    segments.push([word.slice(i, i + len), kana]);
+    lastVowel = vowel;
+    i += len;
+  };
 
-  while (i < input.length) {
-    const ch = input[i];
-
-    if (!/[a-zA-Z']/.test(ch)) {
-      out += ch;
-      lastVowel = null;
-      i++;
-      continue;
-    }
-
-    const lower = input.slice(i).toLowerCase();
+  while (i < word.length) {
+    const lower = word.slice(i).toLowerCase();
+    const c0 = lower[0];
+    const c1 = lower[1];
 
     // sokuon: doubled consonant (not n) -> small tsu, consume one letter
-    const c0 = lower[0],
-      c1 = lower[1];
     if (c1 && c0 === c1 && c0 !== "n" && SOKUON_CONSONANTS.has(c0)) {
-      out += kanaType === "katakana" ? "ッ" : "っ";
-      lastVowel = null;
-      i += 1;
+      take(1, tsu);
       continue;
     }
 
-    // n handling
     if (c0 === "n") {
-      if (lower[1] === "'") {
-        out += kanaType === "katakana" ? "ン" : "ん";
-        lastVowel = null;
-        i += 2;
+      if (c1 === "'") {
+        take(2, n);
         continue;
       }
-      if (lower[1] === "n") {
-        out += kanaType === "katakana" ? "ン" : "ん";
-        lastVowel = null;
+      if (c1 === "n") {
         // nothing left for the second n to start, so it was typed only to close ん
-        i += /[a-z']/.test(lower[2] || "") ? 1 : 2;
+        take(lower[2] ? 1 : 2, n);
         continue;
       }
-      const nextIsVowelOrY = lower[1] && /[aiueoy]/.test(lower[1]);
-      if (!nextIsVowelOrY) {
-        out += kanaType === "katakana" ? "ン" : "ん";
-        lastVowel = null;
-        i += 1;
+      if (!c1 || !/[aiueoy]/.test(c1)) {
+        take(1, n);
         continue;
       }
       // else fall through to normal table lookup (na, ni, nya, ...)
     }
 
-    // greedy longest-match against the mora table (3, then 2, then 1 chars)
-    let matched = false;
-    for (const len of [3, 2, 1]) {
-      if (lower.length < len) continue; // don't let a short trailing slice masquerade as a longer match
-      const chunk = lower.slice(0, len);
-      const entry = KANA_TABLE[chunk];
-      if (!entry) continue;
-
+    // greedy longest-match against the mora table (3, then 2, then 1 letters)
+    const len = [3, 2, 1].find((l) => lower.length >= l && KANA_TABLE[lower.slice(0, l)]);
+    if (len) {
+      const entry = KANA_TABLE[lower.slice(0, len)];
       // bare-vowel repeat in katakana -> long-vowel mark instead of the vowel kana
-      if (
-        kanaType === "katakana" &&
-        len === 1 &&
-        /[aiueo]/.test(chunk) &&
-        chunk === lastVowel
-      ) {
-        out += "ー";
-      } else {
-        out += entry[key];
-      }
-      lastVowel = entry.vowel;
-      i += len;
-      matched = true;
-      break;
-    }
-
-    if (!matched) {
-      out += ch; // unrecognized letter, e.g. stray consonant with no vowel
-      lastVowel = null;
-      i++;
+      const long = kanaType === "katakana" && len === 1 && c0 === lastVowel;
+      take(len, long ? "ー" : entry[key], entry.vowel);
+    } else {
+      take(1, word[i]); // unrecognized letter or apostrophe, e.g. a stray consonant
     }
   }
 
-  return out;
+  return segments;
 }
