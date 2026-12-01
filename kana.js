@@ -9,20 +9,25 @@
 //   - repeated vowel: hiragana spells it out (kyuu -> きゅう),
 //     katakana contracts it to a long-vowel mark (kyuu -> キュー)
 
+// A few extremely common words are spelled with は (historical particle
+// spelling) but typed and pronounced "wa". No phonetic rule derives them, so
+// they are whole-word overrides, applied to each word of the input.
+const WORD_EXCEPTIONS = {
+  konnichiwa: { hira: "こんにちは", kata: "コンニチハ" },
+  konbanwa: { hira: "こんばんは", kata: "コンバンハ" },
+};
+
 function romajiToKana(input, kanaType) {
   const key = kanaType === "katakana" ? "kata" : "hira";
+  // Words are runs of letters and apostrophes. Every rule below already stops
+  // at a non-letter, so converting word by word gives the same result as
+  // converting the whole string, except that exceptions now match per word.
+  return input.replace(/[a-zA-Z']+/g, (word) => WORD_EXCEPTIONS[word.toLowerCase()]?.[key] ?? hepburn(word, kanaType));
+}
 
-  // A few extremely common words are spelled with は/へ (historical particle
-  // spelling) but typed and pronounced "wa"/"e". These can't be derived from
-  // phonetics alone, so they're handled as whole-word overrides.
-  const WORD_EXCEPTIONS = {
-    konnichiwa: { hira: "こんにちは", kata: "コンニチハ" },
-    konbanwa: { hira: "こんばんは", kata: "コンバンハ" },
-  };
-  const lowerWhole = input.toLowerCase();
-  if (WORD_EXCEPTIONS[lowerWhole]) {
-    return WORD_EXCEPTIONS[lowerWhole][key];
-  }
+// The Hepburn rules for one word.
+function hepburn(input, kanaType) {
+  const key = kanaType === "katakana" ? "kata" : "hira";
 
   let out = "";
   let lastVowel = null;

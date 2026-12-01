@@ -44,7 +44,7 @@ These hold for every feature, old or new.
 
 - Every `KANA_TABLE` entry carries `hira`, `kata` and the `vowel` it ends on (the long-vowel rule needs it).
 - Every spelling rule in the Romaji page notes has a test in `tests/engines.test.cjs`, and every `KANA_TABLE` entry is tested on its own automatically.
-- Spelling exceptions that no phonetic rule can derive (こんにちは, こんばんは) are whole-word overrides in `kana.js`, listed in the page notes and README.
+- Spelling exceptions that no phonetic rule can derive (こんにちは, こんばんは) are whole-word overrides in `kana.js` (`WORD_EXCEPTIONS`), matched against each word of the input, and listed in the page notes and README.
 
 ## Interface
 
