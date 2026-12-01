@@ -45,6 +45,25 @@ function populateSelects() {
   }
   els.fromSelect.value = "thai";
   els.toSelect.value = "us";
+  // A shared link (index.html?from=us&to=thai) picks the pair; unknown keys are ignored.
+  const query = new URLSearchParams(location.search);
+  for (const [name, select] of [["from", els.fromSelect], ["to", els.toSelect]]) {
+    const key = query.get(name);
+    if (Object.hasOwn(LAYOUTS, key)) select.value = key;
+  }
+}
+
+// Keep the address bar on the current pair so the page can be shared as a fix.
+// Only the two layout keys go in the URL, never the text (privacy invariant).
+function syncUrl() {
+  const url = new URL(location.href);
+  url.searchParams.set("from", els.fromSelect.value);
+  url.searchParams.set("to", els.toSelect.value);
+  try {
+    history.replaceState(history.state, "", url);
+  } catch {
+    // some browsers refuse replaceState on file:// pages; the pickers still work
+  }
 }
 
 // A combining mark (Thai vowel and tone marks) is shown on a dotted circle.
@@ -180,6 +199,7 @@ function doConvert({ animate = false } = {}) {
 }
 
 function onLayoutChange() {
+  syncUrl();
   renderKeyboard();
   replay(els.keyboard, "roll", 900);
   doConvert({ animate: true });

@@ -8,15 +8,13 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 ## Now
 
-Show more of the mechanism, and make a fix easy to share.
+Work anywhere, connection or not.
 
-**Shareable settings in the URL** (stated 2026-11-12, [#5](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/5)). `index.html?from=us&to=thai` opens with that pair chosen, so a link can say "this is how to fix it". Text is never put in the URL (privacy invariant). *Done when* both pickers restore from the query string and update it on change.
+**Install and use offline** (stated 2026-11-12, [#6](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/6)). The keycap icon set is ready; add a web app manifest and a small service worker so the tools install on phones and work without a connection. *Done when* the site passes the browser's install check and loads in airplane mode.
 
 ## Next
 
 Make the tools better at their job.
-
-**Install and use offline** (stated 2026-11-12, [#6](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/6)). The keycap icon set is ready; add a web app manifest and a small service worker so the tools install on phones and work without a connection. *Done when* the site passes the browser's install check and loads in airplane mode.
 
 **Keyboard shortcuts** (stated 2026-11-12, [#7](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/7)). ⌘/Ctrl+Enter to copy the result, ⌘/Ctrl+Shift+S to swap layouts, shown in a small hint. *Done when* every shortcut is announced and listed in the page notes.
 
