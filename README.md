@@ -20,6 +20,7 @@ Two small, dependency-free browser tools for a keyboard gone wrong: fix text typ
 - **The mechanism on screen:** Layout Fix shows a live key map, each key carrying the character you typed (top-left) and the one you meant (bottom-right), with the keys your text used lit up; a key you mostly typed with Shift shows its Shift characters; Romaji → Kana lights the kana in your result on a kana chart.
 - **Typed out, like a typewriter:** pasted text types itself into the result while the matching keys strike; Copy confirms with a check and a small "Copied" slip.
 - **Display settings:** Mode (System, Light, Dark) and Paper (Parchment, Carbon Copy, Ledger Green, Blueprint, Kraft), each paper in light and dark, remembered on your device.
+- **Install it, use it offline:** both tools install as an app on phones and desktops and keep working without a connection.
 - **Made for every screen:** on phones the keyboard splits into two half-boards; everything works by keyboard and with reduced motion.
 
 ## Getting started
@@ -87,7 +88,7 @@ Spot something off? Open an issue or PR.
 
 ## Privacy
 
-Nothing you type is stored or sent anywhere: both conversions run in your browser. Your Mode and Paper choices are kept in the browser's local storage. The Layout Fix address holds the two chosen layout names and nothing else. The fonts ship with the site, so the pages make no request to anyone else.
+Nothing you type is stored or sent anywhere: both conversions run in your browser. Your Mode and Paper choices are kept in the browser's local storage. The Layout Fix address holds the two chosen layout names and nothing else. The fonts ship with the site, so the pages make no request to anyone else. To work offline, the browser keeps a copy of the site's own files (never your text).
 
 ## Development
 
@@ -116,6 +117,9 @@ style.css           shared styling: five papers, each in light and dark
 theme.js            Display settings: Mode and Paper
 custom-select.js    styled layout pickers (the hidden <select> keeps the value)
 typewriter.js       typed-out result, key strikes and Copy (both pages)
+offline.js          registers the service worker (both pages)
+sw.js               service worker: caches the site so it works offline
+manifest.webmanifest  install name, colours and icons
 script.js           Layout Fix wiring and the key map
 layouts.js          keyboard layout tables + conversion engine
 kana-data.js        Hepburn romaji → kana lookup table
