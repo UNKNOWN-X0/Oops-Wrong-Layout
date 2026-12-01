@@ -1,7 +1,7 @@
 # Graph Report - Oops-Wrong-Layout  (2026-12-01)
 
 ## Corpus Check
-- 31 files · ~44,837 words
+- 31 files · ~45,472 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: .woff2 11, (none) 4, .webmanifest 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `799aa4ab`
+- Built from commit: `a504ede1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -45,12 +45,12 @@
 2. `Project standards` - 11 edges
 3. `Design System: Oops/Wrong Layout` - 9 edges
 4. `Product` - 9 edges
-5. `Contributor Covenant Code of Conduct` - 8 edges
-6. `doConvert()` - 8 edges
+5. `doConvert()` - 8 edges
+6. `Contributor Covenant Code of Conduct` - 8 edges
 7. `enhanceSelect()` - 7 edges
 8. `README` - 7 edges
-9. `attributes` - 6 edges
-10. `attributes` - 6 edges
+9. `Roadmap` - 6 edges
+10. `onLayoutChange()` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Kana data` --references--> `romajiSegments()`  [INFERRED]

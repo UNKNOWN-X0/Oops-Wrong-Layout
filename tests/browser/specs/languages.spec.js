@@ -1,0 +1,64 @@
+// The interface in English, Thai and Japanese (#11): follows the browser, a
+// manual choice applies live without losing the text, persists, and Auto
+// returns to the browser language; no English is left on a translated page.
+import { test, expect } from "@playwright/test";
+import { paste, result } from "./helpers.js";
+
+// Visible English words still on the page, allowing names, code and keys.
+const leftovers = (page) =>
+  page.evaluate(() => {
+    const allow =
+      /^(Oops|Wrong|Layout|Parchment|Carbon|Copy|Ledger|Green|Blueprint|Kraft|Enter|Shift|AltGr|QWERTY|QWERTZ|AZERTY|ES|US|Dvorak|Colemak|InScript|Kedmanee|Punto|Switcher|Thanate|Amornjiraporn|Focus|Made|by|English|Ctrl|ma|y|n|A|B|S|dead|key|set)$/;
+    const out = new Set();
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const el = walk.currentNode.parentElement;
+      if (!el || !el.offsetParent || el.closest("code, kbd, .cap, .chart, #mora, #runs, .text-out, textarea, .listbox, .select-preview, .opt-preview")) continue;
+      for (const word of walk.currentNode.textContent.match(/[A-Za-z]{2,}/g) || []) if (!allow.test(word)) out.add(word);
+    }
+    return [...out];
+  });
+
+for (const [locale, lang, title] of [
+  ["th-TH", "th", "แก้แป้นผิดภาษา"],
+  ["ja-JP", "ja", "配列ミス修正"],
+  ["en-GB", "en", "Layout Fix"],
+]) {
+  test(`a ${locale} browser gets the ${lang} interface, fully translated`, async ({ browser, page: base }) => {
+    const context = await browser.newContext({ locale, viewport: base.viewportSize() });
+    const page = await context.newPage();
+    await page.goto("/index.html?from=us&to=thai");
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page.locator("h1")).toHaveText(title);
+    await paste(page, "#input", "l;ylfu");
+    if (lang !== "en") expect(await leftovers(page)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.goto("/romaji.html");
+    await paste(page, "#romajiInput", "kitte qx");
+    if (lang !== "en") expect(await leftovers(page)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await context.close();
+  });
+}
+
+test("a manual language applies live, keeps the text, persists, and Auto undoes it", async ({ browser, page: base }) => {
+  const context = await browser.newContext({ locale: "en-US", viewport: base.viewportSize() });
+  const page = await context.newPage();
+  await page.goto("/index.html?from=us&to=thai");
+  await paste(page, "#input", "l;ylfu");
+  await page.click("#settingsBtn");
+  await page.click('label:has(input[name="lang"][value="th"])');
+  await expect(page.locator("h1")).toHaveText("แก้แป้นผิดภาษา");
+  expect(await page.inputValue("#input")).toBe("l;ylfu");
+  expect(await result(page)).toBe("สวัสดี");
+  await expect(page.locator("#toLayoutBtn .select-value")).toHaveText("ไทย (เกษมณี)");
+  await expect(page.locator("#status")).toContainText("แปลงแล้ว");
+  await expect(page.locator("#langLabel")).toHaveText("ภาษา");
+  await page.reload();
+  await expect(page.locator("h1")).toHaveText("แก้แป้นผิดภาษา");
+  await page.click("#settingsBtn");
+  await page.click('label:has(input[name="lang"][value="auto"])');
+  await expect(page.locator("h1")).toHaveText("Layout Fix");
+  expect(await page.evaluate(() => localStorage.getItem("lang"))).toBeNull();
+  await context.close();
+});
