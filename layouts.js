@@ -868,6 +868,23 @@ function convertText(text, fromKey, toKey) {
   return { text: out, misses };
 }
 
+// Which physical key, and which Shift level, produced each character of `text`
+// typed in `fromKey`: per-slot plain and shifted counts, plus the slot of each
+// code point (-1 when the character is on no key). The key map uses it to light
+// keys and to show the level the text used.
+function keyUsage(text, fromKey) {
+  const reverse = LAYOUTS[fromKey].reverse;
+  const plain = new Array(SLOTS.length).fill(0);
+  const shifted = new Array(SLOTS.length).fill(0);
+  const slots = Array.from(text, (ch) => {
+    const hit = reverse.get(ch);
+    if (!hit) return -1;
+    (hit.shifted ? shifted : plain)[hit.slotIndex]++;
+    return hit.slotIndex;
+  });
+  return { plain, shifted, slots };
+}
+
 // Rough heuristic: score how "plausible" a string looks for a layout's script,
 // used to guess which direction the user probably meant.
 function scriptScore(text, key) {

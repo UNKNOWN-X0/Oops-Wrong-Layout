@@ -14,8 +14,8 @@ for (const file of ["layouts.js", "kana-data.js", "kana.js"]) {
   // const/function declarations stay in the script scope; expose what we need.
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
 }
-const { LAYOUTS, SLOTS, convertText, scriptScore, romajiToKana, KANA_TABLE, SOKUON_CONSONANTS } = vm.runInContext(
-  "({ LAYOUTS, SLOTS, convertText, scriptScore, romajiToKana, KANA_TABLE, SOKUON_CONSONANTS })",
+const { LAYOUTS, SLOTS, convertText, keyUsage, scriptScore, romajiToKana, KANA_TABLE, SOKUON_CONSONANTS } = vm.runInContext(
+  "({ LAYOUTS, SLOTS, convertText, keyUsage, scriptScore, romajiToKana, KANA_TABLE, SOKUON_CONSONANTS })",
   sandbox,
 );
 const keys = Object.keys(LAYOUTS);
@@ -115,6 +115,25 @@ test("a character keeps its Shift level: unshifted maps to unshifted, shifted to
       });
     }
   }
+});
+
+test("key usage records the key and Shift level of each character: L is the l key, shifted", () => {
+  const slot = SLOTS.indexOf("l");
+  const { plain, shifted, slots } = keyUsage("L", "us");
+  assert.deepEqual([...slots], [slot]);
+  assert.equal(shifted[slot], 1);
+  assert.equal(plain[slot], 0);
+  // the key map then shows that key's shifted target on Thai
+  assert.equal(LAYOUTS.thai.shifted[slot], convertText("L", "us", "thai").text);
+});
+
+test("key usage counts plain and shifted uses separately, and skips off-keyboard characters", () => {
+  const { plain, shifted, slots } = keyUsage("Ll l ✓", "us");
+  const slot = SLOTS.indexOf("l");
+  assert.equal(plain[slot], 2);
+  assert.equal(shifted[slot], 1);
+  assert.deepEqual([...slots], [slot, slot, -1, slot, -1, -1]);
+  assert.equal(plain.reduce((a, b) => a + b) + shifted.reduce((a, b) => a + b), 3);
 });
 
 test("converting to the same layout changes nothing", () => {
