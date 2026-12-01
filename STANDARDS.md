@@ -65,7 +65,8 @@ These hold for every feature, old or new.
 - Every control has an accessible name; labels stay attached to the control they describe.
 - Everything works by keyboard: Tab order follows the page, pickers support arrows, Home/End, Enter, Escape and type-ahead, and Escape returns focus to the control that opened a popup.
 - Focus is always visible (2 px accent ring).
-- Status changes that matter (copied, no match, direction swapped) are announced through the polite live region.
+- Status changes that matter (copied, nothing to copy, no match, layouts swapped by button, shortcut or auto-detect) are announced through the polite live region.
+- Keyboard shortcuts use ⌘ on Apple devices and Ctrl elsewhere, are declared with `aria-keyshortcuts` on the control they trigger, and are listed in the page notes: ⌘/Ctrl+Enter copies (both pages), ⌘/Ctrl+Shift+S swaps layouts (Layout Fix).
 - Non-Latin output is marked with `lang` where the language is known (`lang="ja"` on kana output).
 
 ## Copy

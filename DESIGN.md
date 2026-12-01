@@ -425,6 +425,9 @@ Quiet paper buttons with one inked exception.
 ### Copied Slip
 A small paper tag (label type, sheet fill, strong-rule outline, 4px corners) that rises out of the top of the Copy button like paper off the platen: clipped from the bottom, it unrolls, holds, and lifts away over 1.4s. A polite live region announces the copy (or the hand-copy fallback) for screen readers.
 
+### Key Hint
+Key names in `<kbd>` chips: Martian Mono 500 11px (10px inside the notes) in Faded Sepia on the keycap colour, a light rule plus a 1px inset front edge so it reads as a key, 3px corners. Beside Copy it shows the copy shortcut (⌘ on Apple devices, Ctrl elsewhere), vertically centred 10px to the left of the button, and is hidden on touch or coarse-pointer devices. The notes list every shortcut with the same chips.
+
 ### Inputs / Fields
 - **Layout picker:** a custom listbox button over the native select, which stays in the page hidden as the source of truth. The button: sheet background, light rule border, 6px corners, 44px tall, 12px side padding, the layout name in body text, its home-row preview in muted mono at the right, then a muted 14px chevron that turns over when open. Hover and open darken the border. Each field has a mono uppercase label above it.
 - **Listbox:** sheet, strong-rule outline, 10px corners, 6px padding, listbox overlay shadow, at most 340px tall before it scrolls. Options are 6px rows (9px by 10px) with name, preview and a 16px accent check; the pointer or keyboard highlight fills an option with the keycap tone; the selected option is set at 600 and shows the check. Arrow keys, Home, End, Enter, Space, Escape, Tab and type-ahead work as in a native select.

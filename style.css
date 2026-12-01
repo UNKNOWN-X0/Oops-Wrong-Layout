@@ -880,6 +880,29 @@ h1 {
   right: 16px;
   bottom: 14px;
 }
+/* key hint to the left of Copy; only where a keyboard is likely (fine pointer) */
+.keys {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  gap: 3px;
+}
+kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: inset 0 -1px 0 var(--line); /* the key's front edge */
+  background: var(--key);
+  color: var(--muted);
+  font: 500 11px var(--mono);
+}
+@media (hover: none), (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+}
 .btn.primary {
   background: var(--accent);
   border-color: var(--accent);
@@ -1151,6 +1174,12 @@ h1 {
   margin: 0;
   color: var(--muted);
   max-width: 68ch;
+}
+.notes p + p {
+  margin-top: 8px;
+}
+.notes kbd {
+  font-size: 10px;
 }
 .notes code {
   font: 13px var(--mono), var(--script);

@@ -205,7 +205,7 @@ function onLayoutChange() {
   doConvert({ animate: true });
 }
 
-function swapLayouts() {
+function swapLayouts({ announce = true } = {}) {
   const f = els.fromSelect.value;
   els.fromSelect.value = els.toSelect.value;
   els.toSelect.value = f;
@@ -215,6 +215,8 @@ function swapLayouts() {
   // Also swap the text, so swap then convert round-trips naturally.
   if (writer.value) els.input.value = writer.value;
   onLayoutChange();
+  if (announce)
+    els.announce.textContent = `Layouts swapped: ${shortName(LAYOUTS[els.fromSelect.value])} to ${shortName(LAYOUTS[els.toSelect.value])}.`;
 }
 
 function autoDetect() {
@@ -225,7 +227,7 @@ function autoDetect() {
   const looksLikeFrom = scriptScore(text, els.fromSelect.value);
   const looksLikeTo = scriptScore(text, els.toSelect.value);
   if (looksLikeTo > looksLikeFrom) {
-    swapLayouts();
+    swapLayouts({ announce: false });
     for (const s of [els.fromSelect, els.toSelect]) replay(s.closest(".select"), "flash", 900);
     els.announce.textContent = "Layouts swapped: the text looked like it was typed the other way round.";
   } else {
@@ -252,6 +254,13 @@ els.input.addEventListener("input", (e) => {
 });
 els.fromSelect.addEventListener("change", onLayoutChange);
 els.toSelect.addEventListener("change", onLayoutChange);
-els.swapBtn.addEventListener("click", swapLayouts);
+els.swapBtn.addEventListener("click", () => swapLayouts());
+// ⌘/Ctrl+Shift+S swaps; the tooltip names the key for this device.
+els.swapBtn.title = `Swap layouts (${isApple ? "⌘⇧S" : "Ctrl+Shift+S"})`;
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "s" || !e.shiftKey || !hasMod(e)) return;
+  e.preventDefault();
+  swapLayouts();
+});
 els.autoBtn.addEventListener("click", autoDetect);
 wireCopy(els.copyBtn, () => writer.value, els.announce);
