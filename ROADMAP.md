@@ -18,11 +18,15 @@ Reach more people, and handle mixed text.
 
 Round out the scripts already supported.
 
+**Check installing in Safari and on a phone** (stated 2026-12-01, [#30](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/30)). Install was checked only in Chromium; add to Dock in macOS Safari, add to Home Screen on iOS, and install on Android, then fix what turns up. *Done when* all three install with the right icon and name and load offline. Needs real devices, so the owner runs it.
+
 **Kanji in the bundled font** (stated 2026-12-01, [#19](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/19)). The bundled Noto Sans JP holds kana only, so pasted kanji render in the system font. Ship the Jōyō kanji as their own lazily loaded file, or document the fallback. *Done when* kanji render in the bundled face without slowing kana-only pages, or the README states the fallback.
 
 ## Later
 
 New engines.
+
+**Auto-detect for two Latin layouts** (stated 2026-12-01, [#29](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/29)). English, Dvorak, Colemak, German, French and Spanish share a script, so auto-detect cannot tell their direction. A small, inspectable letter-pair statistic could, as long as it says so when it cannot tell. *Done when* sentences between any two Latin layouts detect correctly or say they cannot.
 
 **Korean (2-set) engine** (stated 2026-12-01, [#20](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/20)). Split from More layouts: Korean composes jamo into syllable blocks, so it needs its own pure engine and design before it is promised. *Done when* a design is agreed and, if built, `gksrmf` ↔ 한글 round-trips with tests.
 

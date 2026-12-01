@@ -1,7 +1,7 @@
 # Graph Report - Oops-Wrong-Layout  (2026-12-01)
 
 ## Corpus Check
-- 22 files · ~34,983 words
+- 22 files · ~35,190 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 14 file(s) not represented in the graph (top: .woff2 8, (none) 4, .webmanifest 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c0db3d94`
+- Built from commit: `e4b99cd9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -42,8 +42,8 @@
 5. `doConvert()` - 7 edges
 6. `enhanceSelect()` - 7 edges
 7. `README` - 7 edges
-8. `onLayoutChange()` - 6 edges
-9. `Roadmap` - 6 edges
+8. `Roadmap` - 6 edges
+9. `onLayoutChange()` - 6 edges
 10. `replay()` - 5 edges
 
 ## Surprising Connections (you probably didn't know these)
