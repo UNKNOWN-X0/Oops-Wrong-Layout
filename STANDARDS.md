@@ -72,6 +72,7 @@ These hold for every feature, old or new.
 - Status changes that matter (copied, nothing to copy, no match, layouts swapped by button, shortcut or auto-detect) are announced through the polite live region.
 - Keyboard shortcuts use ⌘ on Apple devices and Ctrl elsewhere, are declared with `aria-keyshortcuts` on the control they trigger, and are listed in the page notes: ⌘/Ctrl+Enter copies (both pages), ⌘/Ctrl+Shift+S swaps layouts (Layout Fix).
 - Non-Latin output is marked with `lang` where the language is known (`lang="ja"` on kana output).
+- **Audited:** `tests/browser/specs/a11y.spec.js` runs axe (WCAG 2.1 A and AA) on both pages in en, th and ja, light and dark, with the settings panel, Mixed text and the mora strip showing, and checks colour contrast in every paper × mode; it must report no serious or critical finding. It runs with reduced motion so it measures settled colours. A control's visible text must be part of its accessible name (WCAG 2.5.3): extra guidance goes in visually hidden text after it, not in an `aria-label` that replaces it.
 
 ## Copy
 

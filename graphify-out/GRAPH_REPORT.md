@@ -1,17 +1,17 @@
 # Graph Report - Oops-Wrong-Layout  (2026-12-01)
 
 ## Corpus Check
-- 40 files · ~48,052 words
+- 41 files · ~48,646 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: .woff2 11, (none) 4, .webmanifest 1)
 
 ## Summary
-- 387 nodes · 482 edges · 27 communities (22 shown, 5 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.89)
+- 392 nodes · 495 edges · 27 communities (22 shown, 5 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `400215ab`
+- Built from commit: `ce5c2d8f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -47,25 +47,25 @@
 1. `Components` - 16 edges
 2. `README` - 13 edges
 3. `Project standards` - 11 edges
-4. `@playwright/test` - 10 edges
-5. `Design System: Oops/Wrong Layout` - 9 edges
-6. `Product` - 9 edges
-7. `doConvert()` - 8 edges
-8. `Contributor Covenant Code of Conduct` - 8 edges
-9. `enhanceSelect()` - 7 edges
-10. `paste()` - 7 edges
+4. `@playwright/test` - 11 edges
+5. `paste()` - 9 edges
+6. `Design System: Oops/Wrong Layout` - 9 edges
+7. `Product` - 9 edges
+8. `doConvert()` - 8 edges
+9. `Contributor Covenant Code of Conduct` - 8 edges
+10. `enhanceSelect()` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Kana data` --references--> `romajiToKana()`  [INFERRED]
-  STANDARDS.md → kana.js
-- `Kana data` --references--> `romajiSegments()`  [INFERRED]
-  STANDARDS.md → kana.js
-- `Layout data` --references--> `splitHangul()`  [INFERRED]
-  STANDARDS.md → layouts.js
+- `typeahead()` --indirect_call--> `typed()`  [INFERRED]
+  custom-select.js → tests/browser/specs/helpers.js
 - `Layout data` --references--> `composeHangul()`  [INFERRED]
   STANDARDS.md → layouts.js
-- `Google Fonts SIL Open Font License notices` --references--> `Dependency-free static browser tools`  [EXTRACTED]
-  NOTICE.md → README.md
+- `Layout data` --references--> `splitHangul()`  [INFERRED]
+  STANDARDS.md → layouts.js
+- `Kana data` --references--> `romajiSegments()`  [INFERRED]
+  STANDARDS.md → kana.js
+- `Kana data` --references--> `romajiToKana()`  [INFERRED]
+  STANDARDS.md → kana.js
 
 ## Import Cycles
 - None detected.
@@ -149,8 +149,8 @@ Cohesion: 0.33
 Nodes (5): blank_issues_enabled, contact_links, about, name, url
 
 ### Community 24 - "helpers.js"
-Cohesion: 0.21
-Nodes (11): @playwright/test, engines, widths, announced(), expectNoOverflow(), modKey(), paste(), pickers() (+3 more)
+Cohesion: 0.17
+Nodes (14): @playwright/test, engines, widths, TAGS, announced(), expectNoOverflow(), modKey(), paste() (+6 more)
 
 ### Community 25 - "package.json"
 Cohesion: 0.18
@@ -162,23 +162,23 @@ Nodes (9): Capabilities and Constraints, Evidence on Hand, Operating Context, Pl
 
 ## Knowledge Gaps
 - **7 isolated node(s):** `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction`, `Keyboard layout tables`, `Layout Fix page` (+2 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 221 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 223 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Project standards` connect `Layout Engine and Project Rules` to `layouts.js`, `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.047) - this node is a cross-community bridge._
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **What connects `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.07635467980295567 - nodes in this community are weakly interconnected._
 - **Why does `Design System: Oops/Wrong Layout` connect `Design System: Oops/Wrong Layout` to `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **Should `Layout Fix Page Logic` be split into smaller, more focused modules?**
   _Cohesion score 0.1206896551724138 - nodes in this community are weakly interconnected._
 - **Why does `Layout data` connect `layouts.js` to `Layout Engine and Project Rules`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `Project Docs and Agent Notes` be split into smaller, more focused modules?**
   _Cohesion score 0.09462365591397849 - nodes in this community are weakly interconnected._

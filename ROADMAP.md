@@ -14,8 +14,6 @@ Phase 2 starts by making every check part of the repo, then keeps the tools acce
 
 **Browser test suite in the repo, run in CI** (stated 2026-12-01, [#42](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/42)). Phase 1's interactive checks (over 500 assertions in Chromium and WebKit) ran from throwaway scripts; port them into `tests/browser/` (its own dev-only `package.json`, so the site stays dependency-free) and run them on every pull request. *Done when* the suite runs in both engines on every pull request as a required check, and a deliberately broken shortcut fails it.
 
-**Accessibility audit (axe) on both pages in all three languages** (stated 2026-12-01, [#43](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/43)). Scan both pages in en, th and ja, light and dark, with the new Phase 1 UI open, and fix every serious finding; blocked by #42. *Done when* axe reports no serious or critical issues in any language, and the scan runs in CI.
-
 **Stay instant on long text** (stated 2026-12-01, [#44](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/44)). Measure conversion, key usage and Mixed text on 20 to 100 KB of pasted text, then fix only what is slow. *Done when* a keystroke in 100 KB of text updates within 50 ms in Chromium and WebKit, with the numbers recorded.
 
 ## Next

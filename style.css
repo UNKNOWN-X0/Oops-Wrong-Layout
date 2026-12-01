@@ -233,6 +233,7 @@
 
 :root[data-paper="blueprint"][data-scheme="dark"] {
   --heat-ink: #eaf2ff;
+  --heat-scale: 0.6; /* at full scale a much-used key's tint reached #6780a5, 3.6:1 under the pale legends */
 }
 :root {
   /* script faces follow Public Sans so kana and other scripts in labels and notes use the bundled fonts */
@@ -1214,7 +1215,8 @@ kbd {
   flex: none;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: color-mix(in oklab, var(--heat-ink, var(--accent)) calc(var(--heat) * 100%), var(--key));
+  /* --heat-scale tones the tint down where a pale heat ink would sink the legends' contrast */
+  background: color-mix(in oklab, var(--heat-ink, var(--accent)) calc(var(--heat) * var(--heat-scale, 1) * 100%), var(--key));
   color: var(--ink);
   transition:
     background-color 0.25s var(--ease-out),
