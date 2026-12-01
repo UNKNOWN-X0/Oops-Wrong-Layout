@@ -8,9 +8,11 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 ## Now
 
-Reach more people, and handle mixed text.
+Cover what auto-detect and the layouts still miss.
 
-**Per-line auto-detect** (stated 2026-11-12, [#12](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/12)). Detect direction per line or per word for mixed text where only part was typed in the wrong layout. This is the first feature that guesses, so it must show what it decided and let the user undo it.
+**Auto-detect for two Latin layouts** (stated 2026-12-01, [#29](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/29)). English, Dvorak, Colemak, German, French and Spanish share a script, so auto-detect cannot tell their direction. A small, inspectable letter-pair statistic could, as long as it says so when it cannot tell. *Done when* sentences between any two Latin layouts detect correctly or say they cannot.
+
+**Korean (2-set) engine** (stated 2026-12-01, [#20](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/20)). Split from More layouts: Korean composes jamo into syllable blocks, so it needs its own pure engine and design before it is promised. *Done when* a design is agreed and, if built, `gksrmf` ↔ 한글 round-trips with tests.
 
 ## Next
 
@@ -22,11 +24,7 @@ Round out the scripts already supported.
 
 ## Later
 
-New engines.
-
-**Auto-detect for two Latin layouts** (stated 2026-12-01, [#29](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/29)). English, Dvorak, Colemak, German, French and Spanish share a script, so auto-detect cannot tell their direction. A small, inspectable letter-pair statistic could, as long as it says so when it cannot tell. *Done when* sentences between any two Latin layouts detect correctly or say they cannot.
-
-**Korean (2-set) engine** (stated 2026-12-01, [#20](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/20)). Split from More layouts: Korean composes jamo into syllable blocks, so it needs its own pure engine and design before it is promised. *Done when* a design is agreed and, if built, `gksrmf` ↔ 한글 round-trips with tests.
+Nothing scheduled yet; new ideas land here first.
 
 ## Not planned
 

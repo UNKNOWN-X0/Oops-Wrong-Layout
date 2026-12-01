@@ -90,6 +90,7 @@
           </div>
         </div>
         <button id="autoBtn" class="btn push" data-i18n="fix.auto">Auto-detect direction</button>
+        <button id="mixedBtn" class="btn toggle" aria-pressed="false" data-i18n-attr="title:mixed.title"><span data-i18n="mixed.toggle">Mixed text</span></button>
       </div>
 
       <div class="panes reveal" style="--r: 2">
@@ -116,6 +117,8 @@
         </div>
       </div>
 
+      <ol class="runs" id="runs" aria-label="Mixed text: each part and whether it was converted" data-i18n-attr="aria-label:mixed.stripAria" hidden></ol>
+
       <div class="status" id="status"></div>
       <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
 
@@ -135,6 +138,7 @@
         <div>
           <h2 data-i18n="fix.how.h">How it works</h2>
           <p data-i18n-html="fix.how.p"></p>
+          <p data-i18n-html="fix.mixed.p"></p>
           <p data-i18n-html="fix.keys.p"></p>
         </div>
         <div>

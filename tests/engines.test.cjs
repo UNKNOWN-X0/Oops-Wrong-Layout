@@ -14,8 +14,8 @@ for (const file of ["layouts.js", "kana-data.js", "kana.js"]) {
   // const/function declarations stay in the script scope; expose what we need.
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
 }
-const { LAYOUTS, SLOTS, convertText, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS } = vm.runInContext(
-  "({ LAYOUTS, SLOTS, convertText, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS })",
+const { LAYOUTS, SLOTS, convertText, convertMixed, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS } = vm.runInContext(
+  "({ LAYOUTS, SLOTS, convertText, convertMixed, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS })",
   sandbox,
 );
 const keys = Object.keys(LAYOUTS);
@@ -413,5 +413,48 @@ test("mora segments always join back to the input and to the output (seeded)", (
       assert.equal(pairs.map(([, k]) => k).join(""), romajiToKana(text, type), JSON.stringify(text));
       assert.ok(pairs.every(([r]) => r.length > 0), "no empty chunk");
     }
+  }
+});
+
+// Mixed text (#12): plain objects for deepEqual across realms
+const runs = (r) => Array.from(r.runs, ({ source, output, keep }) => ({ source, output, keep }));
+
+test("mixed text: lines already in the target script are kept, mistyped lines converted", () => {
+  const r = convertMixed("hello there\n้ำสสน\nok", "thai", "us");
+  assert.equal(r.text, "hello there\nhello\nok");
+  assert.deepEqual(runs(r), [
+    { source: "hello there\n", output: "hello there\n", keep: true },
+    { source: "้ำสสน\n", output: "hello\n", keep: false },
+    { source: "ok", output: "ok", keep: true },
+  ]);
+});
+
+test("mixed text: works per word inside one line; a word with no letters follows the run before it", () => {
+  const r = convertMixed("สวัสดี l;ylfu 123 ครับ", "us", "thai");
+  // 123 follows the mistyped word, so it converts too, as the Thai number row would give it
+  assert.equal(r.text, "สวัสดี สวัสดี ๅ/- ครับ");
+  assert.deepEqual(Array.from(r.runs, (x) => x.keep), [true, false, true]);
+});
+
+test("mixed text: a flipped run is undone, and the slots still line up with the result", () => {
+  const r = convertMixed("สวัสดี l;ylfu", "us", "thai", new Set([1]));
+  assert.equal(r.text, "สวัสดี l;ylfu");
+  // flipping the kept Thai word converts it from US, where those characters are on no key
+  const back = convertMixed("สวัสดี l;ylfu", "us", "thai", new Set([0]));
+  assert.equal(back.text, "สวัสดี สวัสดี");
+  assert.equal(back.runs[0].keep, false);
+  for (const res of [r, back]) assert.equal(res.slots.length, Array.from(res.text).length);
+});
+
+test("mixed text: two Latin layouts give no signal, so everything converts as before", () => {
+  const r = convertMixed("jdpps hello", "us", "dvorak");
+  assert.equal(r.text, convertText("jdpps hello", "us", "dvorak").text);
+  assert.ok(r.runs.every((x) => !x.keep));
+});
+
+test("mixed text: text that is all mistyped converts exactly like the whole-text conversion", () => {
+  for (const [layout, typed] of KNOWN_WORDS) {
+    const text = `${typed} ${typed}\n${typed}`;
+    assert.equal(convertMixed(text, "us", layout).text, convertText(text, "us", layout).text, layout);
   }
 });

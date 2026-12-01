@@ -7,6 +7,8 @@ const els = {
   toSelect: document.getElementById("toLayout"),
   swapBtn: document.getElementById("swapBtn"),
   autoBtn: document.getElementById("autoBtn"),
+  mixedBtn: document.getElementById("mixedBtn"),
+  runs: document.getElementById("runs"),
   copyBtn: document.getElementById("copyBtn"),
   inCount: document.getElementById("inCount"),
   outCount: document.getElementById("outCount"),
@@ -31,6 +33,10 @@ let caps = []; // slot index -> cap element
 let capLevel = []; // slot index -> the level its legends show: "unshifted" | "shifted"
 let sourceSlots = []; // code-point index of the input -> slot index (or -1)
 let resultSlots = []; // code-point index of the result -> slot index (or -1)
+// Mixed text: keep the parts that already look right. `flipped` holds the run
+// indexes the person reversed; any edit to the text or layouts clears it.
+let mixed = false;
+const flipped = new Set();
 
 const writer = createTypewriter(els.output, {
   placeholder: t("fix.outPlaceholder"),
@@ -174,7 +180,10 @@ function doConvert({ animate = false } = {}) {
   let result = text;
   let misses = 0;
   resultSlots = sourceSlots; // same layout: the result is the input
-  if (fromKey !== toKey) ({ text: result, misses, slots: resultSlots } = convertText(text, fromKey, toKey));
+  let runs = null;
+  if (fromKey !== toKey && mixed) ({ text: result, misses, slots: resultSlots, runs } = convertMixed(text, fromKey, toKey, flipped));
+  else if (fromKey !== toKey) ({ text: result, misses, slots: resultSlots } = convertText(text, fromKey, toKey));
+  renderRuns(runs);
 
   writer.set(result, { animate });
   if (animate && text) replay(els.status, "tick", 500);
@@ -193,6 +202,7 @@ function doConvert({ animate = false } = {}) {
       ["lead", `${t("fix.mapped")} <b>${mapped}</b>`],
       [misses ? "warn" : "", `${t("fix.nomatch")} <b>${misses}</b>`],
       ["", `${t("fix.struck")} <b>${struck}</b>`],
+      ...(runs ? [["", `${t("mixed.status")} <b>${runs.filter((r) => r.keep).length}</b>`]] : []),
       ["rule", t("fix.rule")],
     ]);
     if (misses)
@@ -200,7 +210,47 @@ function doConvert({ animate = false } = {}) {
   }
 }
 
+// One chip per run under the panes: what it became, and whether it was kept.
+// Selecting a chip reverses that decision.
+function renderRuns(runs) {
+  els.runs.hidden = !runs || !runs.some((r) => r.source.trim());
+  if (els.runs.hidden) return els.runs.replaceChildren();
+  els.runs.replaceChildren(
+    ...runs.flatMap((run, i) => {
+      const shown = run.output.trim();
+      if (!shown) return [];
+      const li = document.createElement("li");
+      li.className = run.keep ? "kept" : "converted";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.innerHTML = '<span class="r"></span><span class="k"></span>';
+      btn.querySelector(".r").textContent = t(run.keep ? "mixed.kept" : "mixed.converted");
+      btn.querySelector(".k").textContent = shown;
+      btn.setAttribute("aria-label", t(run.keep ? "mixed.chipKept" : "mixed.chipConverted", shown));
+      btn.addEventListener("click", () => {
+        const pos = [...els.runs.children].indexOf(li); // the strip is rebuilt; keep focus on this chip
+        if (flipped.has(i)) flipped.delete(i);
+        else flipped.add(i);
+        doConvert();
+        els.runs.children[pos]?.querySelector("button")?.focus();
+        els.announce.textContent = t(run.keep ? "mixed.flippedConverted" : "mixed.flippedKept", shown);
+      });
+      li.append(btn);
+      return [li];
+    }),
+  );
+}
+
+function setMixed(on, { announce = true } = {}) {
+  mixed = on;
+  flipped.clear();
+  els.mixedBtn.setAttribute("aria-pressed", String(on));
+  doConvert({ animate: true });
+  if (announce) els.announce.textContent = t(on ? "mixed.on" : "mixed.off");
+}
+
 function onLayoutChange() {
+  flipped.clear();
   syncUrl();
   renderKeyboard();
   replay(els.keyboard, "roll", 900);
@@ -224,6 +274,18 @@ function swapLayouts({ announce = true } = {}) {
 function autoDetect() {
   const text = els.input.value;
   if (!text.trim()) return;
+  // Some parts already look right and some don't: keep each where it stands
+  // (Mixed text) instead of swapping the whole text, and say what was decided.
+  if (els.fromSelect.value !== els.toSelect.value) {
+    const { runs } = convertMixed(text, els.fromSelect.value, els.toSelect.value);
+    const kept = runs.filter((r) => r.keep && r.source.trim()).length;
+    const converted = runs.filter((r) => !r.keep && r.source.trim()).length;
+    if (kept && converted) {
+      setMixed(true, { announce: false });
+      els.announce.textContent = t("mixed.auto", converted, kept);
+      return;
+    }
+  }
   // If the text already looks more like the "to" layout's script than the
   // "from" layout's, the layouts are probably backwards: swap them.
   const looksLikeFrom = scriptScore(text, els.fromSelect.value);
@@ -247,6 +309,7 @@ renderKeyboard();
 doConvert();
 
 els.input.addEventListener("input", (e) => {
+  flipped.clear(); // run indexes no longer match the edited text
   const single = e.inputType === "insertText" && e.data && Array.from(e.data).length === 1;
   doConvert({ animate: !single && e.inputType !== "deleteContentBackward" && e.inputType !== "deleteContentForward" });
   if (single) {
@@ -278,4 +341,5 @@ document.addEventListener("keydown", (e) => {
   swapLayouts();
 });
 els.autoBtn.addEventListener("click", autoDetect);
+els.mixedBtn.addEventListener("click", () => setMixed(!mixed));
 wireCopy(els.copyBtn, () => writer.value, els.announce);

@@ -1567,6 +1567,41 @@ function convertText(text, fromKey, toKey) {
   };
 }
 
+// Mixed text: only parts of it were typed in the wrong layout. Split it into
+// runs of words; a word is kept when it already reads as the target layout's
+// script more than the source's, otherwise converted. Words with no letters
+// (numbers, punctuation) and whitespace join the run before them. `flipped`
+// holds run indexes the person reversed. Every decision is returned, so the
+// page can show it and let it be undone.
+function convertMixed(text, fromKey, toKey, flipped = new Set()) {
+  const runs = [];
+  for (const part of text.match(/\s+|\S+/g) ?? []) {
+    const from = scriptScore(part, fromKey);
+    const to = scriptScore(part, toKey);
+    const neutral = /^\s+$/.test(part) || from === to;
+    const keep = neutral && runs.length ? runs[runs.length - 1].keep : to > from;
+    if (runs.length && runs[runs.length - 1].keep === keep) runs[runs.length - 1].source += part;
+    else runs.push({ source: part, keep });
+  }
+  let out = "";
+  let misses = 0;
+  const slots = [];
+  runs.forEach((run, i) => {
+    if (flipped.has(i)) run.keep = !run.keep;
+    if (run.keep) {
+      run.output = run.source;
+      slots.push(...Array.from(run.source, () => -1));
+    } else {
+      const converted = convertText(run.source, fromKey, toKey);
+      run.output = converted.text;
+      misses += converted.misses;
+      slots.push(...converted.slots);
+    }
+    out += run.output;
+  });
+  return { text: out, misses, slots, runs };
+}
+
 // Which physical key, and which Shift level, produced each character of `text`
 // typed in `fromKey`: per-slot plain and shifted counts, plus the slot of each
 // code point (-1 when the character is on no key). The key map uses it to light

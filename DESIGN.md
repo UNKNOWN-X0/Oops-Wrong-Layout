@@ -447,6 +447,10 @@ One button and one panel hold the three independent display choices.
 ### Pane Frame
 Two equal halves of one ruled sheet: strong 1px outline, 10px corners, strong centre rule (a horizontal rule when stacked). Each half has a mono uppercase head with its letter and role on the left ("A · Typed", "B · Fixed"; "A · Romaji", "B · Kana") and a tabular character count on the right, over a light divider. The output holds at most 340px before it scrolls, with room left at the bottom for the Copy button.
 
+### Mixed Text
+**Toggle:** a regular button that stays pressed (`aria-pressed`); pressed draws the accent border, an inset 1px accent ring and accent text, because it marks the current choice. On phones it follows Auto-detect in the controls row.
+**Strip:** Layout Fix only, between the panes and the status line, shown only while Mixed text is on. One chip per run of words: a mono uppercase label (kept / converted, Faded Sepia, 11px) above what the run became (mono plus script stack, 15px, Sepia Ink, cut with an ellipsis past 16em). Converted chips sit on the keycap colour with a light rule; kept chips have a dashed rule and no fill. Chips are buttons at least 44px tall; selecting one reverses it, keeps focus on it and announces the change. It wraps and scrolls inside itself past about three rows.
+
 ### Status Line
 A single mono uppercase line under the frame: the lead count in the accent ("Mapped", "Kana"), the miss count turning to the warning ink when it is not zero, then the plain count, with the rule of the conversion ("Same physical key → same character", "Hepburn spelling rules") pushed to the right. Empty or no-op states replace it with one sentence of sans body text.
 
