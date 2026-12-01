@@ -223,10 +223,11 @@ function renderRuns(runs) {
       li.className = run.keep ? "kept" : "converted";
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.innerHTML = '<span class="r"></span><span class="k"></span>';
+      // the visible "kept / text" is the accessible name; the hint is read after it
+      btn.innerHTML = '<span class="r"></span> <span class="k"></span><span class="sr-only"></span>';
       btn.querySelector(".r").textContent = t(run.keep ? "mixed.kept" : "mixed.converted");
       btn.querySelector(".k").textContent = shown;
-      btn.setAttribute("aria-label", t(run.keep ? "mixed.chipKept" : "mixed.chipConverted", shown));
+      btn.querySelector(".sr-only").textContent = ` ${t(run.keep ? "mixed.hintKept" : "mixed.hintConverted")}`;
       btn.addEventListener("click", () => {
         const pos = [...els.runs.children].indexOf(li); // the strip is rebuilt; keep focus on this chip
         if (flipped.has(i)) flipped.delete(i);

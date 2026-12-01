@@ -16,7 +16,8 @@ function enhanceSelect(select, { preview } = {}) {
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", `${uid}List`);
   button.innerHTML =
-    '<span class="select-value"></span><span class="select-preview" aria-hidden="true"></span>' +
+    // the preview is visible, so it stays in the accessible name (WCAG 2.5.3)
+    '<span class="select-value"></span> <span class="select-preview"></span>' +
     '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
   const list = document.createElement("ul");
