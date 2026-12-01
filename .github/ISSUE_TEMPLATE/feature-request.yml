@@ -1,0 +1,23 @@
+name: Feature request
+description: An idea for either tool, or a layout to add.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [ROADMAP.md](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/blob/main/ROADMAP.md) first: it lists what is planned and what is not (no dictionary-based conversion, no accounts, no build step).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would it help with
+      description: The text you were trying to fix, and where the tool fell short.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: For a new layout, name the platform layout it should match.
+    validations:
+      required: true

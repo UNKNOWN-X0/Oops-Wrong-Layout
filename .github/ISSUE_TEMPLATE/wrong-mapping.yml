@@ -1,0 +1,44 @@
+name: Wrong mapping
+description: A key converts to a character that the real keyboard does not type.
+title: "[Mapping] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Layouts follow named platform definitions (xkeyboard-config, or a named Windows or macOS layout, recorded in the README).
+        A source for the right character is what makes a fix possible.
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Layout
+      options: ["English (US QWERTY)", "English (Dvorak)", "English (Colemak)", "Thai (Kedmanee)", "German (QWERTZ)", "Russian (ЙЦУКЕН)", "Ukrainian (ЙЦУКЕН)", "French (AZERTY)", "Spanish (QWERTY ES)", "Hebrew", "Greek", "Arabic", "Persian", "Hindi (InScript)", "Korean (2-set)"]
+    validations:
+      required: true
+  - type: input
+    id: key
+    attributes:
+      label: Key and level
+      description: The physical key in US position, and whether Shift was held.
+      placeholder: "Shift + ; (the key right of L)"
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What it gives here
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What the real keyboard types
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Where the right character comes from, such as an xkeyboard-config symbols file, a Windows or macOS layout name, or a photo of the keyboard.
+    validations:
+      required: true

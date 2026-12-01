@@ -148,10 +148,13 @@ assets/preview.png  Screenshot for this README
 | [STANDARDS.md](STANDARDS.md) | Engineering and quality rules, and the definition of done |
 | [ROADMAP.md](ROADMAP.md) | Where the project is heading next, with an issue per item |
 | [NOTICE.md](NOTICE.md) | Third-party font and logo-glyph licences |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to report a problem or send a change |
+| [SECURITY.md](SECURITY.md) | How to report a privacy or security problem privately |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | How people treat each other here |
 
 ## Contributing
 
-Read [STANDARDS.md](STANDARDS.md) first: it covers the module boundaries, the rules for layout and kana data, the interface rules, and the checks a change has to pass. Ideas for what to build next are in [ROADMAP.md](ROADMAP.md).
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to report a wrong mapping, a bug or an idea (issue forms for each) and how to send a change; [STANDARDS.md](STANDARDS.md) has the rules and the checks it must pass. `main` is protected, so every change goes in through a pull request with the Checks workflow passing. Privacy or security problems go through [SECURITY.md](SECURITY.md), not public issues. Ideas for what to build next are in [ROADMAP.md](ROADMAP.md).
 
 ## License
 
