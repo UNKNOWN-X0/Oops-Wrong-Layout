@@ -14,8 +14,8 @@ for (const file of ["layouts.js", "kana-data.js", "kana.js"]) {
   // const/function declarations stay in the script scope; expose what we need.
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
 }
-const { LAYOUTS, SLOTS, convertText, convertMixed, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS } = vm.runInContext(
-  "({ LAYOUTS, SLOTS, convertText, convertMixed, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS })",
+const { LAYOUTS, SLOTS, convertText, convertMixed, latinDirection, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS } = vm.runInContext(
+  "({ LAYOUTS, SLOTS, convertText, convertMixed, latinDirection, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS })",
   sandbox,
 );
 const keys = Object.keys(LAYOUTS);
@@ -457,4 +457,42 @@ test("mixed text: text that is all mistyped converts exactly like the whole-text
     const text = `${typed} ${typed}\n${typed}`;
     assert.equal(convertMixed(text, "us", layout).text, convertText(text, "us", layout).text, layout);
   }
+});
+
+// Latin auto-detect (#29): a sentence per language, typed with every other Latin layout active
+const SENTENCES = {
+  en: "the weather is nice and the children are playing in the garden today",
+  de: "das wetter ist schön und die kinder spielen draußen im garten",
+  fr: "le chat dort sur le canapé et les enfants jouent dans le jardin",
+  es: "el perro corre en el parque y los niños juegan con la pelota",
+};
+const LATIN = { us: "en", dvorak: "en", colemak: "en", german: "de", french: "fr", spanish: "es" };
+
+test("Latin auto-detect is never wrong: it finds the direction or says it cannot tell", () => {
+  let decided = 0;
+  for (const to of Object.keys(LATIN)) {
+    for (const from of Object.keys(LATIN)) {
+      if (from === to) continue;
+      const typed = convertText(SENTENCES[LATIN[to]], to, from).text; // meant `to`, typed with `from` active
+      const right = latinDirection(typed, from, to);
+      const reversed = latinDirection(typed, to, from);
+      assert.ok(right === "keep" || right === "unsure", `${from} → ${to}: ${right}`);
+      assert.ok(reversed === "swap" || reversed === "unsure", `${to} → ${from} (reversed): ${reversed}`);
+      decided += (right !== "unsure") + (reversed !== "unsure");
+    }
+  }
+  assert.ok(decided >= 56, `decided ${decided} of 60`); // only US/German vs French stay unsure (see README)
+});
+
+test("Latin auto-detect decides the clearly different pairs", () => {
+  const typed = convertText(SENTENCES.en, "dvorak", "us").text; // meant Dvorak, typed on QWERTY
+  assert.equal(latinDirection(typed, "us", "dvorak"), "keep");
+  assert.equal(latinDirection(typed, "dvorak", "us"), "swap");
+  const es = convertText(SENTENCES.es, "spanish", "colemak").text;
+  assert.equal(latinDirection(es, "colemak", "spanish"), "keep");
+});
+
+test("Latin auto-detect says it cannot tell for short text, and stays out of non-Latin pairs", () => {
+  assert.equal(latinDirection("jdpps", "us", "dvorak"), "unsure");
+  assert.equal(latinDirection("l;ylfu", "us", "thai"), null);
 });

@@ -1567,6 +1567,45 @@ function convertText(text, fromKey, toKey) {
   };
 }
 
+// Direction between two Latin layouts, where the script gives no signal. Each
+// reading (as typed one way, or the other) is scored by how many of its letter
+// pairs are among the most frequent pairs of the target language. A fixed,
+// inspectable statistic, not a dictionary: it only decides with a clear margin
+// and otherwise says it cannot tell.
+const LATIN_LANG = { us: "en", dvorak: "en", colemak: "en", german: "de", french: "fr", spanish: "es" };
+const LETTER_PAIRS = {
+  en: "th he in er an re on at en nd ti es or te of ed is it al ar st to nt ng se ha as ou io le ve co me de hi ri ro ic ne ea ra ce li ch ll be ma si om ur",
+  de: "en er ch de ei te in nd ie ge st ne be es un re an he au ng se it di ic sc le da ns is me ue ss li el ra ri at ur ht ar ab lt",
+  fr: "es le de en on nt re er te el an se et la ai it me ou em ie ur qu ne ra ue is ce ti co ns un ar ll pa tr ss eu io ec",
+  es: "de es en el la os ue ar ra re er as on st ad al an ta co se ci or nt ro do to te ri ac ca un tr ab ia lo cu ie io qu",
+};
+const PAIR_SETS = Object.fromEntries(Object.entries(LETTER_PAIRS).map(([lang, pairs]) => [lang, new Set(pairs.split(" "))]));
+
+// Share of the letter pairs inside words that are common in `lang`, and how many pairs there were.
+function pairScore(text, lang) {
+  let hits = 0;
+  let total = 0;
+  for (const word of text.toLowerCase().match(/\p{L}+/gu) ?? []) {
+    const letters = Array.from(word);
+    for (let i = 1; i < letters.length; i++) {
+      total++;
+      if (PAIR_SETS[lang].has(letters[i - 1] + letters[i])) hits++;
+    }
+  }
+  return { share: total ? hits / total : 0, total };
+}
+
+// "keep" (the pickers are right), "swap" (they are the wrong way round) or
+// "unsure"; null when either layout is not a Latin one (use scriptScore).
+function latinDirection(text, fromKey, toKey) {
+  if (!LATIN_LANG[fromKey] || !LATIN_LANG[toKey]) return null;
+  const forward = pairScore(convertText(text, fromKey, toKey).text, LATIN_LANG[toKey]);
+  const backward = pairScore(convertText(text, toKey, fromKey).text, LATIN_LANG[fromKey]);
+  if (Math.min(forward.total, backward.total) < 6) return "unsure"; // too short to say
+  const margin = forward.share - backward.share;
+  return margin >= 0.12 ? "keep" : margin <= -0.12 ? "swap" : "unsure";
+}
+
 // Mixed text: only parts of it were typed in the wrong layout. Split it into
 // runs of words; a word is kept when it already reads as the target layout's
 // script more than the source's, otherwise converted. Words with no letters

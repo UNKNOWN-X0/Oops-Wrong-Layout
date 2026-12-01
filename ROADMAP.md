@@ -10,8 +10,6 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 Cover what auto-detect and the layouts still miss.
 
-**Auto-detect for two Latin layouts** (stated 2026-12-01, [#29](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/29)). English, Dvorak, Colemak, German, French and Spanish share a script, so auto-detect cannot tell their direction. A small, inspectable letter-pair statistic could, as long as it says so when it cannot tell. *Done when* sentences between any two Latin layouts detect correctly or say they cannot.
-
 **Korean (2-set) engine** (stated 2026-12-01, [#20](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/20)). Split from More layouts: Korean composes jamo into syllable blocks, so it needs its own pure engine and design before it is promised. *Done when* a design is agreed and, if built, `gksrmf` ↔ 한글 round-trips with tests.
 
 ## Next
