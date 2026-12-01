@@ -4,17 +4,17 @@ This project's own code is MIT-licensed — see [LICENSE](LICENSE).
 
 ## Fonts
 
-`style.css` imports these typefaces from Google Fonts' CDN. They are not bundled in this repository; they're fetched at runtime from `fonts.googleapis.com`.
+The typefaces are bundled in [`fonts/`](fonts/) and served with the site, so the pages make no request to a font service. Each file is a subset of the Google Fonts release (cut to the weights the pages use and to whole script blocks) built by [`fonts/subset.py`](fonts/subset.py). The family names are unchanged, and none of them is a Reserved Font Name.
 
-| Font                                                               | License                                                   |
-| ------------------------------------------------------------------ | --------------------------------------------------------- |
-| [Public Sans](https://fonts.google.com/specimen/Public+Sans)           | [SIL Open Font License 1.1](https://openfontlicense.org/) |
-| [Martian Mono](https://fonts.google.com/specimen/Martian+Mono)         | [SIL Open Font License 1.1](https://openfontlicense.org/) |
-| [Noto Sans Thai](https://fonts.google.com/noto/specimen/Noto+Sans+Thai) | [SIL Open Font License 1.1](https://openfontlicense.org/) |
-| [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP)     | [SIL Open Font License 1.1](https://openfontlicense.org/) |
-| [Noto Sans Hebrew](https://fonts.google.com/noto/specimen/Noto+Sans+Hebrew) | [SIL Open Font License 1.1](https://openfontlicense.org/) |
+| Bundled file | Font | Licence |
+| --- | --- | --- |
+| `fonts/public-sans.woff2` | [Public Sans](https://github.com/uswds/public-sans) | SIL OFL 1.1, [`fonts/OFL-PublicSans.txt`](fonts/OFL-PublicSans.txt) |
+| `fonts/martian-mono.woff2` | [Martian Mono](https://github.com/evilmartians/mono) | SIL OFL 1.1, [`fonts/OFL-MartianMono.txt`](fonts/OFL-MartianMono.txt) |
+| `fonts/noto-sans-thai.woff2` | [Noto Sans Thai](https://github.com/notofonts/thai) | SIL OFL 1.1, [`fonts/OFL-NotoSansThai.txt`](fonts/OFL-NotoSansThai.txt) |
+| `fonts/noto-sans-jp.woff2` | [Noto Sans JP](https://github.com/notofonts/noto-cjk) | SIL OFL 1.1, [`fonts/OFL-NotoSansJP.txt`](fonts/OFL-NotoSansJP.txt) |
+| `fonts/noto-sans-hebrew.woff2` | [Noto Sans Hebrew](https://github.com/notofonts/hebrew) | SIL OFL 1.1, [`fonts/OFL-NotoSansHebrew.txt`](fonts/OFL-NotoSansHebrew.txt) |
 
-The OFL permits use, modification, and redistribution, including in commercial projects, provided the fonts themselves aren't sold on their own. No action is required to use this repo as-is; this notice exists for attribution and clarity if you redistribute or fork the project.
+The OFL permits use, modification (including subsetting) and redistribution, provided the fonts are not sold on their own and each copy carries its licence, which the files above do.
 
 ## Logo
 

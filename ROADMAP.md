@@ -8,17 +8,15 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 ## Now
 
-Foundations.
-
-**Self-host the fonts** (stated 2026-11-12, [#3](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/3)). Public Sans, Martian Mono and the Noto faces load from Google Fonts, the project's only external request. Shipping the font files (subset to the characters used) makes the pages fully offline and removes a third-party call. *Done when* the network panel shows no request outside the site and NOTICE.md lists the bundled files.
-
-## Next
-
-Make the tools better at their job.
+Show more of the mechanism, and make a fix easy to share.
 
 **Shift layer on the key map** (stated 2026-11-12, [#4](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/4)). Today the map shows unshifted legends only, so shifted characters (capitals, Thai tone marks on the shift row) light the right key but show the wrong legend. Show the shifted legend when the text used it, or add a Shift toggle. *Done when* typing `L` lights the key with its shifted target.
 
 **Shareable settings in the URL** (stated 2026-11-12, [#5](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/5)). `index.html?from=us&to=thai` opens with that pair chosen, so a link can say "this is how to fix it". Text is never put in the URL (privacy invariant). *Done when* both pickers restore from the query string and update it on change.
+
+## Next
+
+Make the tools better at their job.
 
 **Install and use offline** (stated 2026-11-12, [#6](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/6)). The keycap icon set is ready; add a web app manifest and a small service worker so the tools install on phones and work without a connection. *Done when* the site passes the browser's install check and loads in airplane mode.
 
