@@ -18,6 +18,7 @@ Two small, dependency-free browser tools for a keyboard gone wrong: fix text typ
 - **Layout Fix (`index.html`):** undoes text typed in the wrong keyboard layout, across fourteen layouts.
 - **Romaji → Kana (`romaji.html`):** converts typed Japanese romaji into hiragana or katakana.
 - **The mechanism on screen:** Layout Fix shows a live key map, each key carrying the character you typed (top-left) and the one you meant (bottom-right), with the keys your text used lit up; a key you mostly typed with Shift shows its Shift characters; Romaji → Kana shows a mora strip, each romaji chunk above the kana it became (small っ and ん included), and lights the kana in your result on a kana chart.
+- **Mixed text:** when only some words were typed in the wrong layout, keeps the ones that already look right, shows every decision, and lets you reverse each.
 - **Typed out, like a typewriter:** pasted text types itself into the result while the matching keys strike; Copy confirms with a check and a small "Copied" slip.
 - **Display settings:** Mode (System, Light, Dark), Paper (Parchment, Carbon Copy, Ledger Green, Blueprint, Kraft), each paper in light and dark, and Language, remembered on your device.
 - **In English, Thai and Japanese:** the interface follows your browser's language, with a manual choice in Display settings.
@@ -61,6 +62,8 @@ English (US QWERTY, Dvorak, Colemak) · Thai (Kedmanee) · German (QWERTZ) · Ru
 1. Paste the garbled text into box **A**.
 2. Set **Typed as** and **Should have been** to the two layouts involved. Each picker previews the layout's home-row keys (a s d f g on that layout).
 3. The fix types itself out as you go, and the key map below lights up the keys your text used. Click **Auto-detect direction** if you're not sure which way round the layouts go.
+
+**Only some words mistyped?** Turn on **Mixed text** (Auto-detect does it for you when the text holds both kinds). Words that already read as the layout you meant are kept and the rest converted, line by line and word by word. Each part shows under the boxes as *kept* or *converted*; select one to reverse it. It judges by script, so it cannot tell two Latin layouts apart.
 4. Click **Copy**, or press ⌘/Ctrl + Enter. ⌘/Ctrl + Shift + S swaps the two layouts. Both are announced to screen readers and listed in the page notes; the Romaji page has the same copy shortcut.
 
 The address bar keeps the chosen pair (`index.html?from=us&to=thai`), so you can send someone a link that opens with the right layouts picked. Only the two layout names go in the link, never your text.

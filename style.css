@@ -757,6 +757,12 @@ h1 {
   cursor: not-allowed;
   transform: none;
 }
+/* an on/off button (Mixed text): pressed marks the current choice with the accent */
+.btn.toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
 .btn.icon-only {
   width: 44px;
   padding: 0;
@@ -1024,6 +1030,60 @@ kbd {
   letter-spacing: 0;
   font: 14px var(--ui);
   color: var(--ink);
+}
+
+/* ---------- mixed text (Layout Fix): each part, kept or converted; select to reverse ---------- */
+.runs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 9.5rem;
+  overflow-y: auto;
+  margin: 14px 0 0;
+  padding: 2px;
+  list-style: none;
+}
+.runs[hidden] {
+  display: none;
+}
+.runs button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 16em;
+  min-height: 44px;
+  padding: 4px 10px 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--key);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.runs button:hover {
+  border-color: var(--line-strong);
+}
+.runs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.runs .kept button {
+  border-style: dashed;
+  background: none;
+}
+.runs .r {
+  font: 500 11px var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.runs .k {
+  max-width: 100%;
+  overflow: hidden;
+  font: 15px/1.35 var(--mono), var(--script), sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ---------- mora strip (Romaji): each romaji chunk above its kana ---------- */
@@ -1483,6 +1543,9 @@ main {
   }
   .controls .push {
     order: 3;
+  }
+  .controls #mixedBtn {
+    order: 4;
   }
   .field:has(.segmented) {
     flex: 1 1 100%;

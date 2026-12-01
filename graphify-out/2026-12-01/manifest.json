@@ -18,39 +18,39 @@
     "semantic_hash": ""
   },
   "script.js": {
-    "mtime": 1796135781.9766457,
-    "seen": 1796135852.0687518,
-    "ast_hash": "0705dc7790772edf9f45216cadb21958",
+    "mtime": 1796136798.9266453,
+    "seen": 1796137149.478375,
+    "ast_hash": "0827cb2e51ab6c3e56d0c9c4867440be",
     "semantic_hash": ""
   },
   "theme.js": {
-    "mtime": 1794437892.9870918,
-    "seen": 1794438389.462636,
-    "ast_hash": "b555b07d94d9d41d0cb812baf7675b37",
+    "mtime": 1796136771.2655628,
+    "seen": 1796137149.478379,
+    "ast_hash": "74ad96f0d58693c03821958325db14ef",
     "semantic_hash": ""
   },
   "NOTICE.md": {
-    "mtime": 1796136458.8277738,
-    "seen": 1796136479.261656,
+    "mtime": 1796136516.8330119,
+    "seen": 1796137149.478384,
     "ast_hash": "6a745fe412f1d8d3caf38ea512b54252",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796136458.8282335,
-    "seen": 1796136479.2616582,
-    "ast_hash": "7a5f663faa91a44fb1aff7899f0642fc",
+    "mtime": 1796136989.1939545,
+    "seen": 1796137149.478385,
+    "ast_hash": "21e0fd9e2bffee3567337c6e0978c166",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796135907.7747364,
-    "seen": 1796136054.9473312,
-    "ast_hash": "699b18ebc1be1b3f5c621e603a784316",
+    "mtime": 1796136742.7977073,
+    "seen": 1796137149.478396,
+    "ast_hash": "6f3d4b1a54ecdbfb285a92f9ef02b0e4",
     "semantic_hash": ""
   },
   "romaji.html": {
-    "mtime": 1796136305.4366684,
-    "seen": 1796136479.2616699,
-    "ast_hash": "647b03126ff039c566ddab52bd3394ff",
+    "mtime": 1796136790.570753,
+    "seen": 1796137149.478397,
+    "ast_hash": "a7379b9b6f83527108da55318055b5a6",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "typewriter.js": {
-    "mtime": 1796115731.8087997,
-    "seen": 1796115861.9685838,
-    "ast_hash": "b7cdc90f92bcc9a1531e68e1f6a090ee",
+    "mtime": 1796136765.4150164,
+    "seen": 1796137149.47838,
+    "ast_hash": "9edc12c892fcffdb2bc92c191208bcc9",
     "semantic_hash": ""
   },
   ".impeccable/surfaces/index-html.md": {
@@ -78,21 +78,21 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1796136472.752029,
-    "seen": 1796136479.261655,
-    "ast_hash": "7574b7b3b5c74b6d28c1df3561213493",
+    "mtime": 1796136989.1952958,
+    "seen": 1796137149.478383,
+    "ast_hash": "a8815ef9bb43d6cf8cc56f59ffeb190a",
     "semantic_hash": ""
   },
   "PRODUCT.md": {
-    "mtime": 1796116639.3112893,
-    "seen": 1796135747.383992,
-    "ast_hash": "ee5d395eaef1328b69f98e85c09eccbe",
+    "mtime": 1796136989.194332,
+    "seen": 1796137149.478384,
+    "ast_hash": "ecd856c4588b3c774196f3edbf428d33",
     "semantic_hash": ""
   },
   "custom-select.js": {
-    "mtime": 1794435938.7913456,
-    "seen": 1794436721.262961,
-    "ast_hash": "04b502496a67c277309ba3498382524b",
+    "mtime": 1796136765.415258,
+    "seen": 1796137149.478367,
+    "ast_hash": "4e7995f9a48fca74396f70188c1843d3",
     "semantic_hash": ""
   },
   "icons/apple-touch-icon.png": {
@@ -126,15 +126,15 @@
     "semantic_hash": ""
   },
   "ROADMAP.md": {
-    "mtime": 1796136458.828899,
-    "seen": 1796136479.261659,
-    "ast_hash": "eb552912f3186cfffb241e78478fe37e",
+    "mtime": 1796137000.9462352,
+    "seen": 1796137149.478386,
+    "ast_hash": "b1b4d8647e68415f48a090e3318db755",
     "semantic_hash": ""
   },
   "STANDARDS.md": {
-    "mtime": 1796136095.7986507,
-    "seen": 1796136479.261659,
-    "ast_hash": "9d4b4aa9a3e29f2735ed5865d656a4aa",
+    "mtime": 1796136989.1935399,
+    "seen": 1796137149.4783869,
+    "ast_hash": "d79126b8bec3d72684029e3fbe8c0b44",
     "semantic_hash": ""
   },
   "assets/preview.png": {
@@ -150,8 +150,8 @@
     "semantic_hash": ""
   },
   "fonts/subset.py": {
-    "mtime": 1796136305.426244,
-    "seen": 1796136479.261642,
+    "mtime": 1796136516.8626864,
+    "seen": 1796137149.478368,
     "ast_hash": "73e30ea75de3b12bf9027f612dca9982",
     "semantic_hash": ""
   },
@@ -192,14 +192,14 @@
     "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1796136254.5408747,
-    "seen": 1796136479.261648,
-    "ast_hash": "845a8393ca4b8a2c5d7113eb93da0866",
+    "mtime": 1796136798.9269147,
+    "seen": 1796137149.478376,
+    "ast_hash": "7fbef3934cec1d5ff8b34f787808a4a6",
     "semantic_hash": ""
   },
   "tests/site.test.cjs": {
-    "mtime": 1796136254.5419185,
-    "seen": 1796136479.2616498,
+    "mtime": 1796136516.871749,
+    "seen": 1796137149.478378,
     "ast_hash": "42d6f9c1245b668041ca66adb2068669",
     "semantic_hash": ""
   },
@@ -228,9 +228,15 @@
     "semantic_hash": ""
   },
   "fonts/OFL-NotoSansSC.txt": {
-    "mtime": 1796136236.378812,
-    "seen": 1796136479.261666,
+    "mtime": 1796136516.835304,
+    "seen": 1796137149.478393,
     "ast_hash": "9e6561baca2756628871baf0c1e23539",
+    "semantic_hash": ""
+  },
+  "i18n.js": {
+    "mtime": 1796136888.811774,
+    "seen": 1796137149.47837,
+    "ast_hash": "aa90142af437af33bf29946e5b76d19e",
     "semantic_hash": ""
   }
 }
