@@ -59,6 +59,14 @@
   /* minus the notes' Chinese example (U+5988 U+9A6C U+9A82 U+9EBB, set in Noto Sans SC), so a kana-only page never pulls this file in */
   unicode-range: U+4E00-5987, U+5989-9A6B, U+9A6D-9A81, U+9A83-9EBA, U+9EBC-9FFF;
 }
+/* Hangul: a larger file that loads only when Korean is on screen */
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("fonts/noto-sans-kr.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+3131-318E, U+AC00-D7A3;
+}
 @font-face {
   font-family: "Noto Sans SC";
   src: url("fonts/noto-sans-sc.woff2") format("woff2");
@@ -228,9 +236,9 @@
 }
 :root {
   /* script faces follow Public Sans so kana and other scripts in labels and notes use the bundled fonts */
-  --ui: "Public Sans", "Noto Sans JP", "Noto Sans Thai", "Noto Sans Hebrew", "Noto Sans Greek", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans SC", system-ui, sans-serif;
+  --ui: "Public Sans", "Noto Sans JP", "Noto Sans Thai", "Noto Sans Hebrew", "Noto Sans Greek", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans KR", "Noto Sans SC", system-ui, sans-serif;
   --mono: "Martian Mono", ui-monospace, monospace;
-  --script: "Noto Sans Thai", "Noto Sans JP", "Noto Sans Hebrew", "Noto Sans Greek", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans SC";
+  --script: "Noto Sans Thai", "Noto Sans JP", "Noto Sans Hebrew", "Noto Sans Greek", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans KR", "Noto Sans SC";
   --gutter: clamp(16px, 4vw, 56px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --accent-soft: color-mix(in oklab, var(--heat-ink, var(--accent)) 14%, var(--key));

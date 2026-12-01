@@ -240,6 +240,7 @@ const STRINGS = {
       arabic: "อาหรับ",
       persian: "เปอร์เซีย",
       hindi: "ฮินดี (InScript)",
+      korean: "เกาหลี (2-set)",
     },
   },
   ja: {
@@ -362,6 +363,7 @@ const STRINGS = {
       arabic: "アラビア語",
       persian: "ペルシア語",
       hindi: "ヒンディー語 (InScript)",
+      korean: "韓国語 (2ボル式)",
     },
   },
 };

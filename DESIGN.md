@@ -133,13 +133,13 @@ typography:
     fontWeight: 500
     letterSpacing: "-0.02em"
   typed:
-    fontFamily: "Martian Mono, Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans SC, sans-serif"
+    fontFamily: "Martian Mono, Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans KR, Noto Sans SC, sans-serif"
     fontSize: "22px"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "-0.01em"
   typed-compact:
-    fontFamily: "Martian Mono, Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans SC, sans-serif"
+    fontFamily: "Martian Mono, Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans KR, Noto Sans SC, sans-serif"
     fontSize: "19px"
     fontWeight: 400
     lineHeight: 1.5
@@ -161,17 +161,17 @@ typography:
     fontWeight: 500
     letterSpacing: "0.02em"
   preview:
-    fontFamily: "Martian Mono, Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans SC, sans-serif"
+    fontFamily: "Martian Mono, Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans KR, Noto Sans SC, sans-serif"
     fontSize: "13px"
     fontWeight: 400
     letterSpacing: "0.08em"
   cap-source:
-    fontFamily: "Martian Mono, Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans SC, sans-serif"
+    fontFamily: "Martian Mono, Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans KR, Noto Sans SC, sans-serif"
     fontSize: "clamp(10px, calc(var(--cap) * 0.17), 13px)"
     fontWeight: 400
     lineHeight: 1
   cap-target:
-    fontFamily: "Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans SC, Martian Mono, sans-serif"
+    fontFamily: "Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans KR, Noto Sans SC, Martian Mono, sans-serif"
     fontSize: "clamp(14px, calc(var(--cap) * 0.3), 24px)"
     fontWeight: 400
     lineHeight: 1
@@ -346,7 +346,7 @@ Derived values (not separate tokens): **Accent Soft** is the heat ink mixed 14% 
 
 **UI Font:** Public Sans (with system-ui, sans-serif)
 **Label/Mono Font:** Martian Mono (with ui-monospace, monospace)
-**Script Fonts:** Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans SC (the `--script` stack; "Noto Sans Greek" is the Greek block of Noto Sans; Noto Sans JP comes as a kana file and a separate JIS level-1 kanji file; Noto Sans SC holds only the four hanzi in the Romaji notes), all bundled in `fonts/` and loaded per script by `unicode-range`. The same faces follow Public Sans in the `--ui` stack, so kana and other scripts in labels and notes use them too
+**Script Fonts:** Noto Sans Thai, Noto Sans JP, Noto Sans Hebrew, Noto Sans Greek, Noto Sans Arabic, Noto Sans Devanagari, Noto Sans KR, Noto Sans SC (the `--script` stack; "Noto Sans Greek" is the Greek block of Noto Sans; Noto Sans JP comes as a kana file and a separate JIS level-1 kanji file; Noto Sans SC holds only the four hanzi in the Romaji notes), all bundled in `fonts/` and loaded per script by `unicode-range`. The same faces follow Public Sans in the `--ui` stack, so kana and other scripts in labels and notes use them too
 
 **Character:** A plain, legible grotesque for the interface set against a wide, slightly technical monospace that makes every character look like a code-book entry. The script faces appear wherever a character from another writing system has to sit beside Latin at the same weight.
 

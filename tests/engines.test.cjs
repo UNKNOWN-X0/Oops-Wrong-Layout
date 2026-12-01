@@ -28,11 +28,32 @@ test("every layout covers all 47 physical keys, unshifted and shifted", () => {
   }
 });
 
+// A key where Shift changes nothing (Korean ㅁ on A and Shift+A) holds one character
+// on both levels; that is the only repeat allowed, and it loses case on a round trip.
+const repeats = (layout, i) => LAYOUTS[layout].shifted[i] === LAYOUTS[layout].unshifted[i];
+// `text` (typed on `from`) as it comes back from a round trip through `via`:
+// characters on keys where `via` repeats come back as their plain form.
+// Walks the engine's own keystrokes, so a two-letter key (Arabic لإ) stays one key.
+const strokes = vm.runInContext("strokes", sandbox);
+function foldThrough(text, from, via) {
+  const chars = Array.from(text);
+  let i = 0;
+  let out = "";
+  for (const { keys: pressed, span } of strokes(text, LAYOUTS[from])) {
+    const source = chars.slice(i, i + span).join("");
+    i += span;
+    const hit = pressed.length === 1 && LAYOUTS[from].reverse.get(pressed[0]);
+    out += hit?.shifted && repeats(via, hit.slotIndex) ? LAYOUTS[from].unshifted[hit.slotIndex] : source;
+  }
+  return out;
+}
+
 test("no layout maps two keys to the same character (that breaks round trips)", () => {
   for (const key of keys) {
     const all = [...LAYOUTS[key].unshifted, ...LAYOUTS[key].shifted];
     const seen = new Map();
     for (const [i, ch] of all.entries()) {
+      if (i >= 47 && repeats(key, i - 47)) continue; // Shift changes nothing on this key
       if (seen.has(ch)) {
         assert.fail(`${key}: "${ch}" appears at positions ${seen.get(ch)} and ${i}`);
       }
@@ -48,7 +69,7 @@ test("each layout's own characters survive a round trip through every other layo
       if (from === to) continue;
       const there = convertText(text, from, to).text;
       const back = convertText(there, to, from).text;
-      assert.equal(back, text, `${from} → ${to} → ${from}`);
+      assert.equal(back, convertText(foldThrough(text, from, to), from, from).text, `${from} → ${to} → ${from}`);
     }
   }
 });
@@ -69,6 +90,7 @@ const KNOWN_WORDS = [
   ["hindi", "vcmdls", "नमस्ते"], // न म स ् त े on InScript
   ["dvorak", "jdpps", "hello"],
   ["colemak", "hkuu;", "hello"],
+  ["korean", "gksrmf", "한글"],
 ];
 
 test("every layout has a known word, and each converts both ways", async (t) => {
@@ -110,7 +132,7 @@ test("random text mixing keys and off-keyboard characters round-trips between ev
         assert.equal(there.misses, 0, `${from} → ${to}: ${JSON.stringify(text)}`);
         // a dead key typed before a letter it accents comes back as the accented letter,
         // exactly as the keyboard would make it, so compare with that form
-        const expected = convertText(text, from, from).text;
+        const expected = convertText(foldThrough(text, from, to), from, from).text;
         assert.equal(convertText(there.text, to, from).text, expected, `${from} → ${to} → ${from}: ${JSON.stringify(text)}`);
       }
     }
@@ -122,6 +144,7 @@ test("a character keeps its Shift level: unshifted maps to unshifted, shifted to
     for (const to of keys) {
       SLOTS.forEach((_, i) => {
         assert.equal(convertText(LAYOUTS[from].unshifted[i], from, to).text, LAYOUTS[to].unshifted[i]);
+        if (repeats(from, i)) return; // one character on both levels: it reads as the plain key
         assert.equal(convertText(LAYOUTS[from].shifted[i], from, to).text, LAYOUTS[to].shifted[i]);
       });
     }
@@ -495,4 +518,47 @@ test("Latin auto-detect decides the clearly different pairs", () => {
 test("Latin auto-detect says it cannot tell for short text, and stays out of non-Latin pairs", () => {
   assert.equal(latinDirection("jdpps", "us", "dvorak"), "unsure");
   assert.equal(latinDirection("l;ylfu", "us", "thai"), null);
+});
+
+// Korean 2-set (#20): keys type jamo, the keyboard assembles syllables
+test("Korean: every one of the 11,172 Hangul syllables converts to its keys and back", () => {
+  for (let code = 0xac00; code <= 0xd7a3; code++) {
+    const syllable = String.fromCodePoint(code);
+    const typed = convertText(syllable, "korean", "us").text;
+    assert.equal(convertText(typed, "us", "korean").text, syllable, `${syllable} → ${typed}`);
+  }
+});
+
+test("Korean: random syllable text round-trips (seeded)", () => {
+  const random = rng(20);
+  for (let n = 0; n < 2000; n++) {
+    const text = Array.from({ length: 1 + Math.floor(random() * 6) }, () => String.fromCodePoint(0xac00 + Math.floor(random() * 11172))).join(random() < 0.3 ? " " : "");
+    assert.equal(convertText(convertText(text, "korean", "us").text, "us", "korean").text, text, text);
+  }
+});
+
+test("Korean: a final moves to the next syllable before a vowel; compound and Shift doubles", () => {
+  const cases = [
+    ["gksrmf", "한글"],
+    ["dkssudgktpdy", "안녕하세요"],
+    ["rkqtdl", "값이"], // ㅂㅅ final, then ㅇ starts the next syllable
+    ["rkqtl", "갑시"], // ㅅ before a vowel opens the next syllable instead
+    ["ekfr", "닭"], // ㄹㄱ compound final
+    ["dhlrnr", "외국"], // ㅗㅣ compound vowel
+    ["Rkcl", "까치"], // ㄲ is Shift+R
+    ["rrk", "ㄱ가"], // a doubled letter is never ㄲ: only Shift makes it
+    ["hk", "ㅘ"], // a compound vowel on its own
+  ];
+  for (const [typed, korean] of cases) {
+    assert.equal(convertText(typed, "us", "korean").text, korean, typed);
+    assert.equal(convertText(korean, "korean", "us").text, typed, korean);
+  }
+});
+
+test("Korean: key usage counts every key of a syllable, and strikes follow the result", () => {
+  const usage = keyUsage("한", "korean");
+  for (const key of ["g", "k", "s"]) assert.equal(usage.plain[SLOTS.indexOf(key)], 1, key);
+  const out = convertText("gksrmf", "us", "korean");
+  assert.deepEqual([...out.slots], [SLOTS.indexOf("s"), SLOTS.indexOf("f")]); // one per syllable: its last key
+  assert.equal(scriptScore("한글", "korean"), 2);
 });

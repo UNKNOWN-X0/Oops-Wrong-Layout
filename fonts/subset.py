@@ -9,7 +9,7 @@ they are. Run this only to change which characters or weights ship.
 
 Sources (SIL OFL 1.1): https://github.com/google/fonts/tree/main/ofl/
 publicsans, martianmono, notosansthai, notosansjp, notosanshebrew, notosans
-(Greek only), notosansarabic, notosansdevanagari, notosanssc (two characters).
+(Greek only), notosansarabic, notosansdevanagari, notosanssc (four characters), notosanskr.
 Each variable font is cut to the weights the pages use (the same weights the
 old Google Fonts link asked for) and to whole script blocks, so any text a
 person types in a supported layout renders in the bundled face.
@@ -35,6 +35,8 @@ FONTS = [
     # kana and CJK punctuation
     # the 2,965 JIS X 0208 level-1 kanji (covers the Jōyō list), its own lazily loaded file
     ("NotoSansJP[wght].ttf", "noto-sans-jp-kanji.woff2", (400, 500), None, "@kanji"),
+    # Hangul: the 2,350 KS X 1001 syllables plus the compatibility jamo the keys type
+    ("NotoSansKR[wght].ttf", "noto-sans-kr.woff2", (400, 500), None, "@hangul"),
     # the four simplified hanzi in the Romaji page notes (妈 麻 马 骂): Chinese, so Noto Sans SC
     ("NotoSansSC[wght].ttf", "noto-sans-sc.woff2", (400, 500), None, "U+5988,U+9A6C,U+9A82,U+9EBB"),
     ("NotoSansJP[wght].ttf", "noto-sans-jp.woff2", (400, 500), None, "U+3000-303F,U+3040-30FF,U+FF01-FF60"),
@@ -54,9 +56,17 @@ def jis_level1_kanji():
     return out
 
 
+def ks_hangul():
+    """The 2,350 Hangul syllables of KS X 1001 (two bytes in EUC-KR) and the jamo U+3131-318E."""
+    syllables = [code for code in range(0xAC00, 0xD7A4) if len(chr(code).encode("euc_kr")) == 2]
+    return syllables + list(range(0x3131, 0x318F))
+
+
 def unicodes(ranges):
     if ranges == "@kanji":
         return jis_level1_kanji()
+    if ranges == "@hangul":
+        return ks_hangul()
     out = []
     for part in ranges.split(","):
         lo, _, hi = part.removeprefix("U+").partition("-")

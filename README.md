@@ -15,7 +15,7 @@ Two small, dependency-free browser tools for a keyboard gone wrong: fix text typ
 
 ## Features
 
-- **Layout Fix (`index.html`):** undoes text typed in the wrong keyboard layout, across fourteen layouts.
+- **Layout Fix (`index.html`):** undoes text typed in the wrong keyboard layout, across fifteen layouts.
 - **Romaji → Kana (`romaji.html`):** converts typed Japanese romaji into hiragana or katakana.
 - **The mechanism on screen:** Layout Fix shows a live key map, each key carrying the character you typed (top-left) and the one you meant (bottom-right), with the keys your text used lit up; a key you mostly typed with Shift shows its Shift characters; Romaji → Kana shows a mora strip, each romaji chunk above the kana it became (small っ and ん included), and lights the kana in your result on a kana chart.
 - **Mixed text:** when only some words were typed in the wrong layout, keeps the ones that already look right, shows every decision, and lets you reverse each.
@@ -55,7 +55,7 @@ Typed a whole sentence in the wrong keyboard layout and only noticed at the end?
 
 #### Supported layouts
 
-English (US QWERTY, Dvorak, Colemak) · Thai (Kedmanee) · German (QWERTZ) · Russian (ЙЦУКЕН) · Ukrainian (ЙЦУКЕН) · French (AZERTY) · Spanish (QWERTY ES) · Hebrew · Greek · Arabic · Persian · Hindi (InScript)
+English (US QWERTY, Dvorak, Colemak) · Thai (Kedmanee) · German (QWERTZ) · Russian (ЙЦУКЕН) · Ukrainian (ЙЦУКЕН) · French (AZERTY) · Spanish (QWERTY ES) · Hebrew · Greek · Arabic · Persian · Hindi (InScript) · Korean (2-set)
 
 #### Using it
 
@@ -86,6 +86,7 @@ Handles the standard Hepburn conventions: doubled consonants → small tsu, ん 
 ### Known limitations
 
 - **Only two levels per key.** Each layout holds a key's unshifted and shifted characters, which match the xkeyboard-config definitions for every layout (the new ones were read straight from its `symbols` files: `gr`, `ara`, `ir(pes)`, `in(deva)`, `us(dvorak)`, `us(colemak)`; Arabic's lam-alef keys follow Windows and macOS instead, see below). AltGr characters (German `@ € {}`, French `€ ~ #`, Spanish `@ #`) are not modelled, so text typed with AltGr passes through unconverted. Ukrainian Shift + ` gives ₴, as Microsoft's "Ukrainian (Enhanced)" layout does (xkeyboard-config has ʼ there).
+- **Korean builds syllables.** Korean 2-set keys type jamo and the keyboard assembles them into syllable blocks, so `gksrmf` converts to 한글 and back. Compound vowels and finals are two keys (ㅘ = `hk`, 닭 = `ekfr`), and a doubled consonant comes only from Shift (ㄲ = `R`): typing `rr` gives ㄱㄱ, not ㄲ, so every syllable has exactly one key sequence. Shift changes only Q W E R T O P, so capitals elsewhere come back lower-case. The key table follows libhangul's two-set keyboard, since xkeyboard-config leaves Hangul to the input method.
 - **Accents use dead keys.** Accented letters that a keyboard types with a dead key convert as the keys pressed, and those keys convert back into the accented letter: Greek `άλφα` ↔ `;alfa` (Shift + `;` gives the dialytika, ϊ), French `fête` ↔ `f[ete`, German `Café` ↔ `Caf=e`, Spanish `canción` ↔ `canci'on`. A dead key typed before a letter it cannot accent stays as its mark. On Greek, Shift + W is ΅ as on Windows Greek, because xkeyboard-config repeats Σ there and a repeated character would make conversion ambiguous.
 - **Arabic لا is one key.** As on Windows and macOS, the B key types لا as two letters (Shift + T, G, B give لإ, لأ, لآ), so `about` typed on an Arabic keyboard (شلاخعف) converts back to `about`. The cost is that an English `gh` typed as ل then ا also reads back as `b`, because the two are the same text. The single ligatures some Linux setups type (ﻻ ﻷ ﻹ ﻵ) are read as the same keys.
 - **Latin to Latin.** English, Dvorak, Colemak, German, French and Spanish share a script, so for them Auto-detect reads both ways and scores each against a short, fixed table of that language's most common letter pairs. It only decides with a clear margin and otherwise says it can't tell. US or German against French usually stays unsure: AZERTY's a/q and z/w swaps read the same both ways, so only the language would tell them apart.
@@ -132,7 +133,7 @@ script.js           Layout Fix wiring and the key map
 layouts.js          keyboard layout tables + conversion engine
 kana-data.js        Hepburn romaji → kana lookup table
 kana.js             romaji → kana conversion engine
-fonts/              bundled font subsets (Latin, Cyrillic, Greek, Thai, Hebrew, Arabic, Devanagari, kana, kanji), their licences, and subset.py to rebuild them
+fonts/              bundled font subsets (Latin, Cyrillic, Greek, Thai, Hebrew, Arabic, Devanagari, kana, kanji, Hangul), their licences, and subset.py to rebuild them
 icons/              keycap logo: favicon.svg plus PNG sizes
 tests/              engine tests (Node's built-in runner)
 assets/preview.png  Screenshot for this README
