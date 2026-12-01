@@ -257,7 +257,9 @@ function onLayoutChange() {
   doConvert({ animate: true });
 }
 
-function swapLayouts({ announce = true } = {}) {
+// keepText: Auto-detect found the direction backwards, so the input is right as
+// it stands; the Swap button instead carries the result over for a round trip.
+function swapLayouts({ announce = true, keepText = false } = {}) {
   const f = els.fromSelect.value;
   els.fromSelect.value = els.toSelect.value;
   els.toSelect.value = f;
@@ -265,7 +267,7 @@ function swapLayouts({ announce = true } = {}) {
   els.toSelect._sync?.();
   replay(els.panes, "swapping", 600);
   // Also swap the text, so swap then convert round-trips naturally.
-  if (writer.value) els.input.value = writer.value;
+  if (writer.value && !keepText) els.input.value = writer.value;
   onLayoutChange();
   if (announce)
     els.announce.textContent = t("fix.swapped", shortName(els.fromSelect.value), shortName(els.toSelect.value));
@@ -286,12 +288,20 @@ function autoDetect() {
       return;
     }
   }
+  // Two Latin layouts: no script signal, so ask the letter-pair statistic.
+  const latin = latinDirection(text, els.fromSelect.value, els.toSelect.value);
+  if (latin === "unsure") {
+    doConvert({ animate: true });
+    els.announce.textContent = t("fix.autoUnsure");
+    return;
+  }
   // If the text already looks more like the "to" layout's script than the
-  // "from" layout's, the layouts are probably backwards: swap them.
+  // "from" layout's (or reads better the other way round, for Latin layouts),
+  // the layouts are probably backwards: swap them.
   const looksLikeFrom = scriptScore(text, els.fromSelect.value);
   const looksLikeTo = scriptScore(text, els.toSelect.value);
-  if (looksLikeTo > looksLikeFrom) {
-    swapLayouts({ announce: false });
+  if (latin === "swap" || (latin === null && looksLikeTo > looksLikeFrom)) {
+    swapLayouts({ announce: false, keepText: true });
     for (const s of [els.fromSelect, els.toSelect]) replay(s.closest(".select"), "flash", 900);
     els.announce.textContent = t("fix.autoSwapped");
   } else {

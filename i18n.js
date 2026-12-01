@@ -84,6 +84,7 @@ const STRINGS = {
     "mixed.stripAria": "Mixed text: each part and whether it was converted",
     "fix.mixed.p":
       "<b>Mixed text</b> is for text where only some words were typed in the wrong layout: it keeps each word that already reads as the layout you meant and converts the rest. It decides by script, so it cannot tell two Latin layouts apart. Every decision shows under the boxes; select a part to reverse it.",
+    "fix.autoUnsure": "Can't tell which way round these two Latin layouts go here. Pick the direction by hand.",
     "fix.how.h": "How it works",
     "fix.how.p":
       "Each character is traced back to the physical key that produced it in the layout you typed in, then read off that same key in the layout you meant. No dictionary and no guessing, the same trick tools like Punto Switcher use. On the key map, each key shows its <em>typed as</em> character top-left and its <em>should have been</em> character bottom-right. A key your text mostly typed with Shift shows its Shift characters.",
@@ -190,6 +191,7 @@ const STRINGS = {
     "mixed.stripAria": "ข้อความปน: แต่ละส่วนและสถานะการแปลง",
     "fix.mixed.p":
       "<b>ข้อความปน</b> ใช้กับข้อความที่พิมพ์ผิดภาษาเพียงบางคำ: คำที่อ่านเป็นแป้นพิมพ์ที่ตั้งใจอยู่แล้วจะคงไว้ ส่วนที่เหลือจะถูกแปลง การตัดสินดูจากชนิดอักษร จึงแยกแป้นพิมพ์ละตินสองแบบออกจากกันไม่ได้ ทุกการตัดสินแสดงอยู่ใต้ช่องข้อความ เลือกส่วนใดก็ได้เพื่อกลับการตัดสิน",
+    "fix.autoUnsure": "บอกไม่ได้ว่าแป้นพิมพ์ละตินสองแบบนี้ควรไปทางไหน กรุณาเลือกทิศทางเอง",
     "fix.how.h": "ทำงานอย่างไร",
     "fix.how.p":
       "อักขระแต่ละตัวจะถูกย้อนกลับไปหาแป้นจริงที่พิมพ์มันออกมาบนแป้นพิมพ์ที่คุณใช้ แล้วอ่านค่าจากแป้นเดียวกันนั้นบนแป้นพิมพ์ที่คุณตั้งใจ ไม่ใช้พจนานุกรมและไม่เดา เป็นวิธีเดียวกับเครื่องมืออย่าง Punto Switcher บนแผนผังแป้น แต่ละแป้นแสดงอักขระ<em>พิมพ์ด้วย</em>ที่มุมซ้ายบน และอักขระ<em>ควรเป็น</em>ที่มุมขวาล่าง แป้นที่ข้อความของคุณกดพร้อม Shift เป็นส่วนใหญ่จะแสดงอักขระของ Shift",
@@ -311,6 +313,7 @@ const STRINGS = {
     "mixed.stripAria": "混在テキスト: 各部分と、変換したかどうか",
     "fix.mixed.p":
       "<b>混在テキスト</b>は、一部の単語だけを間違った配列で打った文に使います。本来の配列としてすでに読める単語は残し、残りを変換します。文字の種類で判断するため、ラテン文字の配列どうしは区別できません。判断はすべてボックスの下に表示され、部分を選ぶと元に戻せます。",
+    "fix.autoUnsure": "このラテン文字の配列どうしでは、方向を判定できません。手動で選んでください。",
     "fix.how.h": "しくみ",
     "fix.how.p":
       "各文字を、入力した配列でその文字を出した物理キーまでたどり、本来の配列で同じキーが出す文字に置き換えます。辞書も推測も使いません。Punto Switcher などのツールと同じ方法です。キーマップでは、各キーの左上に<em>入力した配列</em>の文字、右下に<em>本来の配列</em>の文字を表示します。主に Shift を押して打たれたキーは Shift 側の文字を表示します。",
