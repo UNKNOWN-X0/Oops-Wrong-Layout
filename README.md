@@ -61,6 +61,8 @@ English (US QWERTY) · Thai (Kedmanee) · German (QWERTZ) · Russian (ЙЦУКЕ
 3. The fix types itself out as you go, and the key map below lights up the keys your text used. Click **Auto-detect direction** if you're not sure which way round the layouts go.
 4. Click **Copy**.
 
+The address bar keeps the chosen pair (`index.html?from=us&to=thai`), so you can send someone a link that opens with the right layouts picked. Only the two layout names go in the link, never your text.
+
 ### Romaji → Kana
 
 Type Japanese the way you would on any English keyboard; get proper kana back.
@@ -85,7 +87,7 @@ Spot something off? Open an issue or PR.
 
 ## Privacy
 
-Nothing you type is stored or sent anywhere: both conversions run in your browser. Your Mode and Paper choices are kept in the browser's local storage. The fonts ship with the site, so the pages make no request to anyone else.
+Nothing you type is stored or sent anywhere: both conversions run in your browser. Your Mode and Paper choices are kept in the browser's local storage. The Layout Fix address holds the two chosen layout names and nothing else. The fonts ship with the site, so the pages make no request to anyone else.
 
 ## Development
 

@@ -18,7 +18,7 @@ When two files disagree, the owner above wins and the other is fixed.
 These hold for every feature, old or new.
 
 - **Mechanical, never guessed.** Layout Fix maps physical key positions; Romaji → Kana applies explicit Hepburn rules. No dictionary, language model or "correction" is implied in copy or behaviour. Words like *translate* or *fix spelling* are out.
-- **The user's text is theirs.** Nothing typed or pasted leaves the browser: no network calls with user text, no analytics, no storage of input. Only the two display settings (`mode`, `paper`) are stored, in `localStorage`.
+- **The user's text is theirs.** Nothing typed or pasted leaves the browser: no network calls with user text, no analytics, no storage of input. Only the two display settings (`mode`, `paper`) are stored, in `localStorage`. The URL may carry the chosen layout keys (`?from=…&to=…`) and never the text.
 - **Static and dependency-free.** Plain HTML, CSS and JavaScript served as files. No build step, framework, package install or runtime dependency. The pages make no request outside the site: fonts are bundled in `fonts/` (rebuilt with `fonts/subset.py` only when the characters or weights change), and the **Checks** workflow fails on any outside URL in a page file.
 - **Both tools stay standalone pages.** `index.html` and `romaji.html` each work when opened directly from disk.
 - **Unknown input passes through.** A character with no mapping is left as it is and counted, never dropped or replaced with a guess.
