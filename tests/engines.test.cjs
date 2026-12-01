@@ -313,6 +313,24 @@ test("Greek accents: dead keys make ά from ; then a, and accented letters conve
   assert.deepEqual([...usage.slots], [SLOTS.indexOf("a")]);
 });
 
+test("convertText reports the key behind every character of the result, through dead keys", () => {
+  const k = (...keys) => keys.map((key) => SLOTS.indexOf(key));
+  const toUs = convertText("άλφα", "greek", "us");
+  assert.equal(toUs.text, ";alfa");
+  assert.deepEqual([...toUs.slots], k(";", "a", "l", "f", "a"));
+  const toGreek = convertText(";alfa ✓", "us", "greek");
+  assert.equal(toGreek.text, "άλφα ✓");
+  assert.deepEqual([...toGreek.slots], [...k("a", "l", "f", "a"), -1, -1]);
+  // one slot per code point of the result, for every pair
+  for (const from of keys) {
+    const text = [...LAYOUTS[from].unshifted, ...LAYOUTS[from].shifted].join("") + " ✓";
+    for (const to of keys) {
+      const { text: out, slots } = convertText(text, from, to);
+      assert.equal(slots.length, Array.from(out).length, `${from} → ${to}`);
+    }
+  }
+});
+
 test("every Greek vowel with tonos or dialytika can be typed", () => {
   for (const ch of "άέήίόύώΆΈΉΊΌΎΏϊϋΪΫΐΰ") {
     const keys = convertText(ch, "greek", "us").text;
