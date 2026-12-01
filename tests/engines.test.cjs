@@ -105,6 +105,8 @@ test("random text mixing keys and off-keyboard characters round-trips between ev
       for (let n = 0; n < 25; n++) {
         const text = Array.from({ length: 1 + Math.floor(random() * 30) }, () => pool[Math.floor(random() * pool.length)]).join("");
         const there = convertText(text, from, to);
+        // Arabic: g then h types ل ا, which reads back as the لا key (b); that rule has its own test
+        if (LAYOUTS[to].multi?.some((m) => there.text.includes(m))) continue;
         assert.equal(there.misses, 0, `${from} → ${to}: ${JSON.stringify(text)}`);
         // a dead key typed before a letter it accents comes back as the accented letter,
         // exactly as the keyboard would make it, so compare with that form
@@ -329,6 +331,22 @@ test("convertText reports the key behind every character of the result, through 
       assert.equal(slots.length, Array.from(out).length, `${from} → ${to}`);
     }
   }
+});
+
+test("Arabic لا is the B key, as Windows and macOS type it, and the ligature forms read the same", () => {
+  assert.equal(convertText("about", "us", "arabic").text, "شلاخعف");
+  assert.equal(convertText("شلاخعف", "arabic", "us").text, "about");
+  for (const [arabic, us] of [["لا", "b"], ["ﻻ", "b"], ["لأ", "G"], ["ﻷ", "G"], ["لإ", "T"], ["ﻹ", "T"], ["لآ", "B"], ["ﻵ", "B"]]) {
+    assert.equal(convertText(arabic, "arabic", "us").text, us, arabic);
+  }
+  // the documented cost: g then h also types ل ا, so it reads back as b
+  assert.equal(convertText("gh", "us", "arabic").text, "لا");
+  assert.equal(convertText("لا", "arabic", "us").text, "b");
+  const usage = keyUsage("لا", "arabic");
+  assert.equal(usage.plain[SLOTS.indexOf("b")], 1);
+  assert.deepEqual([...usage.slots], [SLOTS.indexOf("b"), SLOTS.indexOf("b")]);
+  const out = convertText("b", "us", "arabic");
+  assert.deepEqual([...out.slots], [SLOTS.indexOf("b"), SLOTS.indexOf("b")]); // one slot per code point
 });
 
 test("French, German and Spanish accents convert as their dead keys", () => {

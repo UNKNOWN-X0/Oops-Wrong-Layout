@@ -1,17 +1,17 @@
 # Graph Report - Oops-Wrong-Layout  (2026-12-01)
 
 ## Corpus Check
-- 22 files · ~35,190 words
+- 22 files · ~35,781 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 14 file(s) not represented in the graph (top: .woff2 8, (none) 4, .webmanifest 1)
 
 ## Summary
-- 228 nodes · 263 edges · 18 communities (13 shown, 5 thin omitted)
+- 229 nodes · 264 edges · 18 communities (13 shown, 5 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e4b99cd9`
+- Built from commit: `ddd50c11`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -96,7 +96,7 @@ Cohesion: 0.67
 Nodes (3): Hepburn conversion rules, Romaji to kana conversion, Romaji to Kana page
 
 ### Community 9 - "layouts.js"
-Cohesion: 0.24
+Cohesion: 0.21
 Nodes (7): applyDeadKeys(), convertText(), keyUsage(), LAYOUTS, SCRIPT_RANGES, SLOTS, strokes()
 
 ### Community 10 - "Engine Tests"
@@ -117,14 +117,14 @@ Nodes (34): Buttons, Code Table (signature), Colors, Components, Copied Slip, De
 
 ## Knowledge Gaps
 - **7 isolated node(s):** `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction`, `Keyboard layout tables`, `Layout Fix page` (+2 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 133 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 134 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Design System: Oops/Wrong Layout` connect `Design System: Oops/Wrong Layout` to `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.075) - this node is a cross-community bridge._
+  _High betweenness centrality (0.074) - this node is a cross-community bridge._
 - **What connects `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `steps` be split into smaller, more focused modules?**

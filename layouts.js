@@ -1138,7 +1138,9 @@ const LAYOUTS = {
     ],
   },
   arabic: {
-    // xkeyboard-config ara(basic); the lam-alef keys give the presentation forms ﻻ ﻷ ﻹ ﻵ
+    // xkeyboard-config ara(basic), except the lam-alef keys: B and Shift+T/G/B type two
+    // letters (لا لإ لأ لآ) as on Windows and macOS, where most Arabic text is typed;
+    // xkeyboard-config's single ligatures (ﻻ ﻹ ﻷ ﻵ) are still read as those keys
     label: "Arabic",
     unshifted: [
       "ذ",
@@ -1182,7 +1184,7 @@ const LAYOUTS = {
       "ء",
       "ؤ",
       "ر",
-      "ﻻ",
+      "لا",
       "ى",
       "ة",
       "و",
@@ -1207,7 +1209,7 @@ const LAYOUTS = {
       "ً",
       "ُ",
       "ٌ",
-      "ﻹ",
+      "لإ",
       "إ",
       "`",
       "÷",
@@ -1220,7 +1222,7 @@ const LAYOUTS = {
       "ٍ",
       "]",
       "[",
-      "ﻷ",
+      "لأ",
       "أ",
       "ـ",
       "،",
@@ -1231,7 +1233,7 @@ const LAYOUTS = {
       "ْ",
       "}",
       "{",
-      "ﻵ",
+      "لآ",
       "آ",
       "'",
       ",",
@@ -1478,12 +1480,44 @@ function buildCompose(layout) {
 Object.values(LAYOUTS).forEach((layout) => {
   layout.reverse = buildReverseIndex(layout);
   if (layout.dead) Object.assign(layout, buildCompose(layout));
+  Object.assign(layout, buildMulti(layout));
 });
 
-// The characters of `text` as keystrokes on `layout`: an accented letter made
-// with dead keys becomes the keys typed; everything else stays one character.
+// Keys that type more than one character (Arabic لا), longest first, and the
+// single compatibility characters that mean the same key (the ligature ﻻ),
+// found through Unicode compatibility normalization, not a hand-kept list.
+function buildMulti(layout) {
+  const multi = [...layout.unshifted, ...layout.shifted].filter((ch) => Array.from(ch).length > 1);
+  if (!multi.length) return {};
+  multi.sort((a, b) => Array.from(b).length - Array.from(a).length);
+  const aliases = new Map();
+  for (let code = 0xfb50; code <= 0xfeff; code++) {
+    const ch = String.fromCodePoint(code);
+    const same = ch.normalize("NFKC");
+    if (same !== ch && multi.includes(same)) aliases.set(ch, same);
+  }
+  return { multi, aliases };
+}
+
+// `text` as keystrokes on `layout`, one token per thing typed: the keys pressed
+// (an accented letter made with dead keys is several) and how many code points
+// of the text it covers (a two-letter key like لا covers two).
 function strokes(text, layout) {
-  return Array.from(text).flatMap((ch) => Array.from(layout.compose?.get(ch) ?? ch));
+  const chars = Array.from(text);
+  const tokens = [];
+  for (let i = 0; i < chars.length; ) {
+    const multi = layout.multi?.find((m) => chars.slice(i, i + Array.from(m).length).join("") === m);
+    if (multi) {
+      const span = Array.from(multi).length;
+      tokens.push({ keys: [multi], span });
+      i += span;
+      continue;
+    }
+    const ch = layout.aliases?.get(chars[i]) ?? chars[i];
+    tokens.push({ keys: layout.compose?.has(ch) ? Array.from(layout.compose.get(ch)) : [ch], span: 1 });
+    i++;
+  }
+  return tokens;
 }
 
 // Apply `layout`'s dead keys to typed pieces ({ ch, slot }): a dead key followed
@@ -1513,7 +1547,7 @@ function convertText(text, fromKey, toKey) {
   const pieces = [];
   let misses = 0;
 
-  for (const ch of strokes(text, from)) {
+  for (const ch of strokes(text, from).flatMap((t) => t.keys)) {
     const hit = from.reverse.get(ch);
     if (!hit) {
       pieces.push({ ch, slot: -1 }); // space, newline, punctuation not on the map, etc.
@@ -1541,16 +1575,17 @@ function keyUsage(text, fromKey) {
   const reverse = LAYOUTS[fromKey].reverse;
   const plain = new Array(SLOTS.length).fill(0);
   const shifted = new Array(SLOTS.length).fill(0);
-  // an accented letter counts every key it took; its slot is the letter's key
-  const slots = Array.from(text, (ch) => {
+  // an accented letter counts every key it took, and its slot is the letter's key;
+  // a two-letter key (لا) counts once and gives both code points its slot
+  const slots = strokes(text, LAYOUTS[fromKey]).flatMap(({ keys, span }) => {
     let slot = -1;
-    for (const key of strokes(ch, LAYOUTS[fromKey])) {
+    for (const key of keys) {
       const hit = reverse.get(key);
       if (!hit) continue;
       (hit.shifted ? shifted : plain)[hit.slotIndex]++;
       slot = hit.slotIndex;
     }
-    return slot;
+    return new Array(span).fill(slot);
   });
   return { plain, shifted, slots };
 }
