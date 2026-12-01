@@ -1,0 +1,42 @@
+name: Bug report
+description: Something on either page is broken or looks wrong.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please make up a sample text that shows the problem. Don't paste anything private: issues are public.
+        A key that converts to the wrong character has its own form: **Wrong mapping**.
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page
+      options: ["Layout Fix", "Romaji → Kana", "Both", "Display settings or install"]
+    validations:
+      required: true
+  - type: input
+    id: layouts
+    attributes:
+      label: Layouts (Layout Fix only)
+      description: Typed as → Should have been, or the link from the address bar (it holds only the two layout names).
+      placeholder: "English (US QWERTY) → Thai (Kedmanee)"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The sample text you used, what you expected and what you saw. A screenshot helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options: ["Safari (Mac)", "Safari (iPhone or iPad)", "Chrome (desktop)", "Chrome (Android)", "Firefox", "Edge", "Other"]
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Interface language
+      options: ["English", "ไทย", "日本語"]

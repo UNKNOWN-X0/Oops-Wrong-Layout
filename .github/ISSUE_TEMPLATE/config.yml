@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Privacy or security problem
+    url: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/security/advisories/new
+    about: Report a way for typed text to leave the browser, be stored or reach a URL privately, instead of opening a public issue.
