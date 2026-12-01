@@ -28,6 +28,7 @@ const KB_ROWS = [
 ];
 
 let caps = []; // slot index -> cap element
+let capLevel = []; // slot index -> the level its legends show: "unshifted" | "shifted"
 let sourceSlots = []; // code-point index of the input -> slot index (or -1)
 
 const writer = createTypewriter(els.output, {
@@ -53,6 +54,7 @@ function renderKeyboard() {
   const from = LAYOUTS[els.fromSelect.value];
   const to = LAYOUTS[els.toSelect.value];
   caps = [];
+  capLevel = [];
   els.keyboard.replaceChildren(
     ...KB_ROWS.map(([a, split, b], r) => {
       const row = document.createElement("div");
@@ -66,9 +68,8 @@ function renderKeyboard() {
         cap.className = "cap";
         cap.style.setProperty("--i", i - a + r); // stagger for the legend roll
         cap.innerHTML = '<span class="from"></span><span class="to"></span><span class="n"></span>';
-        cap.querySelector(".from").textContent = legend(from.unshifted[i]);
-        cap.querySelector(".to").textContent = legend(to.unshifted[i]);
         caps[i] = cap;
+        setLegends(i, "unshifted");
         halves[i < split ? 0 : 1].append(cap);
       }
       return row;
@@ -77,6 +78,14 @@ function renderKeyboard() {
   els.mapPair.textContent = `${shortName(from)} → ${shortName(to)}`;
   // The example matches the layout picked under "Typed as".
   els.input.placeholder = `Paste or type the garbled text, e.g. ${from.unshifted.slice(26, 31).join("")}`;
+}
+
+// A key shows the characters of one level: plain, or Shift when the text typed it with Shift.
+function setLegends(i, level) {
+  if (capLevel[i] === level) return;
+  capLevel[i] = level;
+  caps[i].querySelector(".from").textContent = legend(LAYOUTS[els.fromSelect.value][level][i]);
+  caps[i].querySelector(".to").textContent = legend(LAYOUTS[els.toSelect.value][level][i]);
 }
 
 const shortName = (layout) => layout.label.replace(/\s*\(.*\)/, "");
@@ -100,10 +109,13 @@ function strike(slot) {
   cap.classList.add("strike");
 }
 
-function updateKeyHeat(counts) {
+function updateKeyHeat({ plain, shifted }) {
+  const counts = plain.map((n, i) => n + shifted[i]);
   const max = Math.max(0, ...counts);
   caps.forEach((cap, i) => {
-    const n = counts[i] || 0;
+    const n = counts[i];
+    // the level the text used most on this key; a tie stays plain
+    setLegends(i, shifted[i] > plain[i] ? "shifted" : "unshifted");
     // Used keys start at a light tint; the most-used key is solid.
     // "Most used" only when some key really is used more than another.
     const heat = n === 0 ? 0 : n === max && max > 1 ? 1 : 0.12 + 0.28 * (n / max);
@@ -133,16 +145,11 @@ function doConvert({ animate = false } = {}) {
   const text = els.input.value;
   const fromKey = els.fromSelect.value;
   const toKey = els.toSelect.value;
-  const from = LAYOUTS[fromKey];
 
   els.inCount.textContent = plural(Array.from(text).length, "char");
 
-  const counts = new Array(SLOTS.length).fill(0);
-  sourceSlots = Array.from(text, (ch) => {
-    const hit = from.reverse.get(ch);
-    if (hit) counts[hit.slotIndex]++;
-    return hit ? hit.slotIndex : -1;
-  });
+  const usage = keyUsage(text, fromKey);
+  sourceSlots = usage.slots;
 
   let result = text;
   let misses = 0;
@@ -152,7 +159,7 @@ function doConvert({ animate = false } = {}) {
   if (animate && text) replay(els.status, "tick", 500);
   els.outCount.textContent = plural(Array.from(result).length, "char");
   els.copyBtn.disabled = !result;
-  updateKeyHeat(counts);
+  updateKeyHeat(usage);
 
   if (!text) {
     setStatus([["message", "Paste or type the garbled text in box A."]]);
@@ -160,7 +167,7 @@ function doConvert({ animate = false } = {}) {
     setStatus([["message", "Both layouts are the same, so there is nothing to convert."]]);
   } else {
     const mapped = sourceSlots.filter((s) => s >= 0).length - misses;
-    const struck = counts.filter((n) => n > 0).length;
+    const struck = usage.plain.filter((n, i) => n + usage.shifted[i] > 0).length;
     setStatus([
       ["lead", `Mapped <b>${mapped}</b>`],
       [misses ? "warn" : "", `No match <b>${misses}</b>`],

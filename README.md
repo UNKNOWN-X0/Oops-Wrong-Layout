@@ -17,7 +17,7 @@ Two small, dependency-free browser tools for a keyboard gone wrong: fix text typ
 
 - **Layout Fix (`index.html`):** undoes text typed in the wrong keyboard layout, across eight layouts.
 - **Romaji → Kana (`romaji.html`):** converts typed Japanese romaji into hiragana or katakana.
-- **The mechanism on screen:** Layout Fix shows a live key map, each key carrying the character you typed (top-left) and the one you meant (bottom-right), with the keys your text used lit up; Romaji → Kana lights the kana in your result on a kana chart.
+- **The mechanism on screen:** Layout Fix shows a live key map, each key carrying the character you typed (top-left) and the one you meant (bottom-right), with the keys your text used lit up; a key you mostly typed with Shift shows its Shift characters; Romaji → Kana lights the kana in your result on a kana chart.
 - **Typed out, like a typewriter:** pasted text types itself into the result while the matching keys strike; Copy confirms with a check and a small "Copied" slip.
 - **Display settings:** Mode (System, Light, Dark) and Paper (Parchment, Carbon Copy, Ledger Green, Blueprint, Kraft), each paper in light and dark, remembered on your device.
 - **Made for every screen:** on phones the keyboard splits into two half-boards; everything works by keyboard and with reduced motion.
@@ -80,7 +80,6 @@ Handles the standard Hepburn conventions: doubled consonants → small tsu, ん 
 
 - **Only two levels per key.** Each layout holds a key's unshifted and shifted characters, which match the xkeyboard-config definitions for every layout. AltGr characters (German `@ € {}`, French `€ ~ #`, Spanish `@ #`) are not modelled, so text typed with AltGr passes through unconverted. Ukrainian Shift + ` gives ₴, as Microsoft's "Ukrainian (Enhanced)" layout does (xkeyboard-config has ʼ there).
 - **A couple of very common Japanese words** (こんにちは, こんばんは) are spelled with は rather than phonetic わ; these are handled as explicit whole-word exceptions since no phonetic rule can derive them. They apply only when the word is the whole input: inside a sentence, `konnichiwa` is spelled phonetically (こんにちわ).
-- **The key map shows unshifted legends.** A shifted character (a capital letter, a Thai shift-row mark) lights the correct key, but the key shows its unshifted characters.
 
 Spot something off? Open an issue or PR.
 
