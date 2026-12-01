@@ -10,13 +10,13 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 Reach more people, and handle mixed text.
 
-**Interface in Thai and Japanese** (stated 2026-11-12, [#11](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/11)). The people most likely to mistype are bilingual; offering the interface in Thai and Japanese (labels, notes, messages) follows from that. *Done when* the language follows the browser with a manual override in Display settings.
-
 **Per-line auto-detect** (stated 2026-11-12, [#12](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/12)). Detect direction per line or per word for mixed text where only part was typed in the wrong layout. This is the first feature that guesses, so it must show what it decided and let the user undo it.
 
 ## Next
 
 Round out the scripts already supported.
+
+**Native-speaker review of Thai and Japanese** (stated 2026-12-01, [#35](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/35)). The interface copy in both languages was written without a native speaker; have each reviewed and fix the strings in place. *Done when* both reviews are merged and the agreed product terms are in STANDARDS.md. Needs native speakers, so the owner arranges it.
 
 **Check installing in Safari and on a phone** (stated 2026-12-01, [#30](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/30)). Install was checked only in Chromium; add to Dock in macOS Safari, add to Home Screen on iOS, and install on Android, then fix what turns up. *Done when* all three install with the right icon and name and load offline. Needs real devices, so the owner runs it.
 

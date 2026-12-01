@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Layout Fix — undo text typed in the wrong keyboard layout</title>
+    <title data-i18n="title.fix">Layout Fix — undo text typed in the wrong keyboard layout</title>
     <meta
       name="description"
+      data-i18n-attr="content:desc.fix"
       content="Paste text typed in the wrong keyboard layout, pick both layouts, and get back what you meant to type."
     />
     <meta name="theme-color" content="#f1e7d0" />
@@ -40,7 +41,7 @@
     </svg>
 
     <header class="top">
-      <a class="brand" href="index.html" aria-label="Oops/Wrong Layout home">
+      <a class="brand" href="index.html" aria-label="Oops/Wrong Layout home" data-i18n-attr="aria-label:brand.home">
         <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
           <rect class="logo-base" x="1" y="2" width="30" height="29" rx="7" />
           <rect class="logo-top" x="3" y="3" width="26" height="23.5" rx="5.5" />
@@ -49,9 +50,9 @@
         </svg>
         <span>Oops<b>/</b>Wrong Layout</span>
       </a>
-      <nav class="tabs" aria-label="Tools">
-        <a href="index.html" aria-current="page">Layout Fix</a>
-        <a href="romaji.html">Romaji → Kana</a>
+      <nav class="tabs" aria-label="Tools" data-i18n-attr="aria-label:nav.aria">
+        <a href="index.html" aria-current="page" data-i18n="nav.fix">Layout Fix</a>
+        <a href="romaji.html" data-i18n="nav.kana">Romaji → Kana</a>
       </nav>
       <div class="settings">
         <button id="settingsBtn" class="theme-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel">
@@ -60,56 +61,56 @@
           <svg class="icon mode-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
           <svg class="icon chev" aria-hidden="true"><use href="#i-chevron" /></svg>
         </button>
-        <div id="settingsPanel" class="settings-panel" role="dialog" aria-label="Display settings" hidden></div>
+        <div id="settingsPanel" class="settings-panel" role="dialog" aria-label="Display settings" data-i18n-attr="aria-label:settings.title" hidden></div>
       </div>
     </header>
 
     <main>
       <div class="intro reveal" style="--r: 0">
-        <h1>Layout Fix</h1>
-        <p>Typed a whole sentence in the wrong keyboard layout? Paste it, pick the two layouts, get it back.</p>
+        <h1 data-i18n="fix.h1">Layout Fix</h1>
+        <p data-i18n="fix.intro">Typed a whole sentence in the wrong keyboard layout? Paste it, pick the two layouts, get it back.</p>
       </div>
 
       <div class="controls reveal" style="--r: 1">
         <div class="field">
-          <label for="fromLayout">Typed as</label>
+          <label for="fromLayout" data-i18n="fix.from">Typed as</label>
           <div class="select">
             <select id="fromLayout"></select>
             <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
           </div>
         </div>
-        <button id="swapBtn" class="btn icon-only" title="Swap layouts (Ctrl+Shift+S)" aria-label="Swap layouts" aria-keyshortcuts="Meta+Shift+S Control+Shift+S">
+        <button id="swapBtn" class="btn icon-only" title="Swap layouts (Ctrl+Shift+S)" aria-label="Swap layouts" data-i18n-attr="aria-label:fix.swap" aria-keyshortcuts="Meta+Shift+S Control+Shift+S">
           <svg class="icon" aria-hidden="true"><use href="#i-swap" /></svg>
         </button>
         <div class="field">
-          <label for="toLayout">Should have been</label>
+          <label for="toLayout" data-i18n="fix.to">Should have been</label>
           <div class="select">
             <select id="toLayout"></select>
             <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
           </div>
         </div>
-        <button id="autoBtn" class="btn push">Auto-detect direction</button>
+        <button id="autoBtn" class="btn push" data-i18n="fix.auto">Auto-detect direction</button>
       </div>
 
       <div class="panes reveal" style="--r: 2">
         <div class="pane">
           <div class="pane-head">
-            <label for="input">A · Typed</label>
-            <span class="count" id="inCount">0 chars</span>
+            <label for="input" data-i18n="fix.paneA">A · Typed</label>
+            <span class="count" id="inCount"></span>
           </div>
           <textarea id="input" class="text-in" placeholder="Paste or type the garbled text" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
         </div>
         <div class="pane">
           <div class="pane-head">
-            <span id="outLabel">B · Fixed</span>
-            <span class="count" id="outCount">0 chars</span>
+            <span id="outLabel" data-i18n="fix.paneB">B · Fixed</span>
+            <span class="count" id="outCount"></span>
           </div>
           <div id="output" class="text-out" role="textbox" aria-readonly="true" aria-multiline="true" aria-labelledby="outLabel" tabindex="0"></div>
           <div class="copy-wrap">
-            <span class="slip" aria-hidden="true">Copied</span>
+            <span class="slip" aria-hidden="true" data-i18n="copied">Copied</span>
             <span class="keys" aria-hidden="true"><kbd class="mod">Ctrl</kbd><kbd>Enter</kbd></span>
             <button id="copyBtn" class="btn primary" aria-keyshortcuts="Meta+Enter Control+Enter" disabled>
-              <svg class="icon i-copy" aria-hidden="true"><use href="#i-copy" /></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check" /></svg>Copy
+              <svg class="icon i-copy" aria-hidden="true"><use href="#i-copy" /></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check" /></svg><span data-i18n="copy">Copy</span>
             </button>
           </div>
         </div>
@@ -120,38 +121,25 @@
 
       <section class="table reveal" style="--r: 3" aria-labelledby="mapTitle">
         <div class="table-head">
-          <h2 class="label" id="mapTitle">Key map · <span id="mapPair"></span></h2>
+          <h2 class="label" id="mapTitle"><span data-i18n="fix.mapTitle">Key map</span> · <span id="mapPair"></span></h2>
           <div class="legend" aria-hidden="true">
-            <span><i></i>Unused</span>
-            <span><i class="used"></i>Used</span>
-            <span><i class="most"></i>Most used</span>
+            <span><i></i><span data-i18n="legend.unused">Unused</span></span>
+            <span><i class="used"></i><span data-i18n="legend.used">Used</span></span>
+            <span><i class="most"></i><span data-i18n="legend.most">Most used</span></span>
           </div>
         </div>
-        <div class="kb" id="keyboard" role="img" aria-label="Keyboard showing which keys your text used"></div>
+        <div class="kb" id="keyboard" role="img" aria-label="Keyboard showing which keys your text used" data-i18n-attr="aria-label:fix.kbAria"></div>
       </section>
 
-      <section class="notes reveal" style="--r: 4" aria-label="About this tool">
+      <section class="notes reveal" style="--r: 4" aria-label="About this tool" data-i18n-attr="aria-label:notes.aria">
         <div>
-          <h2>How it works</h2>
-          <p>
-            Each character is traced back to the physical key that produced it in the layout you typed in, then read off that
-            same key in the layout you meant. No dictionary and no guessing, the same trick tools like Punto Switcher use. On
-            the key map, each key shows its <em>typed as</em> character top-left and its <em>should have been</em> character
-            bottom-right. A key your text mostly typed with Shift shows its Shift characters.
-          </p>
-          <p>
-            Shortcuts: <kbd class="mod">Ctrl</kbd> <kbd>Enter</kbd> copies the result, and <kbd class="mod">Ctrl</kbd>
-            <kbd>Shift</kbd> <kbd>S</kbd> swaps the layouts.
-          </p>
+          <h2 data-i18n="fix.how.h">How it works</h2>
+          <p data-i18n-html="fix.how.p"></p>
+          <p data-i18n-html="fix.keys.p"></p>
         </div>
         <div>
-          <h2>Known limits</h2>
-          <p>
-            Each key holds its plain and Shift characters, matching the standard layouts. AltGr characters (German
-            <code>@ €</code>, French <code>€ #</code>) are not mapped and pass through unchanged. Accented letters made with a dead
-            key (French <code>ê</code>, Greek <code>ά</code>) convert as the keys pressed. Hebrew keeps letter case:
-            Shift gives Latin capitals, as real Hebrew keyboards do.
-          </p>
+          <h2 data-i18n="fix.limits.h">Known limits</h2>
+          <p data-i18n-html="fix.limits.p"></p>
         </div>
       </section>
     </main>
@@ -161,6 +149,7 @@
     </footer>
 
     <script src="layouts.js"></script>
+    <script src="i18n.js"></script>
     <script src="theme.js"></script>
     <script src="offline.js"></script>
     <script src="custom-select.js"></script>

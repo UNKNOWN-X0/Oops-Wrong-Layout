@@ -11,6 +11,7 @@ const FILES = [
   "layouts.js",
   "kana-data.js",
   "kana.js",
+  "i18n.js",
   "theme.js",
   "custom-select.js",
   "typewriter.js",

@@ -33,7 +33,7 @@ let sourceSlots = []; // code-point index of the input -> slot index (or -1)
 let resultSlots = []; // code-point index of the result -> slot index (or -1)
 
 const writer = createTypewriter(els.output, {
-  placeholder: "The fixed text appears here as you type.",
+  placeholder: t("fix.outPlaceholder"),
   onStroke: (start, end) => {
     for (let i = start; i < end; i++) strike(resultSlots[i]);
   },
@@ -41,8 +41,8 @@ const writer = createTypewriter(els.output, {
 
 function populateSelects() {
   for (const [key, layout] of Object.entries(LAYOUTS)) {
-    els.fromSelect.add(new Option(layout.label, key));
-    els.toSelect.add(new Option(layout.label, key));
+    els.fromSelect.add(new Option(layoutName(key), key));
+    els.toSelect.add(new Option(layoutName(key), key));
   }
   els.fromSelect.value = "thai";
   els.toSelect.value = "us";
@@ -74,7 +74,6 @@ const legend = (ch) => JOINERS[ch] ?? (ch && /\p{M}/u.test(ch) ? "◌" + ch : ch
 
 function renderKeyboard() {
   const from = LAYOUTS[els.fromSelect.value];
-  const to = LAYOUTS[els.toSelect.value];
   caps = [];
   capLevel = [];
   els.keyboard.replaceChildren(
@@ -97,9 +96,9 @@ function renderKeyboard() {
       return row;
     }),
   );
-  els.mapPair.textContent = `${shortName(from)} → ${shortName(to)}`;
+  els.mapPair.textContent = `${shortName(els.fromSelect.value)} → ${shortName(els.toSelect.value)}`;
   // The example matches the layout picked under "Typed as".
-  els.input.placeholder = `Paste or type the garbled text, e.g. ${from.unshifted.slice(26, 31).join("")}`;
+  els.input.placeholder = t("fix.placeholder", from.unshifted.slice(26, 31).join(""));
 }
 
 // A key shows the characters of one level: plain, or Shift when the text typed it with Shift.
@@ -110,7 +109,7 @@ function setLegends(i, level) {
   caps[i].querySelector(".to").textContent = legend(LAYOUTS[els.toSelect.value][level][i]);
 }
 
-const shortName = (layout) => layout.label.replace(/\s*\(.*\)/, "");
+const shortName = (key) => layoutName(key).replace(/\s*\(.*\)/, "");
 
 // Restart a one-shot CSS animation class on an element.
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -148,7 +147,6 @@ function updateKeyHeat({ plain, shifted }) {
   });
 }
 
-const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function setStatus(parts) {
   els.status.replaceChildren(
@@ -168,7 +166,7 @@ function doConvert({ animate = false } = {}) {
   const fromKey = els.fromSelect.value;
   const toKey = els.toSelect.value;
 
-  els.inCount.textContent = plural(Array.from(text).length, "char");
+  els.inCount.textContent = t("chars", Array.from(text).length);
 
   const usage = keyUsage(text, fromKey);
   sourceSlots = usage.slots;
@@ -180,25 +178,25 @@ function doConvert({ animate = false } = {}) {
 
   writer.set(result, { animate });
   if (animate && text) replay(els.status, "tick", 500);
-  els.outCount.textContent = plural(Array.from(result).length, "char");
+  els.outCount.textContent = t("chars", Array.from(result).length);
   els.copyBtn.disabled = !result;
   updateKeyHeat(usage);
 
   if (!text) {
-    setStatus([["message", "Paste or type the garbled text in box A."]]);
+    setStatus([["message", t("fix.empty")]]);
   } else if (fromKey === toKey) {
-    setStatus([["message", "Both layouts are the same, so there is nothing to convert."]]);
+    setStatus([["message", t("fix.same")]]);
   } else {
     const mapped = sourceSlots.filter((s) => s >= 0).length - misses;
     const struck = usage.plain.filter((n, i) => n + usage.shifted[i] > 0).length;
     setStatus([
-      ["lead", `Mapped <b>${mapped}</b>`],
-      [misses ? "warn" : "", `No match <b>${misses}</b>`],
-      ["", `Keys struck <b>${struck}</b>`],
-      ["rule", "Same physical key → same character"],
+      ["lead", `${t("fix.mapped")} <b>${mapped}</b>`],
+      [misses ? "warn" : "", `${t("fix.nomatch")} <b>${misses}</b>`],
+      ["", `${t("fix.struck")} <b>${struck}</b>`],
+      ["rule", t("fix.rule")],
     ]);
     if (misses)
-      els.announce.textContent = `${plural(misses, "character")} had no mapping and ${misses === 1 ? "was" : "were"} left as-is.`;
+      els.announce.textContent = t("fix.misses", misses);
   }
 }
 
@@ -220,7 +218,7 @@ function swapLayouts({ announce = true } = {}) {
   if (writer.value) els.input.value = writer.value;
   onLayoutChange();
   if (announce)
-    els.announce.textContent = `Layouts swapped: ${shortName(LAYOUTS[els.fromSelect.value])} to ${shortName(LAYOUTS[els.toSelect.value])}.`;
+    els.announce.textContent = t("fix.swapped", shortName(els.fromSelect.value), shortName(els.toSelect.value));
 }
 
 function autoDetect() {
@@ -233,10 +231,10 @@ function autoDetect() {
   if (looksLikeTo > looksLikeFrom) {
     swapLayouts({ announce: false });
     for (const s of [els.fromSelect, els.toSelect]) replay(s.closest(".select"), "flash", 900);
-    els.announce.textContent = "Layouts swapped: the text looked like it was typed the other way round.";
+    els.announce.textContent = t("fix.autoSwapped");
   } else {
     doConvert({ animate: true });
-    els.announce.textContent = "Direction kept: the layouts already look right.";
+    els.announce.textContent = t("fix.autoKept");
   }
 }
 
@@ -260,7 +258,20 @@ els.fromSelect.addEventListener("change", onLayoutChange);
 els.toSelect.addEventListener("change", onLayoutChange);
 els.swapBtn.addEventListener("click", () => swapLayouts());
 // ⌘/Ctrl+Shift+S swaps; the tooltip names the key for this device.
-els.swapBtn.title = `Swap layouts (${isApple ? "⌘⇧S" : "Ctrl+Shift+S"})`;
+const swapTitle = () => (els.swapBtn.title = t("fix.swapTitle", isApple ? "⌘⇧S" : "Ctrl+Shift+S"));
+swapTitle();
+
+// Another language: relabel the pickers, then redraw everything that holds text.
+document.addEventListener("langchange", () => {
+  for (const select of [els.fromSelect, els.toSelect]) {
+    for (const opt of select.options) opt.textContent = layoutName(opt.value);
+    select._relabel?.();
+  }
+  writer.setPlaceholder(t("fix.outPlaceholder"));
+  swapTitle();
+  renderKeyboard();
+  doConvert();
+});
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "s" || !e.shiftKey || !hasMod(e)) return;
   e.preventDefault();

@@ -142,6 +142,11 @@ function enhanceSelect(select, { preview } = {}) {
   select.addEventListener("change", sync);
 
   select._sync = sync;
+  // after option labels change (another language), refresh the list from them
+  select._relabel = () => {
+    options.forEach((li, i) => (li.querySelector(".opt-label").textContent = select.options[i].textContent));
+    sync();
+  };
   sync();
   return { sync, button };
 }

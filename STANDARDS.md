@@ -18,7 +18,7 @@ When two files disagree, the owner above wins and the other is fixed.
 These hold for every feature, old or new.
 
 - **Mechanical, never guessed.** Layout Fix maps physical key positions; Romaji → Kana applies explicit Hepburn rules. No dictionary, language model or "correction" is implied in copy or behaviour. Words like *translate* or *fix spelling* are out.
-- **The user's text is theirs.** Nothing typed or pasted leaves the browser: no network calls with user text, no analytics, no storage of input. Only the two display settings (`mode`, `paper`) are stored, in `localStorage`. The URL may carry the chosen layout keys (`?from=…&to=…`) and never the text.
+- **The user's text is theirs.** Nothing typed or pasted leaves the browser: no network calls with user text, no analytics, no storage of input. Only the three display settings (`mode`, `paper`, `lang`) are stored, in `localStorage`. The URL may carry the chosen layout keys (`?from=…&to=…`) and never the text.
 - **Static and dependency-free.** Plain HTML, CSS and JavaScript served as files. No build step, framework, package install or runtime dependency. The pages make no request outside the site: fonts are bundled in `fonts/` (rebuilt with `fonts/subset.py` only when the characters or weights change), and the **Checks** workflow fails on any outside URL in a page file.
 - **Both tools stay standalone pages.** `index.html` and `romaji.html` each work when opened directly from disk.
 - **Unknown input passes through.** A character with no mapping is left as it is and counted, never dropped or replaced with a guess.
@@ -26,10 +26,10 @@ These hold for every feature, old or new.
 ## Code
 
 - **Module boundaries.** Engines (`layouts.js`, `kana-data.js`, `kana.js`) are pure: no DOM, no storage, no timers. UI files (`script.js`, `typewriter.js`, `custom-select.js`, `theme.js`, the inline script in `romaji.html`) call the engines and own all interaction. Shared UI goes in a shared file, not copied into both pages.
-- **Script order matters** because there are no modules: data, engine, `theme.js`, `offline.js`, `custom-select.js` (index only), `typewriter.js`, then the page script. A new file gets a `<script>` tag in that order on every page that uses it.
+- **Script order matters** because there are no modules: data, engine, `i18n.js`, `theme.js`, `offline.js`, `custom-select.js` (index only), `typewriter.js`, then the page script. A new file gets a `<script>` tag in that order on every page that uses it.
 - **The hidden `<select>` is the source of truth** for the layout pickers. Code reads `select.value` and listens for `change`; after setting a value from code, call `select._sync()`.
 - **Offline cache.** `sw.js` lists every file the pages use in `FILES`; `tests/site.test.cjs` fails when a page, stylesheet or manifest references a file missing from the list, or the list names a file that does not exist. Responses come from the cache and refresh in the background, so a release reaches a returning visitor on their next visit; bump `CACHE` only to drop removed files. The cache holds site files only, never user text.
-- **Storage is optional.** Every `localStorage` read and write is wrapped in `try`/`catch`, and the page works with storage blocked. Keys in use: `mode` (`light` | `dark`, absent = System) and `paper` (absent = Parchment). The legacy `theme` key is migrated and removed; never write it again.
+- **Storage is optional.** Every `localStorage` read and write is wrapped in `try`/`catch`, and the page works with storage blocked. Keys in use: `mode` (`light` | `dark`, absent = System), `paper` (absent = Parchment) and `lang` (`en` | `th` | `ja`, absent = follow the browser). The legacy `theme` key is migrated and removed; never write it again.
 - **Style.** Two-space indent, double quotes, semicolons, `const`/`let`, no frameworks or polyfills. Comments explain *why*, not *what*. Remove dead code and duplicate CSS rules in the same change that creates them.
 
 ## Layout data
@@ -74,6 +74,7 @@ These hold for every feature, old or new.
 
 ## Copy
 
+- **Every interface string lives in `i18n.js`**, in English, Thai and Japanese. Markup names its string with `data-i18n`, `data-i18n-html` or `data-i18n-attr`; scripts call `t(key)`. A new string gets all three languages in the same change (English is the fallback, never a silent gap), and dynamic text re-renders on `langchange`. Brand and paper names stay in English.
 - Use the product's terms: **Typed as / Should have been**, **Layout Fix**, **Romaji → Kana**, **key map**, **kana chart**, **Display settings**, **Mode**, **Paper**.
 - Controls name their action ("Copy", "Swap layouts", "Auto-detect direction"). Messages name the problem and the way forward.
 - Make no claims the engines cannot back (see Product invariants).
