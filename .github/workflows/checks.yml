@@ -1,0 +1,26 @@
+name: Checks
+
+# The site is static files served by GitHub Pages from main (.nojekyll turns off
+# the Jekyll build), so CI only has to prove the code is sound before it ships.
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Script syntax
+        run: for f in *.js tests/*.cjs; do node --check "$f"; done
+      - name: Engine tests
+        run: node --test tests/*.test.cjs
