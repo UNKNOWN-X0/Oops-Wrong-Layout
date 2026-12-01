@@ -1,16 +1,18 @@
 // theme.js — the Display settings panel shared by both pages.
-// Two independent choices, each stored in localStorage:
+// Three independent choices, each stored in localStorage:
 //   mode:  'light' | 'dark' | absent = System (follow the OS)
 //   paper: one of PAPERS (the colouring); absent = Parchment
+//   lang:  'en' | 'th' | 'ja' | absent = follow the browser (owned by i18n.js)
 // The page reads them as <html data-paper="…" data-scheme="light|dark">.
 const PAPERS = {
-  parchment: { label: "Parchment", note: "Warm sheet, ink blue", light: ["#f1e7d0", "#2f4f9a"], dark: ["#1b1611", "#93abee"] },
-  carbon: { label: "Carbon Copy", note: "Cool white, indigo carbon", light: ["#eceef3", "#3d3bd6"], dark: ["#111318", "#a3a1ff"] },
-  ledger: { label: "Ledger Green", note: "Ruled green, jade ink", light: ["#e8eeea", "#0b7258"], dark: ["#0e1915", "#55c7a4"] },
-  blueprint: { label: "Blueprint", note: "Drafting blue, pencil yellow", light: ["#e5edf6", "#1d5fd1"], dark: ["#0f2a52", "#f4c95d"] },
-  kraft: { label: "Kraft", note: "Brown wrap, stamp teal", light: ["#e2cdaa", "#165e68"], dark: ["#1c140c", "#62bcc6"] },
+  parchment: { label: "Parchment", light: ["#f1e7d0", "#2f4f9a"], dark: ["#1b1611", "#93abee"] },
+  carbon: { label: "Carbon Copy", light: ["#eceef3", "#3d3bd6"], dark: ["#111318", "#a3a1ff"] },
+  ledger: { label: "Ledger Green", light: ["#e8eeea", "#0b7258"], dark: ["#0e1915", "#55c7a4"] },
+  blueprint: { label: "Blueprint", light: ["#e5edf6", "#1d5fd1"], dark: ["#0f2a52", "#f4c95d"] },
+  kraft: { label: "Kraft", light: ["#e2cdaa", "#165e68"], dark: ["#1c140c", "#62bcc6"] },
 };
-const MODES = { system: "System", light: "Light", dark: "Dark" };
+// Paper names stay in English; their notes and the mode names come from i18n.js.
+const MODES = ["system", "light", "dark"];
 const MODE_ICONS = {
   system: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
   light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -57,6 +59,9 @@ const state = {
   get mode() {
     const m = load("mode") ?? memory.mode;
     return m === "light" || m === "dark" ? m : "system";
+  },
+  get lang() {
+    return storedLang() ?? "auto";
   },
 };
 
@@ -106,45 +111,58 @@ function repaint(origin) {
 const btn = document.getElementById("settingsBtn");
 const panel = document.getElementById("settingsPanel");
 
+// Rebuilt when the language changes; the change listener is attached once below.
 function buildPanel() {
-  const modeRadios = Object.entries(MODES)
-    .map(
-      ([v, label]) =>
-        `<label><input type="radio" name="mode" value="${v}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${MODE_ICONS[v]}</svg>${label}</label>`,
-    )
+  const modeRadios = MODES.map(
+    (v) =>
+      `<label><input type="radio" name="mode" value="${v}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${MODE_ICONS[v]}</svg>${t(`mode.${v}`)}</label>`,
+  ).join("");
+  const langRadios = ["auto", ...Object.keys(LANG_NAMES)]
+    .map((v) => `<label><input type="radio" name="lang" value="${v}">${v === "auto" ? t("lang.auto") : LANG_NAMES[v]}</label>`)
     .join("");
   const paperRadios = Object.entries(PAPERS)
     .map(
       ([v, p]) => `<label class="paper">
         <input type="radio" name="paper" value="${v}">
         <span class="paper-swatch" aria-hidden="true" style="--l-bg:${p.light[0]};--l-ac:${p.light[1]};--d-bg:${p.dark[0]};--d-ac:${p.dark[1]}"><i></i><i></i></span>
-        <span class="paper-text"><span class="paper-name">${p.label}</span><span class="paper-note">${p.note}</span></span>
+        <span class="paper-text"><span class="paper-name">${p.label}</span><span class="paper-note">${t(`paper.${v}`)}</span></span>
         <svg class="icon check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
       </label>`,
     )
     .join("");
   panel.innerHTML = `
     <div class="set-group">
-      <span class="label" id="modeLabel">Mode</span>
+      <span class="label" id="modeLabel">${t("settings.mode")}</span>
       <div class="segmented mode-switch" role="radiogroup" aria-labelledby="modeLabel">${modeRadios}</div>
     </div>
     <div class="set-group">
-      <span class="label" id="paperLabel">Paper</span>
+      <span class="label" id="paperLabel">${t("settings.paper")}</span>
       <div class="papers" role="radiogroup" aria-labelledby="paperLabel">${paperRadios}</div>
+    </div>
+    <div class="set-group">
+      <span class="label" id="langLabel">${t("settings.lang")}</span>
+      <div class="segmented lang-switch" role="radiogroup" aria-labelledby="langLabel">${langRadios}</div>
     </div>`;
-  panel.addEventListener("change", (e) => {
-    const input = e.target;
-    const value = input.value;
-    if (input.name === "mode") {
-      memory.mode = value;
-      store("mode", value === "system" ? null : value);
-    }
-    if (input.name === "paper") {
-      memory.paper = value;
-      store("paper", value === "parchment" ? null : value);
-    }
-    repaint(input.closest("label"));
-  });
+  syncControls();
+}
+
+function onPanelChange(e) {
+  const input = e.target;
+  const value = input.value;
+  if (input.name === "lang") {
+    setLang(value); // fires langchange, which rebuilds this panel in the new language
+    panel.querySelector(`input[name="lang"][value="${value}"]`)?.focus();
+    return;
+  }
+  if (input.name === "mode") {
+    memory.mode = value;
+    store("mode", value === "system" ? null : value);
+  }
+  if (input.name === "paper") {
+    memory.paper = value;
+    store("paper", value === "parchment" ? null : value);
+  }
+  repaint(input.closest("label"));
 }
 
 function syncControls() {
@@ -155,7 +173,7 @@ function syncControls() {
   const p = PAPERS[state.paper];
   btn.querySelector(".theme-name").textContent = p.label;
   btn.querySelector(".mode-icon").innerHTML = MODE_ICONS[state.mode];
-  btn.setAttribute("aria-label", `Display settings: ${p.label}, ${MODES[state.mode]} mode`);
+  btn.setAttribute("aria-label", t("settings.aria", p.label, t(`mode.${state.mode}`)));
 }
 
 function openPanel() {
@@ -172,6 +190,8 @@ function closePanel(returnFocus) {
 
 if (btn && panel) {
   buildPanel();
+  panel.addEventListener("change", onPanelChange);
+  document.addEventListener("langchange", buildPanel);
   btn.addEventListener("click", () => (panel.hidden ? openPanel() : closePanel(false)));
   panel.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closePanel(true);

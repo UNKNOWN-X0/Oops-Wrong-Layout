@@ -74,11 +74,16 @@ function createTypewriter(outEl, { placeholder = "", onStroke } = {}) {
     frame = requestAnimationFrame(tick);
   }
 
-  return { set, get value() { return value; } };
+  return {
+    set,
+    setPlaceholder: (text) => (ph.textContent = text),
+    get value() {
+      return value;
+    },
+  };
 }
 
-// Shortcuts use ⌘ on Apple devices and Ctrl elsewhere; key hints say which.
-const isApple = /mac|iphone|ipad|ipod/i.test(navigator.userAgentData?.platform || navigator.platform || "");
+// Shortcuts use ⌘ on Apple devices and Ctrl elsewhere (isApple is in i18n.js); key hints say which.
 const hasMod = (e) => (isApple ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey) && !e.altKey;
 for (const kbd of document.querySelectorAll("kbd.mod")) kbd.textContent = isApple ? "⌘" : "Ctrl";
 
@@ -89,7 +94,7 @@ function wireCopy(button, getText, statusEl) {
     if (e.key !== "Enter" || e.shiftKey || !hasMod(e)) return;
     e.preventDefault();
     if (button.disabled) {
-      if (statusEl) statusEl.textContent = "Nothing to copy yet.";
+      if (statusEl) statusEl.textContent = t("copy.none");
     } else button.click();
   });
   button.addEventListener("click", async () => {
@@ -107,11 +112,10 @@ function wireCopy(button, getText, statusEl) {
         void slip.offsetWidth; // restart the animation on repeat clicks
         slip.classList.add("out");
       }
-      if (statusEl) statusEl.textContent = "Copied to clipboard.";
+      if (statusEl) statusEl.textContent = t("copy.done");
     } catch {
       if (statusEl)
-        statusEl.textContent =
-          "Couldn't copy automatically. Select the result and copy it by hand.";
+        statusEl.textContent = t("copy.fail");
     }
   });
 }

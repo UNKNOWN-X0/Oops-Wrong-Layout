@@ -1,17 +1,17 @@
 # Graph Report - Oops-Wrong-Layout  (2026-12-01)
 
 ## Corpus Check
-- 22 files · ~35,781 words
+- 22 files · ~36,637 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 14 file(s) not represented in the graph (top: .woff2 8, (none) 4, .webmanifest 1)
+- Unclassified: 16 file(s) not represented in the graph (top: .woff2 10, (none) 4, .webmanifest 1)
 
 ## Summary
-- 229 nodes · 264 edges · 18 communities (13 shown, 5 thin omitted)
+- 233 nodes · 269 edges · 18 communities (14 shown, 4 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ddd50c11`
+- Built from commit: `1624c8d5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -44,7 +44,7 @@
 7. `README` - 7 edges
 8. `Roadmap` - 6 edges
 9. `onLayoutChange()` - 6 edges
-10. `replay()` - 5 edges
+10. `Colors` - 5 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Kana data` --references--> `romajiSegments()`  [INFERRED]
@@ -61,7 +61,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (18 total, 5 thin omitted)
+## Communities (18 total, 4 thin omitted)
 
 ### Community 0 - "steps"
 Cohesion: 0.11
@@ -101,7 +101,7 @@ Nodes (7): applyDeadKeys(), convertText(), keyUsage(), LAYOUTS, SCRIPT_RANGES, S
 
 ### Community 10 - "Engine Tests"
 Cohesion: 0.08
-Nodes (20): assert, fs, keys, KNOWN_WORDS, { LAYOUTS, SLOTS, convertText, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS }, path, root, sandbox (+12 more)
+Nodes (21): assert, fs, keys, KNOWN_WORDS, { LAYOUTS, SLOTS, convertText, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS }, path, root, sandbox (+13 more)
 
 ### Community 13 - "Typed-Out Result and Copy"
 Cohesion: 0.29
@@ -111,26 +111,30 @@ Nodes (9): createTypewriter(), set(), show(), stop(), hasMod(), isApple, reduced
 Cohesion: 0.39
 Nodes (7): enhanceSelect(), choose(), close(), open(), setActive(), sync(), typeahead()
 
+### Community 16 - "subset.py"
+Cohesion: 0.23
+Nodes (3): jis_level1_kanji(), main(), unicodes()
+
 ### Community 18 - "Design System: Oops/Wrong Layout"
 Cohesion: 0.06
 Nodes (34): Buttons, Code Table (signature), Colors, Components, Copied Slip, Design System: Oops/Wrong Layout, Display Settings, Do: (+26 more)
 
 ## Knowledge Gaps
 - **7 isolated node(s):** `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction`, `Keyboard layout tables`, `Layout Fix page` (+2 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 134 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 136 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Design System: Oops/Wrong Layout` connect `Design System: Oops/Wrong Layout` to `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+  _High betweenness centrality (0.072) - this node is a cross-community bridge._
 - **What connects `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
 - **Why does `Project standards` connect `Layout Engine and Project Rules` to `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Should `Layout Fix Page Logic` be split into smaller, more focused modules?**
   _Cohesion score 0.13538461538461538 - nodes in this community are weakly interconnected._
 - **Should `Project Docs and Agent Notes` be split into smaller, more focused modules?**

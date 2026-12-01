@@ -19,7 +19,8 @@ Two small, dependency-free browser tools for a keyboard gone wrong: fix text typ
 - **Romaji → Kana (`romaji.html`):** converts typed Japanese romaji into hiragana or katakana.
 - **The mechanism on screen:** Layout Fix shows a live key map, each key carrying the character you typed (top-left) and the one you meant (bottom-right), with the keys your text used lit up; a key you mostly typed with Shift shows its Shift characters; Romaji → Kana shows a mora strip, each romaji chunk above the kana it became (small っ and ん included), and lights the kana in your result on a kana chart.
 - **Typed out, like a typewriter:** pasted text types itself into the result while the matching keys strike; Copy confirms with a check and a small "Copied" slip.
-- **Display settings:** Mode (System, Light, Dark) and Paper (Parchment, Carbon Copy, Ledger Green, Blueprint, Kraft), each paper in light and dark, remembered on your device.
+- **Display settings:** Mode (System, Light, Dark), Paper (Parchment, Carbon Copy, Ledger Green, Blueprint, Kraft), each paper in light and dark, and Language, remembered on your device.
+- **In English, Thai and Japanese:** the interface follows your browser's language, with a manual choice in Display settings.
 - **Install it, use it offline:** both tools install as an app on phones and desktops and keep working without a connection.
 - **Made for every screen:** on phones the keyboard splits into two half-boards; everything works by keyboard and with reduced motion.
 
@@ -91,7 +92,7 @@ Spot something off? Open an issue or PR.
 
 ## Privacy
 
-Nothing you type is stored or sent anywhere: both conversions run in your browser. Your Mode and Paper choices are kept in the browser's local storage. The Layout Fix address holds the two chosen layout names and nothing else. The fonts ship with the site, so the pages make no request to anyone else. To work offline, the browser keeps a copy of the site's own files (never your text).
+Nothing you type is stored or sent anywhere: both conversions run in your browser. Your Mode, Paper and Language choices are kept in the browser's local storage. The Layout Fix address holds the two chosen layout names and nothing else. The fonts ship with the site, so the pages make no request to anyone else. To work offline, the browser keeps a copy of the site's own files (never your text).
 
 ## Development
 
@@ -117,7 +118,8 @@ The **Checks** workflow runs them, plus a syntax check of every script, on each 
 index.html          Layout Fix page
 romaji.html         Romaji → Kana page (its page script is inline)
 style.css           shared styling: five papers, each in light and dark
-theme.js            Display settings: Mode and Paper
+i18n.js             interface strings in English, Thai and Japanese (both pages)
+theme.js            Display settings: Mode, Paper and Language
 custom-select.js    styled layout pickers (the hidden <select> keeps the value)
 typewriter.js       typed-out result, key strikes and Copy (both pages)
 offline.js          registers the service worker (both pages)

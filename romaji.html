@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Romaji → Kana converter</title>
-    <meta name="description" content="Type Japanese in romaji and get hiragana or katakana back." />
+    <title data-i18n="title.kana">Romaji → Kana converter</title>
+    <meta name="description" content="Type Japanese in romaji and get hiragana or katakana back." data-i18n-attr="content:desc.kana" />
     <meta name="theme-color" content="#f1e7d0" />
     <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
@@ -36,7 +36,7 @@
     </svg>
 
     <header class="top">
-      <a class="brand" href="index.html" aria-label="Oops/Wrong Layout home">
+      <a class="brand" href="index.html" aria-label="Oops/Wrong Layout home" data-i18n-attr="aria-label:brand.home">
         <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
           <rect class="logo-base" x="1" y="2" width="30" height="29" rx="7" />
           <rect class="logo-top" x="3" y="3" width="26" height="23.5" rx="5.5" />
@@ -45,9 +45,9 @@
         </svg>
         <span>Oops<b>/</b>Wrong Layout</span>
       </a>
-      <nav class="tabs" aria-label="Tools">
-        <a href="index.html">Layout Fix</a>
-        <a href="romaji.html" aria-current="page">Romaji → Kana</a>
+      <nav class="tabs" aria-label="Tools" data-i18n-attr="aria-label:nav.aria">
+        <a href="index.html" data-i18n="nav.fix">Layout Fix</a>
+        <a href="romaji.html" aria-current="page" data-i18n="nav.kana">Romaji → Kana</a>
       </nav>
       <div class="settings">
         <button id="settingsBtn" class="theme-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel">
@@ -56,22 +56,22 @@
           <svg class="icon mode-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
           <svg class="icon chev" aria-hidden="true"><use href="#i-chevron" /></svg>
         </button>
-        <div id="settingsPanel" class="settings-panel" role="dialog" aria-label="Display settings" hidden></div>
+        <div id="settingsPanel" class="settings-panel" role="dialog" aria-label="Display settings" data-i18n-attr="aria-label:settings.title" hidden></div>
       </div>
     </header>
 
     <main>
       <div class="intro reveal" style="--r: 0">
-        <h1>Romaji → Kana</h1>
-        <p>Type Japanese in romaji, get hiragana or katakana back. Sokuon, ん and long vowels are handled automatically.</p>
+        <h1 data-i18n="kana.h1">Romaji → Kana</h1>
+        <p data-i18n="kana.intro">Type Japanese in romaji, get hiragana or katakana back. Sokuon, ん and long vowels are handled automatically.</p>
       </div>
 
       <div class="controls reveal" style="--r: 1">
         <div class="field" role="radiogroup" aria-labelledby="kanaTypeLabel">
-          <span class="label" id="kanaTypeLabel">Output</span>
+          <span class="label" id="kanaTypeLabel" data-i18n="kana.output">Output</span>
           <div class="segmented">
-            <label><input type="radio" name="kanaType" value="hiragana" checked />Hiragana ひらがな</label>
-            <label><input type="radio" name="kanaType" value="katakana" />Katakana カタカナ</label>
+            <label><input type="radio" name="kanaType" value="hiragana" checked /><span data-i18n="kana.hira">Hiragana ひらがな</span></label>
+            <label><input type="radio" name="kanaType" value="katakana" /><span data-i18n="kana.kata">Katakana カタカナ</span></label>
           </div>
         </div>
       </div>
@@ -79,61 +79,53 @@
       <div class="panes reveal" style="--r: 2">
         <div class="pane">
           <div class="pane-head">
-            <label for="romajiInput">A · Romaji</label>
-            <span class="count" id="inCount">0 chars</span>
+            <label for="romajiInput" data-i18n="kana.paneA">A · Romaji</label>
+            <span class="count" id="inCount"></span>
           </div>
-          <textarea id="romajiInput" class="text-in" placeholder="e.g. konnichiwa, kyuuto, kitte" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+          <textarea id="romajiInput" class="text-in" placeholder="e.g. konnichiwa, kyuuto, kitte" data-i18n-attr="placeholder:kana.placeholder" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
         </div>
         <div class="pane">
           <div class="pane-head">
-            <span id="outLabel">B · Kana</span>
-            <span class="count" id="outCount">0 chars</span>
+            <span id="outLabel" data-i18n="kana.paneB">B · Kana</span>
+            <span class="count" id="outCount"></span>
           </div>
           <div id="kanaOutput" class="text-out" lang="ja" role="textbox" aria-readonly="true" aria-multiline="true" aria-labelledby="outLabel" tabindex="0"></div>
           <div class="copy-wrap">
-            <span class="slip" aria-hidden="true">Copied</span>
+            <span class="slip" aria-hidden="true" data-i18n="copied">Copied</span>
             <span class="keys" aria-hidden="true"><kbd class="mod">Ctrl</kbd><kbd>Enter</kbd></span>
             <button id="copyBtn" class="btn primary" aria-keyshortcuts="Meta+Enter Control+Enter" disabled>
-              <svg class="icon i-copy" aria-hidden="true"><use href="#i-copy" /></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check" /></svg>Copy
+              <svg class="icon i-copy" aria-hidden="true"><use href="#i-copy" /></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check" /></svg><span data-i18n="copy">Copy</span>
             </button>
           </div>
         </div>
       </div>
 
-      <ol class="mora" id="mora" aria-label="Mora strip: each romaji chunk above the kana it became" hidden></ol>
+      <ol class="mora" id="mora" aria-label="Mora strip: each romaji chunk above the kana it became" data-i18n-attr="aria-label:kana.moraAria" hidden></ol>
 
       <div class="status" id="status"></div>
       <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
 
       <section class="table reveal" style="--r: 3" aria-labelledby="chartTitle">
         <div class="table-head">
-          <h2 class="label" id="chartTitle">Kana chart · <span id="chartKind">Hiragana</span></h2>
+          <h2 class="label" id="chartTitle"><span data-i18n="kana.chartTitle">Kana chart</span> · <span id="chartKind">Hiragana</span></h2>
           <div class="legend" aria-hidden="true">
-            <span><i></i>Unused</span>
-            <span><i class="used"></i>Used</span>
-            <span><i class="most"></i>Most used</span>
+            <span><i></i><span data-i18n="legend.unused">Unused</span></span>
+            <span><i class="used"></i><span data-i18n="legend.used">Used</span></span>
+            <span><i class="most"></i><span data-i18n="legend.most">Most used</span></span>
           </div>
         </div>
-        <div class="chart" id="chart" role="img" aria-label="Kana chart showing which kana your result uses"></div>
+        <div class="chart" id="chart" role="img" aria-label="Kana chart showing which kana your result uses" data-i18n-attr="aria-label:kana.chartAria"></div>
       </section>
 
-      <section class="notes reveal" style="--r: 4" aria-label="About this tool">
+      <section class="notes reveal" style="--r: 4" aria-label="About this tool" data-i18n-attr="aria-label:notes.aria">
         <div>
-          <h2>Spelling rules</h2>
-          <p>
-            Doubled consonants become a small tsu (<code>kitte</code> → きって). ん is used before a consonant or at the end of
-            a word; type <code>n'</code> for ん before a vowel or y (<code>gen'in</code> → げんいん), and a doubled n is ん before an n syllable (<code>kanna</code> → かんな). In katakana, repeated vowels
-            contract into the long-vowel mark (<code>kyuuto</code> → キュート). <code>konnichiwa</code> and
-            <code>konbanwa</code> are spelled with は, matching real usage.
-          </p>
-          <p>Shortcut: <kbd class="mod">Ctrl</kbd> <kbd>Enter</kbd> copies the result.</p>
+          <h2 data-i18n="kana.rules.h">Spelling rules</h2>
+          <p data-i18n-html="kana.rules.p"></p>
+          <p data-i18n-html="kana.keys.p"></p>
         </div>
         <div>
-          <h2>Why no pinyin → hanzi</h2>
-          <p>
-            Unlike kana, pinyin syllables map to many unrelated characters (ma → <span lang="zh-Hans">妈/麻/马/骂</span>), so it needs a dictionary and a
-            candidate picker rather than a direct conversion.
-          </p>
+          <h2 data-i18n="kana.pinyin.h">Why no pinyin → hanzi</h2>
+          <p data-i18n-html="kana.pinyin.p"></p>
         </div>
       </section>
     </main>
@@ -144,6 +136,7 @@
 
     <script src="kana-data.js"></script>
     <script src="kana.js"></script>
+    <script src="i18n.js"></script>
     <script src="theme.js"></script>
     <script src="offline.js"></script>
     <script src="typewriter.js"></script>
@@ -208,7 +201,7 @@
           }
         });
         chart.replaceChildren(...nodes);
-        document.getElementById("chartKind").textContent = key === "kata" ? "Katakana" : "Hiragana";
+        document.getElementById("chartKind").textContent = t(key === "kata" ? "kana.kataName" : "kana.hiraName");
       }
 
       // Chart cells struck as each kana is typed out.
@@ -224,7 +217,7 @@
 
       let outChars = [];
       const writer = createTypewriter(document.getElementById("kanaOutput"), {
-        placeholder: "Kana appears here as you type.",
+        placeholder: t("kana.outPlaceholder"),
         onStroke: (start, end) => {
           for (let i = start; i < end; i++) strike(outChars[i]);
         },
@@ -243,7 +236,6 @@
         }
       }
 
-      const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
       // Mora strip: one chip per chunk the engine matched; spaces become gaps between words.
       const mora = document.getElementById("mora");
@@ -278,18 +270,18 @@
         outChars = Array.from(result);
         lookup = byKana();
         writer.set(result, { animate });
-        document.getElementById("inCount").textContent = plural(Array.from(text).length, "char");
-        document.getElementById("outCount").textContent = plural(outChars.length, "char");
+        document.getElementById("inCount").textContent = t("chars", Array.from(text).length);
+        document.getElementById("outCount").textContent = t("chars", outChars.length);
         copyBtn.disabled = !result;
         updateHeat(result);
         if (!text) {
-          status.innerHTML = '<span class="message">Type or paste romaji in box A.</span>';
+          status.innerHTML = `<span class="message">${t("kana.empty")}</span>`;
         } else {
           const leftover = (result.match(/[a-z]/gi) || []).length;
           status.innerHTML =
-            `<span class="lead">Kana <b>${outChars.length}</b></span>` +
-            `<span class="${leftover ? "warn" : ""}">Left as Latin <b>${leftover}</b></span>` +
-            '<span class="rule">Hepburn spelling rules</span>';
+            `<span class="lead">${t("kana.count")} <b>${outChars.length}</b></span>` +
+            `<span class="${leftover ? "warn" : ""}">${t("kana.latin")} <b>${leftover}</b></span>` +
+            `<span class="rule">${t("kana.rule")}</span>`;
         }
       }
 
@@ -304,6 +296,11 @@
         });
       }
       wireCopy(copyBtn, () => writer.value, announce);
+      document.addEventListener("langchange", () => {
+        writer.setPlaceholder(t("kana.outPlaceholder"));
+        renderChart();
+        convert();
+      });
       renderChart();
       convert();
     </script>
