@@ -27,6 +27,9 @@ const FILES = [
   "fonts/noto-sans-thai.woff2",
   "fonts/noto-sans-jp.woff2",
   "fonts/noto-sans-hebrew.woff2",
+  "fonts/noto-sans-greek.woff2",
+  "fonts/noto-sans-arabic.woff2",
+  "fonts/noto-sans-devanagari.woff2",
 ];
 
 self.addEventListener("install", (event) => {

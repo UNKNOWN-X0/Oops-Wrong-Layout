@@ -8,23 +8,23 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 ## Now
 
-More layouts, and the Romaji mechanism on screen.
-
-**More layouts** (stated 2026-11-12, [#9](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/9)). Greek, Arabic, Persian, Hindi (InScript), Dvorak and Colemak are direct position maps and fit the existing 47-key model. Korean (2-set) needs syllable composition and is scoped on its own ([#20](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/20)).
-
-## Next
-
-Make the tools better at their job.
+Reach more people, and handle mixed text.
 
 **Interface in Thai and Japanese** (stated 2026-11-12, [#11](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/11)). The people most likely to mistype are bilingual; offering the interface in Thai and Japanese (labels, notes, messages) follows from that. *Done when* the language follows the browser with a manual override in Display settings.
 
 **Per-line auto-detect** (stated 2026-11-12, [#12](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/12)). Detect direction per line or per word for mixed text where only part was typed in the wrong layout. This is the first feature that guesses, so it must show what it decided and let the user undo it.
 
-## Later
+## Next
 
-Reach more people.
+Round out the scripts already supported.
 
 **Kanji in the bundled font** (stated 2026-12-01, [#19](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/19)). The bundled Noto Sans JP holds kana only, so pasted kanji render in the system font. Ship the Jōyō kanji as their own lazily loaded file, or document the fallback. *Done when* kanji render in the bundled face without slowing kana-only pages, or the README states the fallback.
+
+**Dead keys for French, German and Spanish** (stated 2026-12-01, [#25](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/25)). Greek accents already convert through dead keys; give French, German and Spanish the same `dead` map so ê, é and ü convert as the keys typed. *Done when* `fête` on AZERTY round-trips, with tests per layout.
+
+## Later
+
+New engines.
 
 **Korean (2-set) engine** (stated 2026-12-01, [#20](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/20)). Split from More layouts: Korean composes jamo into syllable blocks, so it needs its own pure engine and design before it is promised. *Done when* a design is agreed and, if built, `gksrmf` ↔ 한글 round-trips with tests.
 

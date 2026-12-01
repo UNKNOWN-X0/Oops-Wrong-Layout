@@ -66,8 +66,10 @@ function syncUrl() {
   }
 }
 
-// A combining mark (Thai vowel and tone marks) is shown on a dotted circle.
-const legend = (ch) => (ch && /\p{M}/u.test(ch) ? "◌" + ch : ch || "");
+// A combining mark (Thai vowel and tone marks) is shown on a dotted circle;
+// an invisible joiner key (Persian) is named instead.
+const JOINERS = { "\u200c": "zwnj", "\u200d": "zwj" };
+const legend = (ch) => JOINERS[ch] ?? (ch && /\p{M}/u.test(ch) ? "◌" + ch : ch || "");
 
 function renderKeyboard() {
   const from = LAYOUTS[els.fromSelect.value];
