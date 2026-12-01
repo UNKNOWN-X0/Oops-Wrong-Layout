@@ -1,5 +1,7 @@
 {
+  "id": "./index.html",
   "name": "Oops/Wrong Layout",
+  "lang": "en",
   "short_name": "Wrong Layout",
   "description": "Fix text typed in the wrong keyboard layout, or turn Japanese romaji into kana. Works offline.",
   "start_url": "./index.html",
