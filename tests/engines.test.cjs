@@ -229,7 +229,6 @@ test("rule: n' gives ん before a vowel or y; a bare n there starts a syllable",
 
 test("rule: a doubled n is ん before an n syllable, and a trailing nn is one ん", () => {
   assert.equal(romajiToKana("kanna", "hiragana"), "かんな");
-  assert.equal(romajiToKana("konnichiwa sensei", "hiragana"), "こんにちわ せんせい");
   assert.equal(romajiToKana("honn", "hiragana"), "ほん");
   assert.equal(romajiToKana("honn desu", "katakana"), "ホン デス");
 });
@@ -249,7 +248,7 @@ test("rule: only the same vowel contracts, and a break resets it", () => {
   assert.equal(romajiToKana("onna", "katakana"), "オンナ"); // ん breaks a run too
 });
 
-test("rule: konnichiwa and konbanwa are spelled with は only when they are the whole input", () => {
+test("rule: konnichiwa and konbanwa are spelled with は wherever they stand as a word", () => {
   for (const [word, hira, kata] of [
     ["konnichiwa", "こんにちは", "コンニチハ"],
     ["konbanwa", "こんばんは", "コンバンハ"],
@@ -258,7 +257,18 @@ test("rule: konnichiwa and konbanwa are spelled with は only when they are the 
     assert.equal(romajiToKana(word, "hiragana"), hira);
     assert.equal(romajiToKana(word, "katakana"), kata);
   }
-  assert.equal(romajiToKana("konbanwa minna", "hiragana"), "こんばんわ みんな");
+  assert.equal(romajiToKana("konnichiwa sensei", "hiragana"), "こんにちは せんせい");
+  assert.equal(romajiToKana("konbanwa minna", "hiragana"), "こんばんは みんな");
+  assert.equal(romajiToKana("Konnichiwa, Tanaka-san!", "katakana"), "コンニチハ, タナカ-サン!");
+  assert.equal(romajiToKana("sensei\nkonbanwa", "hiragana"), "せんせい\nこんばんは");
+  // only the whole word: a longer word that starts the same is spelled phonetically
+  assert.equal(romajiToKana("konnichiwasan", "hiragana"), "こんにちわさん");
+});
+
+test("a sentence without exception words converts exactly as the Hepburn rules alone", () => {
+  assert.equal(romajiToKana("watashi wa gakusei desu", "hiragana"), "わたし わ がくせい です");
+  assert.equal(romajiToKana("kitte to shinbun, onegaishimasu.", "hiragana"), "きって と しんぶん, おねがいします.");
+  assert.equal(romajiToKana("raamen to koohii", "katakana"), "ラーメン ト コーヒー");
 });
 
 test("romaji is matched without regard to case; other characters pass through", () => {

@@ -82,7 +82,7 @@ Handles the standard Hepburn conventions: doubled consonants → small tsu, ん 
 ### Known limitations
 
 - **Only two levels per key.** Each layout holds a key's unshifted and shifted characters, which match the xkeyboard-config definitions for every layout. AltGr characters (German `@ € {}`, French `€ ~ #`, Spanish `@ #`) are not modelled, so text typed with AltGr passes through unconverted. Ukrainian Shift + ` gives ₴, as Microsoft's "Ukrainian (Enhanced)" layout does (xkeyboard-config has ʼ there).
-- **A couple of very common Japanese words** (こんにちは, こんばんは) are spelled with は rather than phonetic わ; these are handled as explicit whole-word exceptions since no phonetic rule can derive them. They apply only when the word is the whole input: inside a sentence, `konnichiwa` is spelled phonetically (こんにちわ).
+- **A couple of very common Japanese words** (こんにちは, こんばんは) are spelled with は rather than phonetic わ; these are handled as explicit whole-word exceptions since no phonetic rule can derive them. They apply to each word, so `konnichiwa sensei` gives こんにちは せんせい; a longer word that only starts the same (`konnichiwasan`) is spelled phonetically.
 
 Spot something off? Open an issue or PR.
 

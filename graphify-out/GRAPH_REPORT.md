@@ -1,17 +1,17 @@
 # Graph Report - Oops-Wrong-Layout  (2026-12-01)
 
 ## Corpus Check
-- 22 files · ~30,595 words
+- 22 files · ~30,699 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: .woff2 5, (none) 4, .webmanifest 1)
 
 ## Summary
-- 217 nodes · 246 edges · 19 communities (13 shown, 6 thin omitted)
+- 219 nodes · 249 edges · 19 communities (14 shown, 5 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `db433501`
+- Built from commit: `0e357a26`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,6 +25,7 @@
 - Layout Fix Concepts
 - Kana Lookup Table
 - Romaji to Kana Concepts
+- kana.js
 - Engine Tests
 - Product
 - sw.js
@@ -37,13 +38,13 @@
 ## God Nodes (most connected - your core abstractions)
 1. `Components` - 14 edges
 2. `Project standards` - 11 edges
-3. `Design System: Oops/Wrong Layout` - 9 edges
-4. `Product` - 9 edges
+3. `Product` - 9 edges
+4. `Design System: Oops/Wrong Layout` - 9 edges
 5. `doConvert()` - 7 edges
 6. `enhanceSelect()` - 7 edges
 7. `README` - 7 edges
-8. `onLayoutChange()` - 6 edges
-9. `Roadmap` - 6 edges
+8. `Roadmap` - 6 edges
+9. `onLayoutChange()` - 6 edges
 10. `replay()` - 5 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -61,7 +62,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (19 total, 6 thin omitted)
+## Communities (19 total, 5 thin omitted)
 
 ### Community 0 - "steps"
 Cohesion: 0.11
@@ -95,6 +96,10 @@ Nodes (5): Layout Fix page, Auto-detect conversion direction, Keyboard layout ta
 Cohesion: 0.67
 Nodes (3): Hepburn conversion rules, Romaji to kana conversion, Romaji to Kana page
 
+### Community 9 - "kana.js"
+Cohesion: 0.67
+Nodes (3): hepburn(), romajiToKana(), WORD_EXCEPTIONS
+
 ### Community 10 - "Engine Tests"
 Cohesion: 0.08
 Nodes (20): assert, fs, keys, KNOWN_WORDS, { LAYOUTS, SLOTS, convertText, keyUsage, scriptScore, romajiToKana, KANA_TABLE, SOKUON_CONSONANTS }, path, root, sandbox (+12 more)
@@ -117,20 +122,20 @@ Nodes (5): Colors, Named Rules, Neutral, Primary, Tertiary
 
 ## Knowledge Gaps
 - **7 isolated node(s):** `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction`, `Keyboard layout tables`, `Layout Fix page` (+2 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 129 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 128 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Design System: Oops/Wrong Layout` connect `Design System Overview` to `Project Docs and Agent Notes`, `Colors`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
 - **What connects `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
 - **Why does `Project standards` connect `Layout Engine and Project Rules` to `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Should `Project Docs and Agent Notes` be split into smaller, more focused modules?**
   _Cohesion score 0.11428571428571428 - nodes in this community are weakly interconnected._
 - **Should `Design System Overview` be split into smaller, more focused modules?**
