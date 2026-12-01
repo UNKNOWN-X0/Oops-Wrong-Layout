@@ -141,8 +141,9 @@
         <div>
           <h2>Known limits</h2>
           <p>
-            Thai and German mappings cover the common keys; a few rare symbol keys may not be perfectly accurate. Hebrew has
-            no letter case, so capitalization is lost on a round trip through it.
+            Each key holds its plain and Shift characters, matching the standard layouts. AltGr characters (German
+            <code>@ €</code>, French <code>€ #</code>) are not mapped and pass through unchanged. Hebrew keeps letter case:
+            Shift gives Latin capitals, as real Hebrew keyboards do.
           </p>
         </div>
       </section>

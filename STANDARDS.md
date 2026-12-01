@@ -37,11 +37,12 @@ These hold for every feature, old or new.
 - No character appears twice within one layout. A duplicate silently breaks round trips.
 - Unshifted and shifted characters match the platform layouts (xkeyboard-config `symbols/<layout>`, or a named Windows or macOS layout when they differ, recorded in the README).
 - Where a key's true character is unknown, use a distinct placeholder and document it in the README's known limitations rather than guessing.
-- A new layout ships with: its `LAYOUTS` entry, a `label`, a known-word case in `tests/engines.test.cjs`, a `scriptScore` range if it uses a non-Latin script, and a README line under supported layouts.
+- A new layout ships with: its `LAYOUTS` entry, a `label`, a `KNOWN_WORDS` entry in `tests/engines.test.cjs` (the tests fail without one), a `scriptScore` range if it uses a non-Latin script, and a README line under supported layouts.
 
 ## Kana data
 
 - Every `KANA_TABLE` entry carries `hira`, `kata` and the `vowel` it ends on (the long-vowel rule needs it).
+- Every spelling rule in the Romaji page notes has a test in `tests/engines.test.cjs`, and every `KANA_TABLE` entry is tested on its own automatically.
 - Spelling exceptions that no phonetic rule can derive (こんにちは, こんばんは) are whole-word overrides in `kana.js`, listed in the page notes and README.
 
 ## Interface
