@@ -12,8 +12,8 @@
     "semantic_hash": ""
   },
   "layouts.js": {
-    "mtime": 1796138151.0451295,
-    "seen": 1796138614.8406231,
+    "mtime": 1796138657.156801,
+    "seen": 1796155101.4869802,
     "ast_hash": "a3c19683eba8f48c74ad81eb6eb99aab",
     "semantic_hash": ""
   },
@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "NOTICE.md": {
-    "mtime": 1796138352.896299,
-    "seen": 1796138614.840634,
+    "mtime": 1796138657.1441395,
+    "seen": 1796155101.486994,
     "ast_hash": "b9cac362ab5cbc715a4aebf6a28779ec",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796138352.8967307,
-    "seen": 1796138614.840636,
-    "ast_hash": "078671b2e355dc19eb1967beb5772a74",
+    "mtime": 1796155075.113922,
+    "seen": 1796155101.486996,
+    "ast_hash": "a851a83c5a7795f45612108f473f9820",
     "semantic_hash": ""
   },
   "index.html": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1796113864.190035,
-    "seen": 1796114018.999299,
-    "ast_hash": "8d7b6bf99eab34b4be7a6040ec93e356",
+    "mtime": 1796155075.1131823,
+    "seen": 1796155101.48699,
+    "ast_hash": "91d568b8999c5f917a78bfee1bad5529",
     "semantic_hash": ""
   },
   ".impeccable/design.json": {
@@ -78,14 +78,14 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1796138352.8956199,
-    "seen": 1796138614.8406332,
+    "mtime": 1796138657.1438477,
+    "seen": 1796155101.4869928,
     "ast_hash": "fd77ebf688ccbd5601a69ae41febb248",
     "semantic_hash": ""
   },
   "PRODUCT.md": {
-    "mtime": 1796138352.8970158,
-    "seen": 1796138614.8406348,
+    "mtime": 1796138657.144423,
+    "seen": 1796155101.486995,
     "ast_hash": "4057fcc4de83a27d942c15d7bb8324a9",
     "semantic_hash": ""
   },
@@ -120,20 +120,20 @@
     "semantic_hash": ""
   },
   "tests/engines.test.cjs": {
-    "mtime": 1796138207.6758277,
-    "seen": 1796138614.840626,
+    "mtime": 1796138657.1576066,
+    "seen": 1796155101.486984,
     "ast_hash": "74cb34bcd966b5a843b4744d8ff26668",
     "semantic_hash": ""
   },
   "ROADMAP.md": {
-    "mtime": 1796138352.899778,
-    "seen": 1796138614.840636,
+    "mtime": 1796138657.1454651,
+    "seen": 1796155101.486997,
     "ast_hash": "4529c48920d278dea1a9491b6d4b51fc",
     "semantic_hash": ""
   },
   "STANDARDS.md": {
-    "mtime": 1796138352.8992138,
-    "seen": 1796138614.840637,
+    "mtime": 1796138657.1467311,
+    "seen": 1796155101.486998,
     "ast_hash": "7046e03ae9bba8c13280324a933d866b",
     "semantic_hash": ""
   },
@@ -150,8 +150,8 @@
     "semantic_hash": ""
   },
   "fonts/subset.py": {
-    "mtime": 1796138233.9467807,
-    "seen": 1796138614.840618,
+    "mtime": 1796138657.1513464,
+    "seen": 1796155101.486975,
     "ast_hash": "0247370a839a1e640f78614afa0c2910",
     "semantic_hash": ""
   },
@@ -192,8 +192,8 @@
     "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1796138352.8945925,
-    "seen": 1796138614.8406248,
+    "mtime": 1796138657.1573112,
+    "seen": 1796155101.4869828,
     "ast_hash": "945fc8f0e1c156f4d9e1097a2dfe3161",
     "semantic_hash": ""
   },
@@ -234,15 +234,63 @@
     "semantic_hash": ""
   },
   "i18n.js": {
-    "mtime": 1796138352.8950016,
-    "seen": 1796138614.840619,
+    "mtime": 1796138657.1564713,
+    "seen": 1796155101.486976,
     "ast_hash": "24b78d3fbf6e7cc2e97d56d6f732ada5",
     "semantic_hash": ""
   },
   "fonts/OFL-NotoSansKR.txt": {
-    "mtime": 1796138331.0059042,
-    "seen": 1796138614.840645,
+    "mtime": 1796138657.1477334,
+    "seen": 1796155101.487005,
     "ast_hash": "9e6561baca2756628871baf0c1e23539",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/bug-report.yml": {
+    "mtime": 1796155075.1273587,
+    "seen": 1796155101.486958,
+    "ast_hash": "ae1f3c1d972ca1ace6c8370458c146ec",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/config.yml": {
+    "mtime": 1796155075.1275413,
+    "seen": 1796155101.486963,
+    "ast_hash": "decd519734d7fae34e43ad1ae04f51c2",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/feature-request.yml": {
+    "mtime": 1796155075.1277008,
+    "seen": 1796155101.4869661,
+    "ast_hash": "7fd91f87694f7d77657a670e7cde38b8",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/wrong-mapping.yml": {
+    "mtime": 1796155075.1278417,
+    "seen": 1796155101.486967,
+    "ast_hash": "43c8de0ebbbc12e83f2b067123d695b9",
+    "semantic_hash": ""
+  },
+  ".github/pull_request_template.md": {
+    "mtime": 1796155075.1279826,
+    "seen": 1796155101.486988,
+    "ast_hash": "5425316eeace00aee7ec6b932f4e74e7",
+    "semantic_hash": ""
+  },
+  "CODE_OF_CONDUCT.md": {
+    "mtime": 1796155075.1281848,
+    "seen": 1796155101.4869912,
+    "ast_hash": "5548c9f1cd24923f7a98f19301c11ba8",
+    "semantic_hash": ""
+  },
+  "CONTRIBUTING.md": {
+    "mtime": 1796155075.1283326,
+    "seen": 1796155101.486992,
+    "ast_hash": "70076f0f37798d1b358053c80d48bc91",
+    "semantic_hash": ""
+  },
+  "SECURITY.md": {
+    "mtime": 1796155075.128491,
+    "seen": 1796155101.486997,
+    "ast_hash": "4f9e36def1775fda9d541e822d68c100",
     "semantic_hash": ""
   }
 }
