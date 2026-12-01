@@ -100,6 +100,8 @@
         </div>
       </div>
 
+      <ol class="mora" id="mora" aria-label="Mora strip: each romaji chunk above the kana it became" hidden></ol>
+
       <div class="status" id="status"></div>
       <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
 
@@ -243,9 +245,36 @@
 
       const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
+      // Mora strip: one chip per chunk the engine matched; spaces become gaps between words.
+      const mora = document.getElementById("mora");
+      function renderMora(segments) {
+        const chips = [];
+        let gap = false;
+        for (const [romaji, kana] of segments) {
+          if (/^\s$/.test(romaji)) {
+            gap = chips.length > 0;
+            continue;
+          }
+          const li = document.createElement("li");
+          const same = romaji === kana;
+          if (same) li.className = /[a-z']/i.test(romaji) ? "latin" : "pass";
+          if (gap) li.classList.add("word");
+          gap = false;
+          li.innerHTML = '<span class="r"></span><span class="k" lang="ja"></span>';
+          li.querySelector(".r").textContent = same && li.classList.contains("pass") ? "\u00a0" : romaji;
+          li.querySelector(".k").textContent = kana;
+          chips.push(li);
+        }
+        mora.replaceChildren(...chips);
+        mora.hidden = chips.length === 0;
+      }
+
       function convert({ animate = false } = {}) {
         const text = romajiInput.value;
-        const result = text ? romajiToKana(text, kanaType()) : "";
+        // the strip and the output come from the same segments, so they always agree
+        const segments = text ? romajiSegments(text, kanaType()) : [];
+        const result = segments.map(([, kana]) => kana).join("");
+        renderMora(segments);
         outChars = Array.from(result);
         lookup = byKana();
         writer.set(result, { animate });

@@ -988,6 +988,50 @@ kbd {
   color: var(--ink);
 }
 
+/* ---------- mora strip (Romaji): each romaji chunk above its kana ---------- */
+.mora {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 4px;
+  max-height: 9.5rem; /* about three rows; longer text scrolls inside the strip */
+  overflow-y: auto;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mora[hidden] {
+  display: none;
+}
+.mora li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 30px;
+  padding: 3px 7px 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--key);
+}
+.mora li.word {
+  margin-left: 12px;
+}
+.mora .r {
+  font: 500 11px var(--mono);
+  color: var(--muted);
+}
+.mora .k {
+  font: 18px/1.35 var(--script), var(--ui), sans-serif;
+  color: var(--ink);
+}
+.mora li.latin .r,
+.mora li.latin .k {
+  color: var(--warn);
+}
+.mora li.pass {
+  border-color: transparent;
+  background: none;
+}
+
 /* ---------- code table: the keyboard / the kana chart ---------- */
 .table {
   padding: 18px 20px 12px;

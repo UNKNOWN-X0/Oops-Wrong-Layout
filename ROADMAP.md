@@ -12,8 +12,6 @@ More layouts, and the Romaji mechanism on screen.
 
 **More layouts** (stated 2026-11-12, [#9](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/9)). Greek, Arabic, Persian, Hindi (InScript), Dvorak and Colemak are direct position maps and fit the existing 47-key model. Korean (2-set) needs syllable composition and is scoped on its own ([#20](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/20)).
 
-**Mora strip on the Romaji page** (stated 2026-11-12, [#10](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/10)). The direction contract planned a strip showing each romaji chunk above its kana. It needs `kana.js` to expose its segmentation (a list of `[romaji, kana]` pairs) instead of only the final string. *Done when* the strip and the output always agree, including sokuon and ん.
-
 ## Next
 
 Make the tools better at their job.
