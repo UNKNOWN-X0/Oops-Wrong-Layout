@@ -418,6 +418,8 @@ const LAYOUTS = {
 
   german: {
     label: "German (QWERTZ)",
+    // dead keys (xkeyboard-config de): ^ on the ` key, ´ and ` on the = key
+    dead: { "\u0302": "^", "\u0301": "´", "\u0300": "`" },
     unshifted: [
       "^",
       "1",
@@ -724,6 +726,8 @@ const LAYOUTS = {
 
   french: {
     label: "French (AZERTY)",
+    // dead keys (xkeyboard-config fr): ^ and ¨ on the [ key
+    dead: { "\u0302": "^", "\u0308": "¨" },
     unshifted: [
       "²",
       "&",
@@ -826,6 +830,8 @@ const LAYOUTS = {
 
   spanish: {
     label: "Spanish (QWERTY ES)",
+    // dead keys (xkeyboard-config es): ` and ^ on the [ key, ´ and ¨ on the ' key
+    dead: { "\u0300": "`", "\u0301": "´", "\u0302": "^", "\u0308": "¨" },
     unshifted: [
       "º",
       "1",

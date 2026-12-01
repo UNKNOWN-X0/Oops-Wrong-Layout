@@ -43,7 +43,7 @@ test("no layout maps two keys to the same character (that breaks round trips)", 
 
 test("each layout's own characters survive a round trip through every other layout", () => {
   for (const from of keys) {
-    const text = [...LAYOUTS[from].unshifted, ...LAYOUTS[from].shifted].join("");
+    const text = [...LAYOUTS[from].unshifted, ...LAYOUTS[from].shifted].join(" "); // spaced, so a dead key never meets a letter
     for (const to of keys) {
       if (from === to) continue;
       const there = convertText(text, from, to).text;
@@ -147,7 +147,7 @@ test("key usage counts plain and shifted uses separately, and skips off-keyboard
 
 test("converting to the same layout changes nothing", () => {
   for (const key of keys) {
-    const text = [...LAYOUTS[key].unshifted, ...LAYOUTS[key].shifted].join("") + " ✓";
+    const text = [...LAYOUTS[key].unshifted, ...LAYOUTS[key].shifted].join(" ") + " ✓";
     assert.equal(convertText(text, key, key).text, text);
   }
 });
@@ -329,6 +329,25 @@ test("convertText reports the key behind every character of the result, through 
       assert.equal(slots.length, Array.from(out).length, `${from} → ${to}`);
     }
   }
+});
+
+test("French, German and Spanish accents convert as their dead keys", () => {
+  const cases = [
+    ["french", "fête", "f[ete"], // ^ on the [ key, then e
+    ["french", "Noël", "No{el"], // ¨ is Shift+[
+    ["german", "Café", "Caf=e"], // ´ on the = key
+    ["german", "Crème", "Cr+eme"], // ` is Shift+=
+    ["german", "Rôle", "R`ole"], // ^ on the ` key
+    ["spanish", "canción", "canci'on"], // ´ on the ' key
+    ["spanish", "pingüino", 'ping"uino'], // ¨ is Shift+'
+    ["spanish", "año", "a;o"], // ñ is its own key, no dead key
+  ];
+  for (const [layout, word, typed] of cases) {
+    assert.equal(convertText(word, layout, "us").text, typed, `${layout}: ${word}`);
+    assert.equal(convertText(typed, "us", layout).text, word, `${layout}: ${typed}`);
+  }
+  // a dead key before a letter it cannot accent stays a mark, as on the keyboard
+  assert.equal(convertText("[x", "us", "french").text, "^x");
 });
 
 test("every Greek vowel with tonos or dialytika can be typed", () => {
