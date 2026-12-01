@@ -110,6 +110,210 @@ const LAYOUTS = {
     ],
   },
 
+  dvorak: {
+    // xkeyboard-config us(dvorak)
+    label: "English (Dvorak)",
+    unshifted: [
+      "`",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "0",
+      "[",
+      "]",
+      "'",
+      ",",
+      ".",
+      "p",
+      "y",
+      "f",
+      "g",
+      "c",
+      "r",
+      "l",
+      "/",
+      "=",
+      "\\",
+      "a",
+      "o",
+      "e",
+      "u",
+      "i",
+      "d",
+      "h",
+      "t",
+      "n",
+      "s",
+      "-",
+      ";",
+      "q",
+      "j",
+      "k",
+      "x",
+      "b",
+      "m",
+      "w",
+      "v",
+      "z",
+    ],
+    shifted: [
+      "~",
+      "!",
+      "@",
+      "#",
+      "$",
+      "%",
+      "^",
+      "&",
+      "*",
+      "(",
+      ")",
+      "{",
+      "}",
+      "\"",
+      "<",
+      ">",
+      "P",
+      "Y",
+      "F",
+      "G",
+      "C",
+      "R",
+      "L",
+      "?",
+      "+",
+      "|",
+      "A",
+      "O",
+      "E",
+      "U",
+      "I",
+      "D",
+      "H",
+      "T",
+      "N",
+      "S",
+      "_",
+      ":",
+      "Q",
+      "J",
+      "K",
+      "X",
+      "B",
+      "M",
+      "W",
+      "V",
+      "Z",
+    ],
+  },
+  colemak: {
+    // xkeyboard-config us(colemak)
+    label: "English (Colemak)",
+    unshifted: [
+      "`",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "0",
+      "-",
+      "=",
+      "q",
+      "w",
+      "f",
+      "p",
+      "g",
+      "j",
+      "l",
+      "u",
+      "y",
+      ";",
+      "[",
+      "]",
+      "\\",
+      "a",
+      "r",
+      "s",
+      "t",
+      "d",
+      "h",
+      "n",
+      "e",
+      "i",
+      "o",
+      "'",
+      "z",
+      "x",
+      "c",
+      "v",
+      "b",
+      "k",
+      "m",
+      ",",
+      ".",
+      "/",
+    ],
+    shifted: [
+      "~",
+      "!",
+      "@",
+      "#",
+      "$",
+      "%",
+      "^",
+      "&",
+      "*",
+      "(",
+      ")",
+      "_",
+      "+",
+      "Q",
+      "W",
+      "F",
+      "P",
+      "G",
+      "J",
+      "L",
+      "U",
+      "Y",
+      ":",
+      "{",
+      "}",
+      "|",
+      "A",
+      "R",
+      "S",
+      "T",
+      "D",
+      "H",
+      "N",
+      "E",
+      "I",
+      "O",
+      "\"",
+      "Z",
+      "X",
+      "C",
+      "V",
+      "B",
+      "K",
+      "M",
+      "<",
+      ">",
+      "?",
+    ],
+  },
   thai: {
     label: "Thai (Kedmanee)",
     unshifted: [
@@ -823,6 +1027,416 @@ const LAYOUTS = {
       "?",
     ],
   },
+  greek: {
+    // xkeyboard-config gr(basic). ; is the dead tonos/dialytika key, held as its spacing form (΄ ¨); Shift+W is ΅ as on Windows Greek, since xkeyboard-config repeats Σ there
+    label: "Greek",
+    // dead keys: combining mark -> the key character that types it (before the letter)
+    dead: { "\u0301": "\u0384", "\u0308": "\u00a8" },
+    unshifted: [
+      "`",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "0",
+      "-",
+      "=",
+      ";",
+      "ς",
+      "ε",
+      "ρ",
+      "τ",
+      "υ",
+      "θ",
+      "ι",
+      "ο",
+      "π",
+      "[",
+      "]",
+      "\\",
+      "α",
+      "σ",
+      "δ",
+      "φ",
+      "γ",
+      "η",
+      "ξ",
+      "κ",
+      "λ",
+      "΄",
+      "'",
+      "ζ",
+      "χ",
+      "ψ",
+      "ω",
+      "β",
+      "ν",
+      "μ",
+      ",",
+      ".",
+      "/",
+    ],
+    shifted: [
+      "~",
+      "!",
+      "@",
+      "#",
+      "$",
+      "%",
+      "^",
+      "&",
+      "*",
+      "(",
+      ")",
+      "_",
+      "+",
+      ":",
+      "΅",
+      "Ε",
+      "Ρ",
+      "Τ",
+      "Υ",
+      "Θ",
+      "Ι",
+      "Ο",
+      "Π",
+      "{",
+      "}",
+      "|",
+      "Α",
+      "Σ",
+      "Δ",
+      "Φ",
+      "Γ",
+      "Η",
+      "Ξ",
+      "Κ",
+      "Λ",
+      "¨",
+      "\"",
+      "Ζ",
+      "Χ",
+      "Ψ",
+      "Ω",
+      "Β",
+      "Ν",
+      "Μ",
+      "<",
+      ">",
+      "?",
+    ],
+  },
+  arabic: {
+    // xkeyboard-config ara(basic); the lam-alef keys give the presentation forms ﻻ ﻷ ﻹ ﻵ
+    label: "Arabic",
+    unshifted: [
+      "ذ",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "0",
+      "-",
+      "=",
+      "ض",
+      "ص",
+      "ث",
+      "ق",
+      "ف",
+      "غ",
+      "ع",
+      "ه",
+      "خ",
+      "ح",
+      "ج",
+      "د",
+      "\\",
+      "ش",
+      "س",
+      "ي",
+      "ب",
+      "ل",
+      "ا",
+      "ت",
+      "ن",
+      "م",
+      "ك",
+      "ط",
+      "ئ",
+      "ء",
+      "ؤ",
+      "ر",
+      "ﻻ",
+      "ى",
+      "ة",
+      "و",
+      "ز",
+      "ظ",
+    ],
+    shifted: [
+      "ّ",
+      "!",
+      "@",
+      "#",
+      "$",
+      "%",
+      "^",
+      "&",
+      "*",
+      ")",
+      "(",
+      "_",
+      "+",
+      "َ",
+      "ً",
+      "ُ",
+      "ٌ",
+      "ﻹ",
+      "إ",
+      "`",
+      "÷",
+      "×",
+      "؛",
+      "<",
+      ">",
+      "|",
+      "ِ",
+      "ٍ",
+      "]",
+      "[",
+      "ﻷ",
+      "أ",
+      "ـ",
+      "،",
+      "/",
+      ":",
+      "\"",
+      "~",
+      "ْ",
+      "}",
+      "{",
+      "ﻵ",
+      "آ",
+      "'",
+      ",",
+      ".",
+      "؟",
+    ],
+  },
+  persian: {
+    // xkeyboard-config ir(pes); the ` key is a zero-width joiner and Shift+B a zero-width non-joiner
+    label: "Persian",
+    unshifted: [
+      "\u200d",
+      "۱",
+      "۲",
+      "۳",
+      "۴",
+      "۵",
+      "۶",
+      "۷",
+      "۸",
+      "۹",
+      "۰",
+      "-",
+      "=",
+      "ض",
+      "ص",
+      "ث",
+      "ق",
+      "ف",
+      "غ",
+      "ع",
+      "ه",
+      "خ",
+      "ح",
+      "ج",
+      "چ",
+      "\\",
+      "ش",
+      "س",
+      "ی",
+      "ب",
+      "ل",
+      "ا",
+      "ت",
+      "ن",
+      "م",
+      "ک",
+      "گ",
+      "ظ",
+      "ط",
+      "ز",
+      "ر",
+      "ذ",
+      "د",
+      "پ",
+      "و",
+      ".",
+      "/",
+    ],
+    shifted: [
+      "÷",
+      "!",
+      "٬",
+      "٫",
+      "﷼",
+      "٪",
+      "×",
+      "،",
+      "*",
+      ")",
+      "(",
+      "ـ",
+      "+",
+      "ْ",
+      "ٌ",
+      "ٍ",
+      "ً",
+      "ُ",
+      "ِ",
+      "َ",
+      "ّ",
+      "]",
+      "[",
+      "}",
+      "{",
+      "|",
+      "ؤ",
+      "ئ",
+      "ي",
+      "إ",
+      "أ",
+      "آ",
+      "ة",
+      "»",
+      "«",
+      ":",
+      "؛",
+      "ك",
+      "ٓ",
+      "ژ",
+      "ٰ",
+      "\u200c",
+      "ٔ",
+      "ء",
+      ">",
+      "<",
+      "؟",
+    ],
+  },
+  hindi: {
+    // xkeyboard-config in(deva), the Devanagari InScript layout
+    label: "Hindi (InScript)",
+    unshifted: [
+      "ॊ",
+      "१",
+      "२",
+      "३",
+      "४",
+      "५",
+      "६",
+      "७",
+      "८",
+      "९",
+      "०",
+      "-",
+      "ृ",
+      "ौ",
+      "ै",
+      "ा",
+      "ी",
+      "ू",
+      "ब",
+      "ह",
+      "ग",
+      "द",
+      "ज",
+      "ड",
+      "़",
+      "ॉ",
+      "ो",
+      "े",
+      "्",
+      "ि",
+      "ु",
+      "प",
+      "र",
+      "क",
+      "त",
+      "च",
+      "ट",
+      "ॆ",
+      "ं",
+      "म",
+      "न",
+      "व",
+      "ल",
+      "स",
+      ",",
+      ".",
+      "य",
+    ],
+    shifted: [
+      "ऒ",
+      "ऍ",
+      "ॅ",
+      "#",
+      "$",
+      "%",
+      "^",
+      "&",
+      "*",
+      "(",
+      ")",
+      "ः",
+      "ऋ",
+      "औ",
+      "ऐ",
+      "आ",
+      "ई",
+      "ऊ",
+      "भ",
+      "ङ",
+      "घ",
+      "ध",
+      "झ",
+      "ढ",
+      "ञ",
+      "ऑ",
+      "ओ",
+      "ए",
+      "अ",
+      "इ",
+      "उ",
+      "फ",
+      "ऱ",
+      "ख",
+      "थ",
+      "छ",
+      "ठ",
+      "ऎ",
+      "ँ",
+      "ण",
+      "ऩ",
+      "ऴ",
+      "ळ",
+      "श",
+      "ष",
+      "।",
+      "य़",
+    ],
+  },
 };
 
 // Build a fast reverse lookup per layout: char -> { slotIndex, shifted }
@@ -837,9 +1451,54 @@ function buildReverseIndex(layout) {
   return map;
 }
 
+// For a layout with dead keys: every accented letter they make (ά = ΄ then α,
+// ΐ = ¨ ΄ ι) -> the keys typed, and back. Built from Unicode normalization, so
+// the list cannot drift from the layout.
+function buildCompose(layout) {
+  const compose = new Map(); // composed char -> key sequence
+  const marks = Object.keys(layout.dead);
+  const orders = [...marks.map((m) => [m]), ...marks.flatMap((a) => marks.filter((b) => b !== a).map((b) => [a, b]))];
+  for (const letter of [...layout.unshifted, ...layout.shifted]) {
+    if (!/\p{L}/u.test(letter)) continue;
+    for (const order of orders) {
+      const ch = (letter + order.join("")).normalize("NFC");
+      if (Array.from(ch).length !== 1 || layout.reverse.has(ch) || compose.has(ch)) continue;
+      compose.set(ch, order.map((m) => layout.dead[m]).join("") + letter);
+    }
+  }
+  return { compose, decompose: new Map([...compose].map(([ch, keys]) => [keys, ch])) };
+}
+
 Object.values(LAYOUTS).forEach((layout) => {
   layout.reverse = buildReverseIndex(layout);
+  if (layout.dead) Object.assign(layout, buildCompose(layout));
 });
+
+// The characters of `text` as keystrokes on `layout`: an accented letter made
+// with dead keys becomes the keys typed; everything else stays one character.
+function strokes(text, layout) {
+  return Array.from(text).flatMap((ch) => Array.from(layout.compose?.get(ch) ?? ch));
+}
+
+// Apply `layout`'s dead keys: a dead key followed by a letter it accents
+// becomes the accented letter, as the keyboard itself would produce.
+function applyDeadKeys(text, layout) {
+  if (!layout.decompose) return text;
+  const chars = Array.from(text);
+  let out = "";
+  for (let i = 0; i < chars.length; i++) {
+    const three = chars.slice(i, i + 3).join("");
+    const two = chars.slice(i, i + 2).join("");
+    if (layout.decompose.has(three)) {
+      out += layout.decompose.get(three);
+      i += 2;
+    } else if (layout.decompose.has(two)) {
+      out += layout.decompose.get(two);
+      i += 1;
+    } else out += chars[i];
+  }
+  return out;
+}
 
 // Convert a string typed in `fromKey` layout into what it would be
 // if the same physical keystrokes had happened in `toKey` layout.
@@ -849,7 +1508,7 @@ function convertText(text, fromKey, toKey) {
   let out = "";
   let misses = 0;
 
-  for (const ch of text) {
+  for (const ch of strokes(text, from)) {
     const hit = from.reverse.get(ch);
     if (!hit) {
       out += ch; // space, newline, punctuation not on the map, digits already same, etc.
@@ -865,7 +1524,7 @@ function convertText(text, fromKey, toKey) {
       out += mapped;
     }
   }
-  return { text: out, misses };
+  return { text: applyDeadKeys(out, to), misses };
 }
 
 // Which physical key, and which Shift level, produced each character of `text`
@@ -876,45 +1535,40 @@ function keyUsage(text, fromKey) {
   const reverse = LAYOUTS[fromKey].reverse;
   const plain = new Array(SLOTS.length).fill(0);
   const shifted = new Array(SLOTS.length).fill(0);
+  // an accented letter counts every key it took; its slot is the letter's key
   const slots = Array.from(text, (ch) => {
-    const hit = reverse.get(ch);
-    if (!hit) return -1;
-    (hit.shifted ? shifted : plain)[hit.slotIndex]++;
-    return hit.slotIndex;
+    let slot = -1;
+    for (const key of strokes(ch, LAYOUTS[fromKey])) {
+      const hit = reverse.get(key);
+      if (!hit) continue;
+      (hit.shifted ? shifted : plain)[hit.slotIndex]++;
+      slot = hit.slotIndex;
+    }
+    return slot;
   });
   return { plain, shifted, slots };
 }
 
 // Rough heuristic: score how "plausible" a string looks for a layout's script,
 // used to guess which direction the user probably meant.
+const SCRIPT_RANGES = {
+  thai: [[0x0e00, 0x0e7f]],
+  russian: [[0x0400, 0x04ff]],
+  ukrainian: [[0x0400, 0x04ff]],
+  hebrew: [[0x0590, 0x05ff]],
+  greek: [[0x0370, 0x03ff], [0x1f00, 0x1fff]],
+  arabic: [[0x0600, 0x06ff], [0xfb50, 0xfdff], [0xfe70, 0xfeff]],
+  persian: [[0x0600, 0x06ff], [0xfb50, 0xfdff], [0xfe70, 0xfeff]],
+  hindi: [[0x0900, 0x097f]],
+};
+
 function scriptScore(text, key) {
-  const ranges = {
-    thai: [0x0e00, 0x0e7f],
-    russian: [0x0400, 0x04ff],
-    ukrainian: [0x0400, 0x04ff],
-    hebrew: [0x0590, 0x05ff],
-    german: [0x0000, 0x024f], // latin, so score by letter frequency instead
-    french: [0x0000, 0x024f],
-    spanish: [0x0000, 0x024f],
-    us: [0x0000, 0x024f],
-  };
-  if (
-    ranges[key] &&
-    key !== "german" &&
-    key !== "french" &&
-    key !== "spanish" &&
-    key !== "us"
-  ) {
-    const [lo, hi] = ranges[key];
-    let count = 0;
-    for (const ch of text) {
-      const code = ch.codePointAt(0);
-      if (code >= lo && code <= hi) count++;
-    }
-    return count;
-  }
-  // For latin-based layouts, just count basic a-z letters as a weak signal
+  const ranges = SCRIPT_RANGES[key];
   let count = 0;
-  for (const ch of text) if (/[a-zA-Z]/.test(ch)) count++;
+  for (const ch of text) {
+    const code = ch.codePointAt(0);
+    // Latin layouts (us, dvorak, colemak, german, french, spanish): count a-z as a weak signal
+    if (ranges ? ranges.some(([lo, hi]) => code >= lo && code <= hi) : /[a-zA-Z]/.test(ch)) count++;
+  }
   return count;
 }

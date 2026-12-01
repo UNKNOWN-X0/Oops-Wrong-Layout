@@ -4,7 +4,7 @@ This project's own code is MIT-licensed — see [LICENSE](LICENSE).
 
 ## Fonts
 
-The typefaces are bundled in [`fonts/`](fonts/) and served with the site, so the pages make no request to a font service. Each file is a subset of the Google Fonts release (cut to the weights the pages use and to whole script blocks) built by [`fonts/subset.py`](fonts/subset.py). The family names are unchanged, and none of them is a Reserved Font Name.
+The typefaces are bundled in [`fonts/`](fonts/) and served with the site, so the pages make no request to a font service. Each file is a subset of the Google Fonts release (cut to the weights the pages use and to whole script blocks) built by [`fonts/subset.py`](fonts/subset.py). The family names are unchanged except the Greek subset of Noto Sans, served as "Noto Sans Greek" so its `unicode-range` stays separate; none of them is a Reserved Font Name.
 
 | Bundled file | Font | Licence |
 | --- | --- | --- |
@@ -13,6 +13,9 @@ The typefaces are bundled in [`fonts/`](fonts/) and served with the site, so the
 | `fonts/noto-sans-thai.woff2` | [Noto Sans Thai](https://github.com/notofonts/thai) | SIL OFL 1.1, [`fonts/OFL-NotoSansThai.txt`](fonts/OFL-NotoSansThai.txt) |
 | `fonts/noto-sans-jp.woff2` | [Noto Sans JP](https://github.com/notofonts/noto-cjk) | SIL OFL 1.1, [`fonts/OFL-NotoSansJP.txt`](fonts/OFL-NotoSansJP.txt) |
 | `fonts/noto-sans-hebrew.woff2` | [Noto Sans Hebrew](https://github.com/notofonts/hebrew) | SIL OFL 1.1, [`fonts/OFL-NotoSansHebrew.txt`](fonts/OFL-NotoSansHebrew.txt) |
+| `fonts/noto-sans-greek.woff2` | [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic) (Greek block only) | SIL OFL 1.1, [`fonts/OFL-NotoSans.txt`](fonts/OFL-NotoSans.txt) |
+| `fonts/noto-sans-arabic.woff2` | [Noto Sans Arabic](https://github.com/notofonts/arabic) | SIL OFL 1.1, [`fonts/OFL-NotoSansArabic.txt`](fonts/OFL-NotoSansArabic.txt) |
+| `fonts/noto-sans-devanagari.woff2` | [Noto Sans Devanagari](https://github.com/notofonts/devanagari) | SIL OFL 1.1, [`fonts/OFL-NotoSansDevanagari.txt`](fonts/OFL-NotoSansDevanagari.txt) |
 
 The OFL permits use, modification (including subsetting) and redistribution, provided the fonts are not sold on their own and each copy carries its licence, which the files above do.
 

@@ -8,7 +8,8 @@ they are. Run this only to change which characters or weights ship.
     .venv/bin/python fonts/subset.py <folder with the source .ttf files>
 
 Sources (SIL OFL 1.1): https://github.com/google/fonts/tree/main/ofl/
-publicsans, martianmono, notosansthai, notosansjp, notosanshebrew.
+publicsans, martianmono, notosansthai, notosansjp, notosanshebrew, notosans
+(Greek only), notosansarabic, notosansdevanagari.
 Each variable font is cut to the weights the pages use (the same weights the
 old Google Fonts link asked for) and to whole script blocks, so any text a
 person types in a supported layout renders in the bundled face.
@@ -28,6 +29,9 @@ FONTS = [
     ("MartianMono[wdth,wght].ttf", "martian-mono.woff2", (400, 500), 100, LATIN + ",U+0400-04FF,U+20B4"),
     ("NotoSansThai[wdth,wght].ttf", "noto-sans-thai.woff2", (400, 500), 100, "U+0E00-0E7F,U+25CC"),
     ("NotoSansHebrew[wdth,wght].ttf", "noto-sans-hebrew.woff2", (400, 500), 100, "U+0590-05FF,U+FB1D-FB4F,U+25CC"),
+    ("NotoSans[wdth,wght].ttf", "noto-sans-greek.woff2", (400, 500), 100, "U+0370-03FF"),
+    ("NotoSansArabic[wdth,wght].ttf", "noto-sans-arabic.woff2", (400, 500), 100, "U+0600-06FF,U+200C-200D,U+25CC,U+FB50-FDFF,U+FE70-FEFF"),
+    ("NotoSansDevanagari[wdth,wght].ttf", "noto-sans-devanagari.woff2", (400, 500), 100, "U+0900-097F,U+200C-200D,U+25CC"),
     # kana, CJK punctuation and the four hanzi in the Romaji page notes
     ("NotoSansJP[wght].ttf", "noto-sans-jp.woff2", (400, 500), None, "U+3000-303F,U+3040-30FF,U+FF01-FF60,U+5988,U+9A6C,U+9A82,U+9EBB"),
 ]

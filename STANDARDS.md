@@ -37,8 +37,9 @@ These hold for every feature, old or new.
 - Every layout has exactly 47 `unshifted` and 47 `shifted` characters, aligned to `SLOTS` (US key geometry).
 - No character appears twice within one layout. A duplicate silently breaks round trips.
 - Unshifted and shifted characters match the platform layouts (xkeyboard-config `symbols/<layout>`, or a named Windows or macOS layout when they differ, recorded in the README).
+- A dead key is held as its spacing character (Greek `;` is ΄), and the layout's `dead` map names the combining mark it adds; the engine derives every accented letter from Unicode normalization, so no accented-letter list is kept by hand.
 - Where a key's true character is unknown, use a distinct placeholder and document it in the README's known limitations rather than guessing.
-- A new layout ships with: its `LAYOUTS` entry, a `label`, a `KNOWN_WORDS` entry in `tests/engines.test.cjs` (the tests fail without one), a `scriptScore` range if it uses a non-Latin script, and a README line under supported layouts.
+- A new layout ships with: its `LAYOUTS` entry, a `label`, a `KNOWN_WORDS` entry in `tests/engines.test.cjs` (the tests fail without one), a `SCRIPT_RANGES` entry if it uses a non-Latin script, a bundled font subset if no bundled face covers its script, and a README line under supported layouts.
 
 ## Kana data
 

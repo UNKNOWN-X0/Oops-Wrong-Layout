@@ -15,7 +15,7 @@ Two small, dependency-free browser tools for a keyboard gone wrong: fix text typ
 
 ## Features
 
-- **Layout Fix (`index.html`):** undoes text typed in the wrong keyboard layout, across eight layouts.
+- **Layout Fix (`index.html`):** undoes text typed in the wrong keyboard layout, across fourteen layouts.
 - **Romaji → Kana (`romaji.html`):** converts typed Japanese romaji into hiragana or katakana.
 - **The mechanism on screen:** Layout Fix shows a live key map, each key carrying the character you typed (top-left) and the one you meant (bottom-right), with the keys your text used lit up; a key you mostly typed with Shift shows its Shift characters; Romaji → Kana shows a mora strip, each romaji chunk above the kana it became (small っ and ん included), and lights the kana in your result on a kana chart.
 - **Typed out, like a typewriter:** pasted text types itself into the result while the matching keys strike; Copy confirms with a check and a small "Copied" slip.
@@ -53,7 +53,7 @@ Typed a whole sentence in the wrong keyboard layout and only noticed at the end?
 
 #### Supported layouts
 
-English (US QWERTY) · Thai (Kedmanee) · German (QWERTZ) · Russian (ЙЦУКЕН) · Ukrainian (ЙЦУКЕН) · French (AZERTY) · Spanish (QWERTY ES) · Hebrew
+English (US QWERTY, Dvorak, Colemak) · Thai (Kedmanee) · German (QWERTZ) · Russian (ЙЦУКЕН) · Ukrainian (ЙЦУКЕН) · French (AZERTY) · Spanish (QWERTY ES) · Hebrew · Greek · Arabic · Persian · Hindi (InScript)
 
 #### Using it
 
@@ -81,7 +81,10 @@ Handles the standard Hepburn conventions: doubled consonants → small tsu, ん 
 
 ### Known limitations
 
-- **Only two levels per key.** Each layout holds a key's unshifted and shifted characters, which match the xkeyboard-config definitions for every layout. AltGr characters (German `@ € {}`, French `€ ~ #`, Spanish `@ #`) are not modelled, so text typed with AltGr passes through unconverted. Ukrainian Shift + ` gives ₴, as Microsoft's "Ukrainian (Enhanced)" layout does (xkeyboard-config has ʼ there).
+- **Only two levels per key.** Each layout holds a key's unshifted and shifted characters, which match the xkeyboard-config definitions for every layout (the new ones were read straight from its `symbols` files: `gr`, `ara`, `ir(pes)`, `in(deva)`, `us(dvorak)`, `us(colemak)`). AltGr characters (German `@ € {}`, French `€ ~ #`, Spanish `@ #`) are not modelled, so text typed with AltGr passes through unconverted. Ukrainian Shift + ` gives ₴, as Microsoft's "Ukrainian (Enhanced)" layout does (xkeyboard-config has ʼ there).
+- **Greek accents use the dead key.** On Greek keyboards ά is typed as `;` then `a`, so `άλφα` converts to `;alfa` and back; Shift + `;` gives the dialytika (ϊ). Shift + W is ΅ as on Windows Greek, because xkeyboard-config repeats Σ there and a repeated character would make conversion ambiguous. French, German and Spanish dead keys (ê, é, ü) are not modelled yet, so those letters pass through ([#25](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/25)).
+- **Arabic lam-alef.** The B key gives the single ligature ﻻ, as in xkeyboard-config. Text where لا was typed as two letters (ل then ا) converts as those two keys.
+- **Latin to Latin.** Auto-detect reads the script, so it cannot tell which way round English, Dvorak, Colemak, German, French or Spanish go; pick the direction by hand.
 - **A couple of very common Japanese words** (こんにちは, こんばんは) are spelled with は rather than phonetic わ; these are handled as explicit whole-word exceptions since no phonetic rule can derive them. They apply to each word, so `konnichiwa sensei` gives こんにちは せんせい; a longer word that only starts the same (`konnichiwasan`) is spelled phonetically.
 
 Spot something off? Open an issue or PR.
@@ -124,7 +127,7 @@ script.js           Layout Fix wiring and the key map
 layouts.js          keyboard layout tables + conversion engine
 kana-data.js        Hepburn romaji → kana lookup table
 kana.js             romaji → kana conversion engine
-fonts/              bundled font subsets, their licences, and subset.py to rebuild them
+fonts/              bundled font subsets (Latin, Cyrillic, Greek, Thai, Hebrew, Arabic, Devanagari, kana), their licences, and subset.py to rebuild them
 icons/              keycap logo: favicon.svg plus PNG sizes
 tests/              engine tests (Node's built-in runner)
 assets/preview.png  Screenshot for this README

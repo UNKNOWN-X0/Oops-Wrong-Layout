@@ -63,6 +63,12 @@ const KNOWN_WORDS = [
   ["french", ";qison", "maison"], // AZERTY: m on ;, a on q
   ["spanish", "a;o", "año"], // ñ on ;
   ["hebrew", "akuo", "שלום"],
+  ["greek", "geia", "γεια"],
+  ["arabic", "lvpfh", "مرحبا"],
+  ["persian", "llk,k", "ممنون"],
+  ["hindi", "vcmdls", "नमस्ते"], // न म स ् त े on InScript
+  ["dvorak", "jdpps", "hello"],
+  ["colemak", "hkuu;", "hello"],
 ];
 
 test("every layout has a known word, and each converts both ways", async (t) => {
@@ -100,7 +106,10 @@ test("random text mixing keys and off-keyboard characters round-trips between ev
         const text = Array.from({ length: 1 + Math.floor(random() * 30) }, () => pool[Math.floor(random() * pool.length)]).join("");
         const there = convertText(text, from, to);
         assert.equal(there.misses, 0, `${from} → ${to}: ${JSON.stringify(text)}`);
-        assert.equal(convertText(there.text, to, from).text, text, `${from} → ${to} → ${from}: ${JSON.stringify(text)}`);
+        // a dead key typed before a letter it accents comes back as the accented letter,
+        // exactly as the keyboard would make it, so compare with that form
+        const expected = convertText(text, from, from).text;
+        assert.equal(convertText(there.text, to, from).text, expected, `${from} → ${to} → ${from}: ${JSON.stringify(text)}`);
       }
     }
   }
@@ -158,12 +167,16 @@ test("auto-detect scoring recognises the script of non-Latin layouts", () => {
   assert.equal(scriptScore("привет", "russian"), 6);
   assert.equal(scriptScore("привіт", "ukrainian"), 6);
   assert.equal(scriptScore("שלום", "hebrew"), 4);
+  assert.equal(scriptScore("γεια", "greek"), 4);
+  assert.equal(scriptScore("مرحبا", "arabic"), 5);
+  assert.equal(scriptScore("ممنون", "persian"), 5);
+  assert.equal(scriptScore("नमस्ते", "hindi"), 6);
   assert.equal(scriptScore("hello", "thai"), 0);
 });
 
 test("auto-detect prefers the right direction for each known word", () => {
   for (const [layout, typed, meant] of KNOWN_WORDS) {
-    if (layout === "german" || layout === "french" || layout === "spanish") continue; // Latin vs Latin: no script signal
+    if (["german", "french", "spanish", "dvorak", "colemak"].includes(layout)) continue; // Latin vs Latin: no script signal
     assert.ok(scriptScore(meant, layout) > scriptScore(meant, "us"), `${layout}: ${meant}`);
     assert.ok(scriptScore(typed, "us") > scriptScore(typed, layout), `${layout}: ${typed}`);
   }
@@ -284,6 +297,28 @@ test("Hebrew keeps letter case: Shift gives Latin capitals, as real Hebrew keybo
 test("Thai shift row matches the Kedmanee standard", () => {
   // Shift + ` i o [ ] j n / on Kedmanee (TIS 820-2538, as xkeyboard-config th(basic) and Windows ship it).
   assert.equal(convertText("~IO{}JN?", "us", "thai").text, "%ณฯฐ,๋์ฦ");
+});
+
+test("Greek accents: dead keys make ά from ; then a, and accented letters convert as the keys typed", () => {
+  assert.equal(convertText(";alfa", "us", "greek").text, "άλφα");
+  assert.equal(convertText("άλφα", "greek", "us").text, ";alfa");
+  assert.equal(convertText("Ά", "greek", "us").text, ";A");
+  assert.equal(convertText(":i", "us", "greek").text, "ϊ"); // Shift+; is the dialytika
+  assert.equal(convertText(":;i", "us", "greek").text, "ΐ"); // dialytika then tonos
+  assert.equal(convertText("ΐ", "greek", "us").text, ":;i");
+  assert.equal(convertText("; ", "us", "greek").text, "΄ "); // a dead key before a space stays a mark
+  const usage = keyUsage("ά", "greek");
+  assert.equal(usage.plain[SLOTS.indexOf(";")], 1);
+  assert.equal(usage.plain[SLOTS.indexOf("a")], 1);
+  assert.deepEqual([...usage.slots], [SLOTS.indexOf("a")]);
+});
+
+test("every Greek vowel with tonos or dialytika can be typed", () => {
+  for (const ch of "άέήίόύώΆΈΉΊΌΎΏϊϋΪΫΐΰ") {
+    const keys = convertText(ch, "greek", "us").text;
+    assert.notEqual(keys, ch, ch);
+    assert.equal(convertText(keys, "us", "greek").text, ch, ch);
+  }
 });
 
 test("AltGr characters are not mapped, so they pass through unchanged", () => {

@@ -30,6 +30,27 @@
   unicode-range: U+3000-303F, U+3040-30FF, U+FF01-FF60, U+5988, U+9A6C, U+9A82, U+9EBB;
 }
 @font-face {
+  font-family: "Noto Sans Greek";
+  src: url("fonts/noto-sans-greek.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("fonts/noto-sans-arabic.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200D, U+25CC, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("fonts/noto-sans-devanagari.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+@font-face {
   font-family: "Noto Sans Hebrew";
   src: url("fonts/noto-sans-hebrew.woff2") format("woff2");
   font-weight: 400 500;
@@ -192,7 +213,7 @@
 :root {
   --ui: "Public Sans", system-ui, sans-serif;
   --mono: "Martian Mono", ui-monospace, monospace;
-  --script: "Noto Sans Thai", "Noto Sans JP", "Noto Sans Hebrew";
+  --script: "Noto Sans Thai", "Noto Sans JP", "Noto Sans Hebrew", "Noto Sans Greek", "Noto Sans Arabic", "Noto Sans Devanagari";
   --gutter: clamp(16px, 4vw, 56px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --accent-soft: color-mix(in oklab, var(--heat-ink, var(--accent)) 14%, var(--key));
