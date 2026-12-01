@@ -20,8 +20,6 @@ Round out the scripts already supported.
 
 **Kanji in the bundled font** (stated 2026-12-01, [#19](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/19)). The bundled Noto Sans JP holds kana only, so pasted kanji render in the system font. Ship the Jōyō kanji as their own lazily loaded file, or document the fallback. *Done when* kanji render in the bundled face without slowing kana-only pages, or the README states the fallback.
 
-**Dead keys for French, German and Spanish** (stated 2026-12-01, [#25](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/25)). Greek accents already convert through dead keys; give French, German and Spanish the same `dead` map so ê, é and ü convert as the keys typed. *Done when* `fête` on AZERTY round-trips, with tests per layout.
-
 ## Later
 
 New engines.
