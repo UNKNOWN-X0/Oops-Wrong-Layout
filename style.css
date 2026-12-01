@@ -1,4 +1,41 @@
-@import url("https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Martian+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+Hebrew:wght@400;500&display=swap");
+/* Fonts ship with the site (fonts/, built by fonts/subset.py), so the pages make
+   no request outside it. unicode-range means a script's file loads only when
+   text in that script is on screen. */
+@font-face {
+  font-family: "Public Sans";
+  src: url("fonts/public-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-024F, U+2010-2027, U+2030-205E, U+20AC, U+2116, U+2122, U+2190-2193, U+25CC;
+}
+@font-face {
+  font-family: "Martian Mono";
+  src: url("fonts/martian-mono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-024F, U+0400-04FF, U+2010-2027, U+2030-205E, U+20AC, U+20B4, U+2116, U+2122, U+2190-2193, U+25CC;
+}
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("fonts/noto-sans-thai.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+0E00-0E7F, U+25CC;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("fonts/noto-sans-jp.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3040-30FF, U+FF01-FF60, U+5988, U+9A6C, U+9A82, U+9EBB;
+}
+@font-face {
+  font-family: "Noto Sans Hebrew";
+  src: url("fonts/noto-sans-hebrew.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+FB1D-FB4F, U+25CC;
+}
 
 /* ---------- themes ----------
    Two independent settings, both set on <html> by theme.js (and by the

@@ -1,17 +1,17 @@
 # Graph Report - Oops-Wrong-Layout  (2026-12-01)
 
 ## Corpus Check
-- 18 files · ~25,471 words
+- 19 files · ~29,237 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 5 file(s) not represented in the graph (top: (none) 4, .css 1)
+- Unclassified: 10 file(s) not represented in the graph (top: .woff2 5, (none) 4, .css 1)
 
 ## Summary
-- 186 nodes · 205 edges · 17 communities (14 shown, 3 thin omitted)
+- 196 nodes · 217 edges · 17 communities (13 shown, 4 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `60712112`
+- Built from commit: `f6f1c5a3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,7 +31,7 @@
 - Typed-Out Result and Copy
 - Design Direction Contract
 - Layout Picker (Custom Select)
-- Roadmap
+- subset.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `Components` - 13 edges
@@ -60,7 +60,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (17 total, 3 thin omitted)
+## Communities (17 total, 4 thin omitted)
 
 ### Community 0 - "steps"
 Cohesion: 0.11
@@ -71,8 +71,8 @@ Cohesion: 0.17
 Nodes (18): autoDetect(), calm, caps, doConvert(), els, KB_ROWS, legend(), onLayoutChange() (+10 more)
 
 ### Community 2 - "Project Docs and Agent Notes"
-Cohesion: 0.19
-Nodes (8): Local workflow, Project data, Project instructions, Google Fonts SIL Open Font License notices, Romaji-to-kana tests, README, Keyboard layout round-trip tests, Dependency-free static browser tools
+Cohesion: 0.11
+Nodes (14): Local workflow, Project data, Project instructions, Google Fonts SIL Open Font License notices, Romaji-to-kana tests, README, Keyboard layout round-trip tests, Dependency-free static browser tools (+6 more)
 
 ### Community 3 - "Design System Overview"
 Cohesion: 0.11
@@ -114,29 +114,25 @@ Nodes (6): createTypewriter(), set(), show(), stop(), reducedMotion, splitGraphe
 Cohesion: 0.39
 Nodes (7): enhanceSelect(), choose(), close(), open(), setActive(), sync(), typeahead()
 
-### Community 16 - "Roadmap"
-Cohesion: 0.29
-Nodes (6): Direction, Later, Next, Not planned, Now, Roadmap
-
 ## Knowledge Gaps
 - **7 isolated node(s):** `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction`, `Keyboard layout tables`, `Layout Fix page` (+2 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 115 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 120 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Design System: Oops/Wrong Layout` connect `Design System Overview` to `Project Docs and Agent Notes`, `Design Components and Motion`?**
-  _High betweenness centrality (0.107) - this node is a cross-community bridge._
+  _High betweenness centrality (0.096) - this node is a cross-community bridge._
 - **What connects `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
 - **Why does `Project standards` connect `Layout Engine and Project Rules` to `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+  _High betweenness centrality (0.058) - this node is a cross-community bridge._
+- **Should `Project Docs and Agent Notes` be split into smaller, more focused modules?**
+  _Cohesion score 0.11428571428571428 - nodes in this community are weakly interconnected._
+- **Why does `Components` connect `Design Components and Motion` to `Design System Overview`?**
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **Should `Design System Overview` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
-- **Why does `Components` connect `Design Components and Motion` to `Design System Overview`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
-- **Should `Layout Engine and Project Rules` be split into smaller, more focused modules?**
-  _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._

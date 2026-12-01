@@ -86,7 +86,7 @@ Spot something off? Open an issue or PR.
 
 ## Privacy
 
-Nothing you type is stored or sent anywhere: both conversions run in your browser. Your Mode and Paper choices are kept in the browser's local storage. The pages load their fonts from Google Fonts.
+Nothing you type is stored or sent anywhere: both conversions run in your browser. Your Mode and Paper choices are kept in the browser's local storage. The fonts ship with the site, so the pages make no request to anyone else.
 
 ## Development
 
@@ -119,6 +119,7 @@ script.js           Layout Fix wiring and the key map
 layouts.js          keyboard layout tables + conversion engine
 kana-data.js        Hepburn romaji → kana lookup table
 kana.js             romaji → kana conversion engine
+fonts/              bundled font subsets, their licences, and subset.py to rebuild them
 icons/              keycap logo: favicon.svg plus PNG sizes
 tests/              engine tests (Node's built-in runner)
 assets/preview.png  Screenshot for this README

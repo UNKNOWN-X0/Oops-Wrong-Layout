@@ -24,3 +24,10 @@ jobs:
         run: for f in *.js tests/*.cjs; do node --check "$f"; done
       - name: Engine tests
         run: node --test tests/*.test.cjs
+      - name: No requests outside the site
+        # Privacy invariant: the pages load only their own files (fonts included).
+        run: |
+          if grep -nE "https?://|url\([\"']?//|(src|href)=[\"']//" *.html *.css *.js; then
+            echo "::error::The pages must not load anything from outside the site (STANDARDS.md, Invariants)."
+            exit 1
+          fi
