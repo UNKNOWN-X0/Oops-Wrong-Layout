@@ -20,8 +20,6 @@ Round out the scripts already supported.
 
 **Check installing in Safari and on a phone** (stated 2026-12-01, [#30](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/30)). Install was checked only in Chromium; add to Dock in macOS Safari, add to Home Screen on iOS, and install on Android, then fix what turns up. *Done when* all three install with the right icon and name and load offline. Needs real devices, so the owner runs it.
 
-**Kanji in the bundled font** (stated 2026-12-01, [#19](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/19)). The bundled Noto Sans JP holds kana only, so pasted kanji render in the system font. Ship the Jōyō kanji as their own lazily loaded file, or document the fallback. *Done when* kanji render in the bundled face without slowing kana-only pages, or the README states the fallback.
-
 ## Later
 
 New engines.

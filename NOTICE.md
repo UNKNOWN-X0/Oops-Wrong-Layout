@@ -12,6 +12,8 @@ The typefaces are bundled in [`fonts/`](fonts/) and served with the site, so the
 | `fonts/martian-mono.woff2` | [Martian Mono](https://github.com/evilmartians/mono) | SIL OFL 1.1, [`fonts/OFL-MartianMono.txt`](fonts/OFL-MartianMono.txt) |
 | `fonts/noto-sans-thai.woff2` | [Noto Sans Thai](https://github.com/notofonts/thai) | SIL OFL 1.1, [`fonts/OFL-NotoSansThai.txt`](fonts/OFL-NotoSansThai.txt) |
 | `fonts/noto-sans-jp.woff2` | [Noto Sans JP](https://github.com/notofonts/noto-cjk) | SIL OFL 1.1, [`fonts/OFL-NotoSansJP.txt`](fonts/OFL-NotoSansJP.txt) |
+| `fonts/noto-sans-jp-kanji.woff2` | [Noto Sans JP](https://github.com/notofonts/noto-cjk) (JIS X 0208 level-1 kanji) | SIL OFL 1.1, [`fonts/OFL-NotoSansJP.txt`](fonts/OFL-NotoSansJP.txt) |
+| `fonts/noto-sans-sc.woff2` | [Noto Sans SC](https://github.com/notofonts/noto-cjk) (four characters) | SIL OFL 1.1, [`fonts/OFL-NotoSansSC.txt`](fonts/OFL-NotoSansSC.txt) |
 | `fonts/noto-sans-hebrew.woff2` | [Noto Sans Hebrew](https://github.com/notofonts/hebrew) | SIL OFL 1.1, [`fonts/OFL-NotoSansHebrew.txt`](fonts/OFL-NotoSansHebrew.txt) |
 | `fonts/noto-sans-greek.woff2` | [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic) (Greek block only) | SIL OFL 1.1, [`fonts/OFL-NotoSans.txt`](fonts/OFL-NotoSans.txt) |
 | `fonts/noto-sans-arabic.woff2` | [Noto Sans Arabic](https://github.com/notofonts/arabic) | SIL OFL 1.1, [`fonts/OFL-NotoSansArabic.txt`](fonts/OFL-NotoSansArabic.txt) |

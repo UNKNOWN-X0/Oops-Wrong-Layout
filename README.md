@@ -127,7 +127,7 @@ script.js           Layout Fix wiring and the key map
 layouts.js          keyboard layout tables + conversion engine
 kana-data.js        Hepburn romaji → kana lookup table
 kana.js             romaji → kana conversion engine
-fonts/              bundled font subsets (Latin, Cyrillic, Greek, Thai, Hebrew, Arabic, Devanagari, kana), their licences, and subset.py to rebuild them
+fonts/              bundled font subsets (Latin, Cyrillic, Greek, Thai, Hebrew, Arabic, Devanagari, kana, kanji), their licences, and subset.py to rebuild them
 icons/              keycap logo: favicon.svg plus PNG sizes
 tests/              engine tests (Node's built-in runner)
 assets/preview.png  Screenshot for this README

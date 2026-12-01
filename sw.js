@@ -30,7 +30,11 @@ const FILES = [
   "fonts/noto-sans-greek.woff2",
   "fonts/noto-sans-arabic.woff2",
   "fonts/noto-sans-devanagari.woff2",
+  "fonts/noto-sans-sc.woff2",
 ];
+// Cached the first time a page uses them, not on install: the kanji font is
+// 732 KB and only needed when kanji are on screen.
+const LAZY = ["fonts/noto-sans-jp-kanji.woff2"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));

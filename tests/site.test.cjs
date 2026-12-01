@@ -14,6 +14,7 @@ const sandbox = { self: { addEventListener() {} } };
 vm.createContext(sandbox);
 vm.runInContext(read("sw.js"), sandbox);
 const cached = new Set(vm.runInContext("FILES", sandbox));
+const lazy = new Set(vm.runInContext("LAZY", sandbox));
 
 function localRefs() {
   const refs = new Set();
@@ -27,11 +28,11 @@ function localRefs() {
 }
 
 test("the offline cache lists every file the pages, styles and manifest use", () => {
-  for (const url of localRefs()) assert.ok(cached.has(url), `sw.js FILES is missing ${url}`);
+  for (const url of localRefs()) assert.ok(cached.has(url) || lazy.has(url), `sw.js FILES (or LAZY) is missing ${url}`);
 });
 
 test("every file in the offline cache exists", () => {
-  for (const url of cached) {
+  for (const url of [...cached, ...lazy]) {
     if (url === "./") continue;
     assert.ok(fs.existsSync(path.join(root, url)), `sw.js lists ${url}, which does not exist`);
   }

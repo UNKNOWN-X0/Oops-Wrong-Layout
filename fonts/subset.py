@@ -9,7 +9,7 @@ they are. Run this only to change which characters or weights ship.
 
 Sources (SIL OFL 1.1): https://github.com/google/fonts/tree/main/ofl/
 publicsans, martianmono, notosansthai, notosansjp, notosanshebrew, notosans
-(Greek only), notosansarabic, notosansdevanagari.
+(Greek only), notosansarabic, notosansdevanagari, notosanssc (two characters).
 Each variable font is cut to the weights the pages use (the same weights the
 old Google Fonts link asked for) and to whole script blocks, so any text a
 person types in a supported layout renders in the bundled face.
@@ -32,12 +32,31 @@ FONTS = [
     ("NotoSans[wdth,wght].ttf", "noto-sans-greek.woff2", (400, 500), 100, "U+0370-03FF"),
     ("NotoSansArabic[wdth,wght].ttf", "noto-sans-arabic.woff2", (400, 500), 100, "U+0600-06FF,U+200C-200D,U+25CC,U+FB50-FDFF,U+FE70-FEFF"),
     ("NotoSansDevanagari[wdth,wght].ttf", "noto-sans-devanagari.woff2", (400, 500), 100, "U+0900-097F,U+200C-200D,U+25CC"),
-    # kana, CJK punctuation and the four hanzi in the Romaji page notes
-    ("NotoSansJP[wght].ttf", "noto-sans-jp.woff2", (400, 500), None, "U+3000-303F,U+3040-30FF,U+FF01-FF60,U+5988,U+9A6C,U+9A82,U+9EBB"),
+    # kana and CJK punctuation
+    # the 2,965 JIS X 0208 level-1 kanji (covers the Jōyō list), its own lazily loaded file
+    ("NotoSansJP[wght].ttf", "noto-sans-jp-kanji.woff2", (400, 500), None, "@kanji"),
+    # the four simplified hanzi in the Romaji page notes (妈 麻 马 骂): Chinese, so Noto Sans SC
+    ("NotoSansSC[wght].ttf", "noto-sans-sc.woff2", (400, 500), None, "U+5988,U+9A6C,U+9A82,U+9EBB"),
+    ("NotoSansJP[wght].ttf", "noto-sans-jp.woff2", (400, 500), None, "U+3000-303F,U+3040-30FF,U+FF01-FF60"),
 ]
 
 
+def jis_level1_kanji():
+    """Kanji in rows 16-47 of JIS X 0208 (level 1), read from Python's EUC-JP codec."""
+    out = []
+    for code in range(0x4E00, 0xA000):
+        try:
+            encoded = chr(code).encode("euc_jp")
+        except UnicodeEncodeError:
+            continue
+        if len(encoded) == 2 and 16 <= encoded[0] - 0xA0 <= 47:
+            out.append(code)
+    return out
+
+
 def unicodes(ranges):
+    if ranges == "@kanji":
+        return jis_level1_kanji()
     out = []
     for part in ranges.split(","):
         lo, _, hi = part.removeprefix("U+").partition("-")
