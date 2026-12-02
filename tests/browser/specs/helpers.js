@@ -34,7 +34,7 @@ export async function paste(page, selector, text) {
 // The result text, without the placeholder, once it has finished typing out.
 export async function result(page, id = "output") {
   await typed(page);
-  return page.locator(`#${id} > span`).first().textContent();
+  return page.locator(`#${id} .out-text`).textContent();
 }
 
 export const announced = (page) => page.locator("#announce").textContent();

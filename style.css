@@ -1055,6 +1055,10 @@ kbd {
 .runs[hidden] {
   display: none;
 }
+/* each chip lays out on its own, so typing into one doesn't re-measure the rest */
+.runs li {
+  contain: layout style;
+}
 .runs button {
   display: flex;
   flex-direction: column;
@@ -1109,6 +1113,11 @@ kbd {
 .mora[hidden] {
   display: none;
 }
+/* each chip lays out on its own, so typing at the end doesn't re-measure the rest
+   (content-visibility would skip off-screen chips, but makes WebKit far slower) */
+.mora li {
+  contain: layout style;
+}
 .mora li {
   display: flex;
   flex-direction: column;
@@ -1133,6 +1142,14 @@ kbd {
 .mora li.latin .r,
 .mora li.latin .k {
   color: var(--warn);
+}
+.mora li.more {
+  align-self: center;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  font: 500 12px var(--mono);
+  color: var(--muted);
 }
 .mora li.pass {
   border-color: transparent;

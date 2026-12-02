@@ -1578,7 +1578,7 @@ function buildCompose(layout) {
       compose.set(ch, order.map((m) => layout.dead[m]).join("") + letter);
     }
   }
-  return { compose, decompose: new Map([...compose].map(([ch, keys]) => [keys, ch])) };
+  return { compose, decompose: new Map([...compose].map(([ch, keys]) => [keys, ch])), deadStarts: new Set(Object.values(layout.dead)) };
 }
 
 Object.values(LAYOUTS).forEach((layout) => {
@@ -1599,6 +1599,14 @@ const HANGUL = {
   pairs: { ㅘ: "ㅗㅏ", ㅙ: "ㅗㅐ", ㅚ: "ㅗㅣ", ㅝ: "ㅜㅓ", ㅞ: "ㅜㅔ", ㅟ: "ㅜㅣ", ㅢ: "ㅡㅣ", ㄳ: "ㄱㅅ", ㄵ: "ㄴㅈ", ㄶ: "ㄴㅎ", ㄺ: "ㄹㄱ", ㄻ: "ㄹㅁ", ㄼ: "ㄹㅂ", ㄽ: "ㄹㅅ", ㄾ: "ㄹㅌ", ㄿ: "ㄹㅍ", ㅀ: "ㄹㅎ", ㅄ: "ㅂㅅ" },
 };
 HANGUL.join = Object.fromEntries(Object.entries(HANGUL.pairs).map(([one, two]) => [two, one]));
+// sets and index maps for the automaton, which looks these up for every key
+HANGUL.isL = new Set(HANGUL.L);
+HANGUL.isV = new Set(HANGUL.V);
+HANGUL.isT = new Set(HANGUL.T.filter(Boolean));
+HANGUL.index = (list) => new Map(list.map((jamo, i) => [jamo, i]));
+HANGUL.Li = HANGUL.index(HANGUL.L);
+HANGUL.Vi = HANGUL.index(HANGUL.V);
+HANGUL.Ti = HANGUL.index(HANGUL.T);
 
 // The keys (jamo) behind one character of Korean text, or null if it is not Hangul.
 function splitHangul(ch) {
@@ -1619,27 +1627,27 @@ function splitHangul(ch) {
 // A merged syllable keeps the key of its last piece.
 function composeHangul(pieces) {
   const ch = (i) => pieces[i]?.ch;
-  const isV = (i) => HANGUL.V.includes(ch(i));
-  const isL = (i) => HANGUL.L.includes(ch(i));
+  const isV = (i) => HANGUL.isV.has(ch(i));
+  const isL = (i) => HANGUL.isL.has(ch(i));
   const out = [];
   for (let i = 0; i < pieces.length; ) {
     if (isL(i) && isV(i + 1)) {
       let j = i + 2;
       let vowel = ch(i + 1);
-      if (HANGUL.join[vowel + ch(j)] && HANGUL.V.includes(HANGUL.join[vowel + ch(j)])) vowel = HANGUL.join[vowel + ch(j++)];
+      if (HANGUL.isV.has(HANGUL.join[vowel + ch(j)])) vowel = HANGUL.join[vowel + ch(j++)];
       let final = "";
-      if (HANGUL.T.includes(ch(j)) && ch(j) && !isV(j + 1)) {
+      if (HANGUL.isT.has(ch(j)) && !isV(j + 1)) {
         final = ch(j++);
         const pair = HANGUL.join[final + ch(j)];
-        if (pair && HANGUL.T.includes(pair) && !isV(j + 1)) {
+        if (HANGUL.isT.has(pair) && !isV(j + 1)) {
           final = pair;
           j++;
         }
       }
-      const code = 0xac00 + (HANGUL.L.indexOf(ch(i)) * 21 + HANGUL.V.indexOf(vowel)) * 28 + HANGUL.T.indexOf(final);
+      const code = 0xac00 + (HANGUL.Li.get(ch(i)) * 21 + HANGUL.Vi.get(vowel)) * 28 + HANGUL.Ti.get(final);
       out.push({ ch: String.fromCodePoint(code), slot: pieces[j - 1].slot });
       i = j;
-    } else if (isV(i) && HANGUL.V.includes(HANGUL.join[ch(i) + ch(i + 1)])) {
+    } else if (isV(i) && HANGUL.isV.has(HANGUL.join[ch(i) + ch(i + 1)])) {
       out.push({ ch: HANGUL.join[ch(i) + ch(i + 1)], slot: pieces[i + 1].slot }); // a lone compound vowel
       i += 2;
     } else {
@@ -1657,13 +1665,15 @@ function buildMulti(layout) {
   const multi = [...layout.unshifted, ...layout.shifted].filter((ch) => Array.from(ch).length > 1);
   if (!multi.length) return {};
   multi.sort((a, b) => Array.from(b).length - Array.from(a).length);
+  // only a character that starts a two-letter key is worth a closer look
+  const multiStarts = new Set(multi.map((m) => Array.from(m)[0]));
   const aliases = new Map();
   for (let code = 0xfb50; code <= 0xfeff; code++) {
     const ch = String.fromCodePoint(code);
     const same = ch.normalize("NFKC");
     if (same !== ch && multi.includes(same)) aliases.set(ch, same);
   }
-  return { multi, aliases };
+  return { multi: multi.map((m) => ({ text: m, length: Array.from(m).length })), multiStarts, aliases };
 }
 
 // `text` as keystrokes on `layout`, one token per thing typed: the keys pressed
@@ -1673,11 +1683,10 @@ function strokes(text, layout) {
   const chars = Array.from(text);
   const tokens = [];
   for (let i = 0; i < chars.length; ) {
-    const multi = layout.multi?.find((m) => chars.slice(i, i + Array.from(m).length).join("") === m);
+    const multi = layout.multiStarts?.has(chars[i]) && layout.multi.find((m) => chars.slice(i, i + m.length).join("") === m.text);
     if (multi) {
-      const span = Array.from(multi).length;
-      tokens.push({ keys: [multi], span });
-      i += span;
+      tokens.push({ keys: [multi.text], span: multi.length });
+      i += multi.length;
       continue;
     }
     const ch = layout.aliases?.get(chars[i]) ?? chars[i];
@@ -1694,8 +1703,10 @@ function strokes(text, layout) {
 function applyDeadKeys(pieces, layout) {
   if (!layout.decompose) return pieces;
   const out = [];
+  const starts = layout.deadStarts;
   for (let i = 0; i < pieces.length; i++) {
-    const len = [3, 2].find((n) => i + n <= pieces.length && layout.decompose.has(pieces.slice(i, i + n).map((p) => p.ch).join("")));
+    // only a dead key's own character can begin a sequence
+    const len = starts.has(pieces[i].ch) && [3, 2].find((n) => i + n <= pieces.length && layout.decompose.has(pieces.slice(i, i + n).map((p) => p.ch).join("")));
     if (len) {
       const keys = pieces.slice(i, i + len);
       out.push({ ch: layout.decompose.get(keys.map((p) => p.ch).join("")), slot: keys[len - 1].slot });
@@ -1712,27 +1723,45 @@ function applyDeadKeys(pieces, layout) {
 function convertText(text, fromKey, toKey) {
   const from = LAYOUTS[fromKey];
   const to = LAYOUTS[toKey];
-  const pieces = [];
+  const out = []; // one entry per keystroke
+  const keySlots = [];
   let misses = 0;
 
-  for (const ch of strokes(text, from).flatMap((t) => t.keys)) {
+  for (const ch of keystrokes(text, from)) {
     const hit = from.reverse.get(ch);
     if (!hit) {
-      pieces.push({ ch, slot: -1 }); // space, newline, punctuation not on the map, etc.
+      out.push(ch); // space, newline, punctuation not on the map, etc.
+      keySlots.push(-1);
       continue;
     }
-    const mapped = hit.shifted
-      ? to.shifted[hit.slotIndex]
-      : to.unshifted[hit.slotIndex];
+    const mapped = hit.shifted ? to.shifted[hit.slotIndex] : to.unshifted[hit.slotIndex];
     if (mapped === undefined) misses++;
-    pieces.push({ ch: mapped ?? ch, slot: hit.slotIndex });
+    out.push(mapped ?? ch);
+    keySlots.push(hit.slotIndex);
   }
-  const typed = to.hangul ? composeHangul(pieces) : applyDeadKeys(pieces, to);
-  return {
-    text: typed.map((p) => p.ch).join(""),
-    misses,
-    slots: typed.flatMap((p) => Array.from(p.ch, () => p.slot)),
-  };
+  // Dead keys and Hangul merge keystrokes into one character, so they need the
+  // per-piece path; everything else maps one keystroke to one string.
+  let chars = out;
+  let charSlots = keySlots;
+  if (to.hangul || to.decompose) {
+    const typed = (to.hangul ? composeHangul : (pieces) => applyDeadKeys(pieces, to))(out.map((ch, i) => ({ ch, slot: keySlots[i] })));
+    chars = typed.map((p) => p.ch);
+    charSlots = typed.map((p) => p.slot);
+  }
+  // one slot per code point of the result
+  const slots = [];
+  chars.forEach((ch, i) => {
+    if (ch.length === 1) slots.push(charSlots[i]);
+    else for (let n = Array.from(ch).length; n > 0; n--) slots.push(charSlots[i]); // a two-letter key (لا), or an astral character
+  });
+  return { text: chars.join(""), misses, slots };
+}
+
+// The keys pressed for `text` on `layout`, in order. Layouts with nothing to
+// split or merge (most of them) skip the token step entirely.
+function keystrokes(text, layout) {
+  if (!layout.multi && !layout.compose && !layout.hangul) return Array.from(text);
+  return strokes(text, layout).flatMap((t) => t.keys);
 }
 
 // Direction between two Latin layouts, where the script gives no signal. Each
@@ -1783,30 +1812,34 @@ function latinDirection(text, fromKey, toKey) {
 function convertMixed(text, fromKey, toKey, flipped = new Set()) {
   const runs = [];
   for (const part of text.match(/\s+|\S+/g) ?? []) {
-    const from = scriptScore(part, fromKey);
-    const to = scriptScore(part, toKey);
-    const neutral = /^\s+$/.test(part) || from === to;
-    const keep = neutral && runs.length ? runs[runs.length - 1].keep : to > from;
-    if (runs.length && runs[runs.length - 1].keep === keep) runs[runs.length - 1].source += part;
-    else runs.push({ source: part, keep });
+    const blank = part.trim() === "";
+    const from = blank ? 0 : scriptScore(part, fromKey);
+    const to = blank ? 0 : scriptScore(part, toKey);
+    const neutral = blank || from === to;
+    const last = runs[runs.length - 1];
+    const keep = neutral && last ? last.keep : to > from;
+    if (last && last.keep === keep) last.parts.push(part);
+    else runs.push({ parts: [part], keep });
   }
-  let out = "";
+  const out = [];
   let misses = 0;
   const slots = [];
   runs.forEach((run, i) => {
+    run.source = run.parts.join("");
+    delete run.parts;
     if (flipped.has(i)) run.keep = !run.keep;
     if (run.keep) {
       run.output = run.source;
-      slots.push(...Array.from(run.source, () => -1));
+      for (const _ of run.source) slots.push(-1); // loops, not push(...big array): long text would overflow the stack
     } else {
       const converted = convertText(run.source, fromKey, toKey);
       run.output = converted.text;
       misses += converted.misses;
-      slots.push(...converted.slots);
+      for (const slot of converted.slots) slots.push(slot);
     }
-    out += run.output;
+    out.push(run.output);
   });
-  return { text: out, misses, slots, runs };
+  return { text: out.join(""), misses, slots, runs };
 }
 
 // Which physical key, and which Shift level, produced each character of `text`
@@ -1819,7 +1852,18 @@ function keyUsage(text, fromKey) {
   const shifted = new Array(SLOTS.length).fill(0);
   // an accented letter counts every key it took, and its slot is the letter's key;
   // a two-letter key (لا) counts once and gives both code points its slot
-  const slots = strokes(text, LAYOUTS[fromKey]).flatMap(({ keys, span }) => {
+  const layout = LAYOUTS[fromKey];
+  if (!layout.multi && !layout.compose && !layout.hangul) {
+    // one character, one key: no tokens needed
+    const slots = Array.from(text, (ch) => {
+      const hit = reverse.get(ch);
+      if (!hit) return -1;
+      (hit.shifted ? shifted : plain)[hit.slotIndex]++;
+      return hit.slotIndex;
+    });
+    return { plain, shifted, slots };
+  }
+  const slots = strokes(text, layout).flatMap(({ keys, span }) => {
     let slot = -1;
     for (const key of keys) {
       const hit = reverse.get(key);
@@ -1852,7 +1896,7 @@ function scriptScore(text, key) {
   for (const ch of text) {
     const code = ch.codePointAt(0);
     // Latin layouts (us, dvorak, colemak, german, french, spanish): count a-z as a weak signal
-    if (ranges ? ranges.some(([lo, hi]) => code >= lo && code <= hi) : /[a-zA-Z]/.test(ch)) count++;
+    if (ranges ? ranges.some(([lo, hi]) => code >= lo && code <= hi) : (code >= 65 && code <= 90) || (code >= 97 && code <= 122)) count++;
   }
   return count;
 }

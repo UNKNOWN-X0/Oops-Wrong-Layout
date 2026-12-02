@@ -64,6 +64,11 @@ These hold for every feature, old or new.
 - **Motion** uses the shared ease-out curve, starts from visible content, and is fully disabled under `prefers-reduced-motion` with nothing left hidden (delays zeroed, one-shot classes skipped). Typing animation stays under about 0.7 s however long the text is.
 - **Layouts that ship:** 390 px phone, 820 px tablet and 1280–1440 px desktop, with no horizontal scrolling at any of them.
 
+## Speed
+
+- **A keystroke stays under 50 ms** in 100 KB of text on a mid-range laptop, in Chromium and WebKit, on both pages, with Mixed text on or off (measured 2026-12-02: 25 ms or less in every case). `tests/browser/specs/long-text.spec.js` guards it in CI with a loose 200 ms ceiling, because CI machines are slow and shared; `node tests/bench.cjs` times the engines alone.
+- **Update only what changed.** The result is one block per line and only changed lines are rewritten; chip strips reuse unchanged chips and contain each chip's layout; the mora strip stops at 2,000 chips and sums up the rest. Avoid `push(...bigArray)` and per-character objects on the hot path. `content-visibility` is not used: it made WebKit far slower here.
+
 ## Accessibility
 
 - Every control has an accessible name; labels stay attached to the control they describe.

@@ -119,7 +119,7 @@ npm ci --prefix tests/browser && npx --prefix tests/browser playwright install c
 npm test --prefix tests/browser
 ```
 
-Both suites run on every pull request; [STANDARDS.md](STANDARDS.md#definition-of-done) has the full definition of done.
+`node tests/bench.cjs` times the conversion engines on 1, 20 and 100 KB of text. Both suites run on every pull request; [STANDARDS.md](STANDARDS.md#definition-of-done) has the full definition of done.
 
 The **Checks** workflow runs them, plus a syntax check of every script, on each push and pull request to `main`, so a broken mapping table cannot reach the live site. If you change a mapping table, run the tests before opening a PR.
 
