@@ -1,0 +1,157 @@
+<!doctype html>
+<!--
+  Source of the share preview cards (og:image). Rendered at 1200 × 630:
+    card.html?page=fix  → assets/og-fix.png   (Layout Fix)
+    card.html?page=kana → assets/og-kana.png  (Romaji → Kana)
+  Regenerate with tests/browser/render-cards.mjs after changing it.
+  Uses the site's stylesheet only for the bundled fonts; the colours are
+  Parchment light, written out so the card never follows a saved paper.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Share card</title>
+    <link rel="stylesheet" href="../../style.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        background: #f1e7d0;
+        color: #2a2118;
+        overflow: hidden;
+      }
+      .card {
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        padding: 64px 72px 56px;
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        gap: 18px;
+        font-family: "Public Sans", "Noto Sans Thai", "Noto Sans JP", sans-serif;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font: 500 28px "Martian Mono", monospace;
+        letter-spacing: -0.01em;
+      }
+      .brand b {
+        color: #2f4f9a;
+        font-weight: 500;
+      }
+      .brand svg {
+        width: 56px;
+        height: 56px;
+      }
+      .logo-base,
+      .logo-latin {
+        fill: #2a2118;
+      }
+      .logo-top {
+        fill: #f1e7d0;
+      }
+      .logo-script {
+        fill: #2f4f9a;
+      }
+      h1 {
+        margin: 18px 0 0;
+        font: 700 76px/1.05 "Public Sans", "Noto Sans Thai", "Noto Sans JP", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .tagline {
+        margin: 0;
+        max-width: 960px;
+        font-size: 30px;
+        line-height: 1.35;
+        color: #645641;
+      }
+      .sheet {
+        align-self: end;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding: 26px 32px;
+        border: 2px solid #2a2118;
+        border-radius: 14px;
+        background: #fbf6ea;
+      }
+      .typed {
+        font: 500 46px "Martian Mono", monospace;
+        color: #645641;
+      }
+      .arrow {
+        font: 500 40px "Martian Mono", monospace;
+        color: #2f4f9a;
+      }
+      .meant {
+        font: 500 54px "Noto Sans Thai", "Noto Sans JP", sans-serif;
+      }
+      .note {
+        margin-left: auto;
+        font: 500 18px "Martian Mono", monospace;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #645641;
+        text-align: right;
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        font: 500 20px "Martian Mono", monospace;
+        color: #645641;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="logo-base" x="1" y="2" width="30" height="29" rx="7" />
+          <rect class="logo-top" x="3" y="3" width="26" height="23.5" rx="5.5" />
+          <path class="logo-latin" d="M5.99 14.6 8.97 6.2H11.02L14.01 14.6H12.05L11.43 12.81H8.59L7.96 14.6ZM9.02 11.11H10.97L10 8.1Z" />
+          <path class="logo-script" d="M18.01 23.6V21.1Q18.01 20.16 18.39 19.65Q18.76 19.14 19.45 18.93L19.47 18.87L17.86 18.28V17.9Q17.86 17.16 18.3 16.55Q18.73 15.93 19.58 15.57Q20.42 15.2 21.64 15.2Q22.78 15.2 23.6 15.55Q24.42 15.9 24.88 16.6Q25.34 17.3 25.34 18.36V23.6H23.09V18.49Q23.09 17.75 22.69 17.37Q22.3 17 21.58 17Q20.89 17 20.54 17.29Q20.2 17.58 20.17 18L21.5 18.61L21.34 19.59Q20.8 19.62 20.53 19.98Q20.26 20.34 20.26 20.95V23.6Z" />
+        </svg>
+        <span>Oops<b>/</b>Wrong Layout</span>
+      </div>
+      <div>
+        <h1 id="title"></h1>
+        <p class="tagline" id="tagline"></p>
+      </div>
+      <div class="sheet">
+        <span class="typed" id="typed"></span>
+        <span class="arrow">→</span>
+        <span class="meant" id="meant"></span>
+        <span class="note" id="note"></span>
+      </div>
+      <div class="foot">
+        <span>Free · private · works offline</span>
+        <span>15 layouts · EN · ไทย · 日本語</span>
+      </div>
+    </main>
+    <script>
+      const CARDS = {
+        fix: {
+          title: "Layout Fix",
+          tagline: "Typed a whole sentence in the wrong keyboard layout? Paste it and get back what you meant.",
+          typed: "l;ylfu",
+          meant: "สวัสดี",
+          note: "US QWERTY<br>→ Thai",
+        },
+        kana: {
+          title: "Romaji → Kana",
+          tagline: "Type Japanese in romaji and get hiragana or katakana back, with every spelling rule shown.",
+          typed: "konnichiwa",
+          meant: "こんにちは",
+          note: "Hepburn<br>hiragana",
+        },
+      };
+      const card = CARDS[new URLSearchParams(location.search).get("page")] ?? CARDS.fix;
+      for (const key of ["title", "tagline", "typed", "meant"]) document.getElementById(key).textContent = card[key];
+      document.getElementById("note").innerHTML = card.note;
+    </script>
+  </body>
+</html>

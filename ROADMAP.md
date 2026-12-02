@@ -10,9 +10,7 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 ## Now
 
-Phase 2 starts by making every check part of the repo, then keeps the tools accessible and instant.
-
-**Browser test suite in the repo, run in CI** (stated 2026-12-01, [#42](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/42)). Phase 1's interactive checks (over 500 assertions in Chromium and WebKit) ran from throwaway scripts; port them into `tests/browser/` (its own dev-only `package.json`, so the site stays dependency-free) and run them on every pull request. *Done when* the suite runs in both engines on every pull request as a required check, and a deliberately broken shortcut fails it.
+The foundations (#42 browser tests, #43 accessibility, #44 speed) shipped; the next items move up from Next as they start.
 
 ## Next
 
