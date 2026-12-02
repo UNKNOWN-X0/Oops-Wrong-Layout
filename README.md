@@ -1,4 +1,4 @@
-# Oops/Wrong Layout
+# Oops Wrong Layout
 
 <img src="icons/icon-512.png" alt="" width="96" align="right">
 
