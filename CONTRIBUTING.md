@@ -30,6 +30,6 @@ The most useful contributions are a key that converts wrong, a missing layout, a
    - **A layout change:** 47 plain and 47 Shift characters matching a named platform layout, no character twice, and a known word in the tests ([STANDARDS.md](STANDARDS.md#layout-data)).
    - **Interface text:** every string lives in `i18n.js` in English, Thai and Japanese.
    - **A new file the pages load:** add it to `FILES` (or `LAZY`) in `sw.js`, or the offline test fails.
-5. Open a pull request against `main`. `main` is protected: changes go in only through a pull request whose **Checks** workflow passes (script syntax, engine and site tests, and no requests to other sites).
+5. Open a pull request against `main`. `main` is protected: changes go in only through a pull request whose **Checks** workflow passes: script syntax, engine and site tests, no requests to other sites, and the browser suite in Chromium and WebKit.
 
 By contributing you agree that your contribution is licensed under the [MIT License](LICENSE). Bundled fonts keep their own licences ([NOTICE.md](NOTICE.md)). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
