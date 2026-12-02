@@ -128,7 +128,7 @@ test("random text mixing keys and off-keyboard characters round-trips between ev
         const text = Array.from({ length: 1 + Math.floor(random() * 30) }, () => pool[Math.floor(random() * pool.length)]).join("");
         const there = convertText(text, from, to);
         // Arabic: g then h types ل ا, which reads back as the لا key (b); that rule has its own test
-        if (LAYOUTS[to].multi?.some((m) => there.text.includes(m))) continue;
+        if (LAYOUTS[to].multi?.some((m) => there.text.includes(m.text))) continue;
         assert.equal(there.misses, 0, `${from} → ${to}: ${JSON.stringify(text)}`);
         // a dead key typed before a letter it accents comes back as the accented letter,
         // exactly as the keyboard would make it, so compare with that form

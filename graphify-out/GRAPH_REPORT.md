@@ -1,17 +1,17 @@
-# Graph Report - Oops-Wrong-Layout  (2026-12-01)
+# Graph Report - Oops-Wrong-Layout  (2026-12-02)
 
 ## Corpus Check
-- 41 files · ~48,646 words
+- 43 files · ~50,060 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: .woff2 11, (none) 4, .webmanifest 1)
 
 ## Summary
-- 392 nodes · 495 edges · 27 communities (22 shown, 5 thin omitted)
+- 406 nodes · 511 edges · 27 communities (22 shown, 5 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ce5c2d8f`
+- Built from commit: `21701204`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -46,21 +46,21 @@
 ## God Nodes (most connected - your core abstractions)
 1. `Components` - 16 edges
 2. `README` - 13 edges
-3. `Project standards` - 11 edges
-4. `@playwright/test` - 11 edges
+3. `Project standards` - 12 edges
+4. `@playwright/test` - 12 edges
 5. `paste()` - 9 edges
 6. `Design System: Oops/Wrong Layout` - 9 edges
 7. `Product` - 9 edges
 8. `doConvert()` - 8 edges
 9. `Contributor Covenant Code of Conduct` - 8 edges
-10. `enhanceSelect()` - 7 edges
+10. `result()` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `typeahead()` --indirect_call--> `typed()`  [INFERRED]
   custom-select.js → tests/browser/specs/helpers.js
-- `Layout data` --references--> `composeHangul()`  [INFERRED]
-  STANDARDS.md → layouts.js
 - `Layout data` --references--> `splitHangul()`  [INFERRED]
+  STANDARDS.md → layouts.js
+- `Layout data` --references--> `composeHangul()`  [INFERRED]
   STANDARDS.md → layouts.js
 - `Kana data` --references--> `romajiSegments()`  [INFERRED]
   STANDARDS.md → kana.js
@@ -89,8 +89,8 @@ Cohesion: 0.12
 Nodes (15): description, label, options, placeholder, value, body, attributes, id (+7 more)
 
 ### Community 4 - "Layout Engine and Project Rules"
-Cohesion: 0.16
-Nodes (14): hepburn(), romajiSegments(), romajiToKana(), WORD_EXCEPTIONS, Accessibility, Checks, Code, Copy (+6 more)
+Cohesion: 0.15
+Nodes (15): hepburn(), romajiSegments(), romajiToKana(), WORD_EXCEPTIONS, Accessibility, Checks, Code, Copy (+7 more)
 
 ### Community 5 - "Display Settings (Mode and Paper)"
 Cohesion: 0.14
@@ -106,11 +106,11 @@ Nodes (3): Hepburn conversion rules, Romaji to kana conversion, Romaji to Kana p
 
 ### Community 9 - "layouts.js"
 Cohesion: 0.13
-Nodes (18): applyDeadKeys(), composeHangul(), convertMixed(), convertText(), HANGUL, keyUsage(), LATIN_LANG, latinDirection() (+10 more)
+Nodes (19): applyDeadKeys(), composeHangul(), convertMixed(), convertText(), HANGUL, keystrokes(), keyUsage(), LATIN_LANG (+11 more)
 
 ### Community 10 - "Engine Tests"
-Cohesion: 0.07
-Nodes (26): assert, foldThrough(), fs, keys, KNOWN_WORDS, LATIN, { LAYOUTS, SLOTS, convertText, convertMixed, latinDirection, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS }, path (+18 more)
+Cohesion: 0.05
+Nodes (33): { convertText, convertMixed, keyUsage, romajiSegments }, fs, path, root, rows, sandbox, vm, assert (+25 more)
 
 ### Community 11 - "attributes"
 Cohesion: 0.12
@@ -149,7 +149,7 @@ Cohesion: 0.33
 Nodes (5): blank_issues_enabled, contact_links, about, name, url
 
 ### Community 24 - "helpers.js"
-Cohesion: 0.17
+Cohesion: 0.15
 Nodes (14): @playwright/test, engines, widths, TAGS, announced(), expectNoOverflow(), modKey(), paste() (+6 more)
 
 ### Community 25 - "package.json"
@@ -162,7 +162,7 @@ Nodes (9): Capabilities and Constraints, Evidence on Hand, Operating Context, Pl
 
 ## Knowledge Gaps
 - **7 isolated node(s):** `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction`, `Keyboard layout tables`, `Layout Fix page` (+2 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 223 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 234 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -175,7 +175,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.07635467980295567 - nodes in this community are weakly interconnected._
 - **Why does `Design System: Oops/Wrong Layout` connect `Design System: Oops/Wrong Layout` to `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Should `Layout Fix Page Logic` be split into smaller, more focused modules?**
   _Cohesion score 0.1206896551724138 - nodes in this community are weakly interconnected._
 - **Why does `Layout data` connect `layouts.js` to `Layout Engine and Project Rules`?**

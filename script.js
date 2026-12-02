@@ -211,36 +211,44 @@ function doConvert({ animate = false } = {}) {
 }
 
 // One chip per run under the panes: what it became, and whether it was kept.
-// Selecting a chip reverses that decision.
+// Chips are reused when their run did not change, so typing in long text
+// rewrites only the chip being typed into (#44). One listener handles them all.
 function renderRuns(runs) {
-  els.runs.hidden = !runs || !runs.some((r) => r.source.trim());
-  if (els.runs.hidden) return els.runs.replaceChildren();
-  els.runs.replaceChildren(
-    ...runs.flatMap((run, i) => {
-      const shown = run.output.trim();
-      if (!shown) return [];
-      const li = document.createElement("li");
-      li.className = run.keep ? "kept" : "converted";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      // the visible "kept / text" is the accessible name; the hint is read after it
-      btn.innerHTML = '<span class="r"></span> <span class="k"></span><span class="sr-only"></span>';
-      btn.querySelector(".r").textContent = t(run.keep ? "mixed.kept" : "mixed.converted");
-      btn.querySelector(".k").textContent = shown;
-      btn.querySelector(".sr-only").textContent = ` ${t(run.keep ? "mixed.hintKept" : "mixed.hintConverted")}`;
-      btn.addEventListener("click", () => {
-        const pos = [...els.runs.children].indexOf(li); // the strip is rebuilt; keep focus on this chip
-        if (flipped.has(i)) flipped.delete(i);
-        else flipped.add(i);
-        doConvert();
-        els.runs.children[pos]?.querySelector("button")?.focus();
-        els.announce.textContent = t(run.keep ? "mixed.flippedConverted" : "mixed.flippedKept", shown);
-      });
-      li.append(btn);
-      return [li];
-    }),
-  );
+  const shown = (runs ?? []).flatMap((run, i) => (run.output.trim() ? [{ i, keep: run.keep, text: run.output.trim() }] : []));
+  els.runs.hidden = shown.length === 0;
+  shown.forEach(({ i, keep, text }, position) => {
+    let li = els.runs.children[position];
+    if (!li) {
+      li = document.createElement("li");
+      li.innerHTML = '<button type="button"><span class="r"></span> <span class="k"></span><span class="sr-only"></span></button>';
+      els.runs.append(li);
+    }
+    li.dataset.run = i;
+    const key = `${keep}\u0000${text}\u0000${lang}`;
+    if (li._key === key) return;
+    li._key = key;
+    // the visible "kept / text" is the accessible name; the hint is read after it
+    li.className = keep ? "kept" : "converted";
+    li.querySelector(".r").textContent = t(keep ? "mixed.kept" : "mixed.converted");
+    li.querySelector(".k").textContent = text;
+    li.querySelector(".sr-only").textContent = ` ${t(keep ? "mixed.hintKept" : "mixed.hintConverted")}`;
+  });
+  while (els.runs.children.length > shown.length) els.runs.lastElementChild.remove();
 }
+
+els.runs.addEventListener("click", (e) => {
+  const li = e.target.closest("li");
+  if (!li) return;
+  const i = Number(li.dataset.run);
+  const wasKept = li.classList.contains("kept");
+  const text = li.querySelector(".k").textContent;
+  const position = [...els.runs.children].indexOf(li);
+  if (flipped.has(i)) flipped.delete(i);
+  else flipped.add(i);
+  doConvert();
+  els.runs.children[position]?.querySelector("button")?.focus(); // keep focus on this chip
+  els.announce.textContent = t(wasKept ? "mixed.flippedConverted" : "mixed.flippedKept", text);
+});
 
 function setMixed(on, { announce = true } = {}) {
   mixed = on;

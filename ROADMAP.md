@@ -14,8 +14,6 @@ Phase 2 starts by making every check part of the repo, then keeps the tools acce
 
 **Browser test suite in the repo, run in CI** (stated 2026-12-01, [#42](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/42)). Phase 1's interactive checks (over 500 assertions in Chromium and WebKit) ran from throwaway scripts; port them into `tests/browser/` (its own dev-only `package.json`, so the site stays dependency-free) and run them on every pull request. *Done when* the suite runs in both engines on every pull request as a required check, and a deliberately broken shortcut fails it.
 
-**Stay instant on long text** (stated 2026-12-01, [#44](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/44)). Measure conversion, key usage and Mixed text on 20 to 100 KB of pasted text, then fix only what is slow. *Done when* a keystroke in 100 KB of text updates within 50 ms in Chromium and WebKit, with the numbers recorded.
-
 ## Next
 
 Show more of the mechanism, and fit how people actually type.

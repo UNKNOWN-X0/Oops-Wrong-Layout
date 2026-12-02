@@ -239,27 +239,50 @@
 
 
       // Mora strip: one chip per chunk the engine matched; spaces become gaps between words.
+      // Chips are reused when their chunk did not change, so typing in long text
+      // rewrites only the chips at the end instead of rebuilding tens of thousands (#44).
+      // Past MORA_MAX chips the rest is summed up in one "+N more" chip: nobody reads
+      // tens of thousands of chips, and drawing them made long text slow to type into.
       const mora = document.getElementById("mora");
+      const MORA_MAX = 2000;
       function renderMora(segments) {
-        const chips = [];
+        let count = 0;
+        let hidden = 0;
         let gap = false;
         for (const [romaji, kana] of segments) {
           if (/^\s$/.test(romaji)) {
-            gap = chips.length > 0;
+            gap = count > 0;
             continue;
           }
-          const li = document.createElement("li");
+          if (count >= MORA_MAX) {
+            hidden++;
+            continue;
+          }
           const same = romaji === kana;
-          if (same) li.className = /[a-z']/i.test(romaji) ? "latin" : "pass";
-          if (gap) li.classList.add("word");
+          const kind = (same ? (/[a-z']/i.test(romaji) ? "latin" : "pass") : "") + (gap ? " word" : "");
           gap = false;
-          li.innerHTML = '<span class="r"></span><span class="k" lang="ja"></span>';
-          li.querySelector(".r").textContent = same && li.classList.contains("pass") ? "\u00a0" : romaji;
+          let li = mora.children[count++];
+          if (!li) {
+            li = document.createElement("li");
+            li.innerHTML = '<span class="r"></span><span class="k" lang="ja"></span>';
+            mora.append(li);
+          }
+          const key = `${kind}\u0000${romaji}\u0000${kana}`;
+          if (li._key === key) continue;
+          li._key = key;
+          li.className = kind.trim();
+          li.querySelector(".r").textContent = same && kind.startsWith("pass") ? "\u00a0" : romaji;
           li.querySelector(".k").textContent = kana;
-          chips.push(li);
         }
-        mora.replaceChildren(...chips);
-        mora.hidden = chips.length === 0;
+        if (hidden) {
+          let more = mora.children[count++];
+          if (!more) mora.append((more = document.createElement("li")));
+          more._key = null;
+          more.className = "more";
+          more.textContent = t("kana.moreChips", hidden);
+        }
+        while (mora.children.length > count) mora.lastElementChild.remove();
+        mora.hidden = count === 0;
       }
 
       function convert({ animate = false } = {}) {

@@ -14,16 +14,21 @@ function splitGraphemes(text) {
     : Array.from(text);
 }
 
-// outEl: the read-only result box; it holds a text span, a caret and a placeholder.
+// outEl: the read-only result box; it holds the text, a caret and a placeholder.
+// The text is one block per line, and only lines that changed are rewritten:
+// replacing one long paragraph made the browser re-shape all of it on every
+// keystroke, which on 100 KB of text cost hundreds of milliseconds (#44).
 function createTypewriter(outEl, { placeholder = "", onStroke } = {}) {
-  const textSpan = document.createElement("span");
+  const textSpan = document.createElement("div");
+  textSpan.className = "out-text";
+  const lines = []; // one div per line; every line but the last keeps its "\n", so textContent is the text
   const caret = document.createElement("span");
   caret.className = "caret";
   caret.setAttribute("aria-hidden", "true");
   const ph = document.createElement("span");
   ph.className = "placeholder";
   ph.textContent = placeholder;
-  outEl.replaceChildren(textSpan, caret, ph);
+  outEl.replaceChildren(textSpan, ph);
 
   let value = "";
   let frame = 0;
@@ -35,7 +40,20 @@ function createTypewriter(outEl, { placeholder = "", onStroke } = {}) {
   }
 
   function show(text) {
-    textSpan.textContent = text;
+    const parts = text.split("\n");
+    parts.forEach((part, i) => {
+      const content = i < parts.length - 1 ? part + "\n" : part;
+      let line = lines[i];
+      if (!line) {
+        line = document.createElement("div");
+        line.className = "line";
+        textSpan.append(line);
+        lines.push(line);
+      }
+      if (line.firstChild?.data !== content && !(content === "" && !line.firstChild)) line.replaceChildren(content);
+    });
+    while (lines.length > parts.length) lines.pop().remove();
+    lines[lines.length - 1].append(caret); // the caret follows the last character
     ph.hidden = text.length > 0;
   }
 
@@ -66,7 +84,7 @@ function createTypewriter(outEl, { placeholder = "", onStroke } = {}) {
         onStroke?.(cp, cp + len);
         cp += len;
       }
-      textSpan.textContent = shown;
+      show(shown);
       outEl.scrollTop = outEl.scrollHeight;
       if (i < parts.length) frame = requestAnimationFrame(tick);
       else stop();
