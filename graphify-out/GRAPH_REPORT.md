@@ -1,7 +1,7 @@
 # Graph Report - Oops-Wrong-Layout  (2026-12-02)
 
 ## Corpus Check
-- 44 files · ~51,039 words
+- 44 files · ~51,198 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: .woff2 11, (none) 4, .webmanifest 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5d284ca8`
+- Built from commit: `e3a2c456`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -61,14 +61,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `typeahead()` --indirect_call--> `typed()`  [INFERRED]
   custom-select.js → tests/browser/specs/helpers.js
-- `Layout data` --references--> `composeHangul()`  [INFERRED]
-  STANDARDS.md → layouts.js
-- `Layout data` --references--> `splitHangul()`  [INFERRED]
-  STANDARDS.md → layouts.js
 - `Kana data` --references--> `romajiSegments()`  [INFERRED]
   STANDARDS.md → kana.js
 - `Kana data` --references--> `romajiToKana()`  [INFERRED]
   STANDARDS.md → kana.js
+- `Layout data` --references--> `composeHangul()`  [INFERRED]
+  STANDARDS.md → layouts.js
+- `Layout data` --references--> `splitHangul()`  [INFERRED]
+  STANDARDS.md → layouts.js
 
 ## Import Cycles
 - None detected.

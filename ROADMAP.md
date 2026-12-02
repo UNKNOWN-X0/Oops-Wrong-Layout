@@ -10,7 +10,9 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 ## Now
 
-The foundations (#42 browser tests, #43 accessibility, #44 speed) shipped; the next items move up from Next as they start.
+The foundations (#42 browser tests, #43 accessibility, #44 speed) shipped; what is left of them is below.
+
+**Latin auto-detect test under load** (stated 2026-12-02, [#62](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/62)). One browser test failed once under heavy parallel load and passes alone; find the cause from a trace and make it wait on the state it checks. *Done when* the suite passes `--repeat-each=5` under load and the cause is written down.
 
 ## Next
 
@@ -31,6 +33,10 @@ Show more of the mechanism, and fit how people actually type.
 **More layouts, batch 2** (stated 2026-12-01, [#51](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/51)). Turkish, Italian, Portuguese, Czech, Bulgarian, Georgian, Thai Pattachote and Japanese kana input, read from xkeyboard-config. *Done when* all eight convert both ways with tests and the README lists them.
 
 **CHANGELOG and a visible version number** (stated 2026-12-01, [#52](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/52)). Record Phase 1 as 1.0.0, show the version in the footer from one constant shared with the offline cache. *Done when* the CHANGELOG lists Phase 1, the footer shows the version, and the PR checklist asks for an entry.
+
+**Measure speed on a slow phone** (stated 2026-12-02, [#63](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/63)). #44 was measured on a laptop; measure with 4× and 6× CPU throttling (and a real phone if at hand) and fix what is slow. *Done when* a 20 KB keystroke stays under 50 ms at 4× on both pages and STANDARDS states the phone target.
+
+**Check the share cards in real apps** (stated 2026-12-02, [#61](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/61)). The Open Graph cards pass CI but no app has fetched them; run both links through the Facebook and LinkedIn inspectors and a few chat apps. *Done when* both links unfurl with the right card in at least four apps. Needs real accounts, so the owner runs it.
 
 **Native-speaker review of Thai and Japanese** (stated 2026-12-01, [#35](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/35)). The interface copy in both languages was written without a native speaker; have each reviewed and fix the strings in place. *Done when* both reviews are merged and the agreed product terms are in STANDARDS.md. Needs native speakers, so the owner arranges it.
 
