@@ -27,7 +27,9 @@ jobs:
       - name: No requests outside the site
         # Privacy invariant: the pages load only their own files (fonts included).
         run: |
-          if grep -nE "https?://|url\([\"']?//|(src|href)=[\"']//" *.html *.css *.js; then
+          # share-card metadata (og:, twitter:, canonical) holds absolute URLs that
+          # link previews read; the page itself never requests them
+          if grep -nE "https?://|url\([\"']?//|(src|href)=[\"']//" *.html *.css *.js | grep -vE 'property="og:|name="twitter:|rel="canonical"'; then
             echo "::error::The pages must not load anything from outside the site (STANDARDS.md, Invariants)."
             exit 1
           fi

@@ -44,3 +44,21 @@ test("the manifest's start URL and shortcuts point at real pages", () => {
     assert.ok(fs.existsSync(path.join(root, url)), url);
   }
 });
+
+test("each page has a complete share card whose image exists at 1200 × 630", () => {
+  const base = "https://unknown-x0.github.io/Oops-Wrong-Layout/";
+  for (const page of ["index.html", "romaji.html"]) {
+    const html = read(page);
+    const meta = (key) => html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`))?.[1];
+    for (const key of ["og:type", "og:title", "og:description", "og:url", "og:image", "og:image:alt", "twitter:card"]) assert.ok(meta(key), `${page}: ${key}`);
+    assert.equal(meta("og:url"), base + page, `${page}: og:url`);
+    assert.equal(html.match(/<link rel="canonical" href="([^"]*)"/)?.[1], base + page, `${page}: canonical`);
+    assert.equal(meta("twitter:card"), "summary_large_image");
+    const image = meta("og:image");
+    assert.ok(image.startsWith(base), `${page}: og:image is absolute on the live site`);
+    const file = path.join(root, image.slice(base.length));
+    assert.ok(fs.existsSync(file), `${page}: ${image} exists`);
+    const png = fs.readFileSync(file);
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], `${page}: image size`); // PNG IHDR width, height
+  }
+});

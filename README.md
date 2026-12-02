@@ -144,6 +144,8 @@ fonts/              bundled font subsets (Latin, Cyrillic, Greek, Thai, Hebrew, 
 icons/              keycap logo: favicon.svg plus PNG sizes
 tests/              engine tests (Node's built-in runner)
 assets/preview.png  Screenshot for this README
+assets/og-*.png     share preview cards (og:image); assets/og/card.html is their source,
+                    re-rendered with tests/browser/render-cards.mjs
 ```
 
 ## Project documents
