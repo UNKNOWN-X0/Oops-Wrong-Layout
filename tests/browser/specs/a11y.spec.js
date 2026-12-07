@@ -9,7 +9,7 @@ import { paste } from "./helpers.js";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
-test.describe.configure({ timeout: 60_000 }); // axe is heavy, and WebKit on CI runners is slow
+test.describe.configure({ timeout: 90_000 }); // axe is heavy, and WebKit under load is slow (#62)
 // The tablet layout repeats the phone and desktop ones for these scans.
 test.beforeEach(({}, info) => test.skip(info.project.name.endsWith("tablet"), "phone and desktop cover the layouts"));
 
@@ -23,30 +23,28 @@ async function findings(page, options = {}) {
     .flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(" ")}${v.id === "color-contrast" ? ` (${n.any[0]?.data?.contrastRatio}:1, ${n.any[0]?.data?.fgColor} on ${n.any[0]?.data?.bgColor})` : ""}`));
 }
 
-async function open(browser, base, lang, scheme, url) {
-  const context = await browser.newContext({ locale: { en: "en-US", th: "th-TH", ja: "ja-JP" }[lang], viewport: base.viewportSize(), colorScheme: scheme, reducedMotion: "reduce" });
-  const page = await context.newPage();
-  await page.goto(url);
-  return { context, page };
-}
-
+// One context per test through test.use (locale, scheme, reduced motion), not a
+// second one opened by hand next to the default: that doubled the browsers and
+// its close stalled WebKit under load (#62).
 for (const lang of ["en", "th", "ja"]) {
   for (const scheme of ["light", "dark"]) {
-    test(`Layout Fix has no serious axe findings (${lang}, ${scheme})`, async ({ browser, page: base }) => {
-      const { context, page } = await open(browser, base, lang, scheme, "/index.html?from=thai&to=us");
-      await paste(page, "#input", "hello there\n้ำสสน");
-      await page.click("#mixedBtn"); // the chip strip
-      expect(await findings(page)).toEqual([]);
-      await page.click("#settingsBtn"); // the Display settings panel
-      expect(await findings(page)).toEqual([]);
-      await context.close();
-    });
+    test.describe(`${lang} ${scheme}`, () => {
+      test.use({ locale: { en: "en-US", th: "th-TH", ja: "ja-JP" }[lang], colorScheme: scheme, reducedMotion: "reduce" });
 
-    test(`Romaji → Kana has no serious axe findings (${lang}, ${scheme})`, async ({ browser, page: base }) => {
-      const { context, page } = await open(browser, base, lang, scheme, "/romaji.html");
-      await paste(page, "#romajiInput", "kitte to shinbun qx"); // mora strip with a Latin chip
-      expect(await findings(page)).toEqual([]);
-      await context.close();
+      test(`Layout Fix has no serious axe findings (${lang}, ${scheme})`, async ({ page }) => {
+        await page.goto("/index.html?from=thai&to=us");
+        await paste(page, "#input", "hello there\n้ำสสน");
+        await page.click("#mixedBtn"); // the chip strip
+        expect(await findings(page)).toEqual([]);
+        await page.click("#settingsBtn"); // the Display settings panel
+        expect(await findings(page)).toEqual([]);
+      });
+
+      test(`Romaji → Kana has no serious axe findings (${lang}, ${scheme})`, async ({ page }) => {
+        await page.goto("/romaji.html");
+        await paste(page, "#romajiInput", "kitte to shinbun qx"); // mora strip with a Latin chip
+        expect(await findings(page)).toEqual([]);
+      });
     });
   }
 }

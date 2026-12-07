@@ -41,21 +41,18 @@ test("⌘/Ctrl+Enter copies on both pages; ⌘/Ctrl+Shift+S swaps; all announced
   expect(errors).toEqual([]);
 });
 
-test("on a non-Apple platform Ctrl is the key and ⌘ is ignored", async ({ browser, browserName }) => {
+test("on a non-Apple platform Ctrl is the key and ⌘ is ignored", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium", "faking the platform needs Chromium's clipboard permission");
-  const context = await browser.newContext();
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await context.addInitScript(() => {
     Object.defineProperty(navigator, "platform", { get: () => "Win32" });
     Object.defineProperty(navigator, "userAgentData", { get: () => ({ platform: "Windows" }) });
   });
-  const page = await context.newPage();
-  await page.goto("/index.html?from=us&to=thai");
+  await page.goto("/index.html?from=us&to=thai"); // the init script applies to this navigation
   await expect(page.locator(".keys kbd.mod")).toHaveText("Ctrl");
   await paste(page, "#input", "l;ylfu");
   await page.keyboard.press("Meta+Enter");
   expect(await announced(page)).toBe("");
   await page.keyboard.press("Control+Enter");
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("สวัสดี");
-  await context.close();
 });

@@ -40,18 +40,21 @@ test("Auto-detect between two Latin layouts: swap, keep, or say it can't tell (#
   const en = "the weather is nice and the children are playing in the garden today";
   await page.goto("/index.html?from=dvorak&to=us");
   await paste(page, "#input", await page.evaluate((s) => convertText(s, "dvorak", "us").text, en));
+  // every check waits for its state rather than reading once: under load a slow
+  // browser should take longer, not fail (#62)
+  const announce = page.locator("#announce");
   await page.click("#autoBtn");
   await expect.poll(() => page.evaluate(() => location.search)).toBe("?from=us&to=dvorak");
-  expect(await result(page)).toBe(en);
-  expect(await announced(page)).toBe("Layouts swapped: the text looked like it was typed the other way round.");
+  await expect.poll(() => result(page)).toBe(en);
+  await expect(announce).toHaveText("Layouts swapped: the text looked like it was typed the other way round.");
   await page.click("#autoBtn");
-  expect(await announced(page)).toBe("Direction kept: the layouts already look right.");
+  await expect(announce).toHaveText("Direction kept: the layouts already look right.");
 
   await page.goto("/index.html?from=us&to=french");
   await paste(page, "#input", await page.evaluate(() => convertText("le chat dort sur le canapé et les enfants jouent dans le jardin", "french", "us").text));
   await page.click("#autoBtn");
-  expect(await page.evaluate(() => location.search)).toBe("?from=us&to=french");
-  expect(await announced(page)).toBe("Can't tell which way round these two Latin layouts go here. Pick the direction by hand.");
+  await expect(announce).toHaveText("Can't tell which way round these two Latin layouts go here. Pick the direction by hand.");
+  expect(await page.evaluate(() => location.search)).toBe("?from=us&to=french"); // unchanged: nothing was swapped
 });
 
 test("Mixed text keeps the parts already right, shows each decision, and reverses one (#12)", async ({ page }) => {
@@ -65,14 +68,14 @@ test("Mixed text keeps the parts already right, shows each decision, and reverse
   await expect(page.locator("#mixedBtn")).toHaveAttribute("aria-pressed", "true");
   expect(await result(page)).toBe("hello there\nhello");
   expect(await chips()).toEqual(["kept:hello there", "converted:hello"]);
-  expect(await announced(page)).toBe("Mixed text: converted 1 part and kept 1 that already looked right. Select a part to change it.");
+  await expect(page.locator("#announce")).toHaveText("Mixed text: converted 1 part and kept 1 that already looked right. Select a part to change it.");
   await expect(page.locator("#status")).toContainText("Kept 1");
 
   await page.locator("#runs li.converted button").focus();
   await page.keyboard.press("Enter");
   expect(await result(page)).toBe("hello there\n้ำสสน");
   expect(await chips()).toEqual(["kept:hello there", "kept:้ำสสน"]);
-  expect(await announced(page)).toBe("Kept as typed: hello");
+  await expect(page.locator("#announce")).toHaveText("Kept as typed: hello");
 
   await page.click("#mixedBtn");
   await expect(page.locator("#mixedBtn")).toHaveAttribute("aria-pressed", "false");
