@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "STANDARDS.md": {
-    "mtime": 1796677144.1980302,
-    "seen": 1796677163.975689,
-    "ast_hash": "6a5d4caa7aa0a65979b4f9bf68d57591",
+    "mtime": 1796677910.0091472,
+    "seen": 1796677915.7676659,
+    "ast_hash": "1269362d8ff3726168739929831fcbed",
     "semantic_hash": ""
   },
   "assets/preview.png": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/checks.yml": {
-    "mtime": 1796676956.9585333,
-    "seen": 1796677163.975647,
-    "ast_hash": "44c6284f96952c7ee4582d4c073d1a07",
+    "mtime": 1796677781.750448,
+    "seen": 1796677915.7676249,
+    "ast_hash": "21a9fb9551ab669f095b6af910c782b4",
     "semantic_hash": ""
   },
   "fonts/subset.py": {
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "tests/browser/playwright.config.js": {
-    "mtime": 1796676690.9580858,
-    "seen": 1796677163.975662,
-    "ast_hash": "8ad492a43a2f8454ca202049c32da41b",
+    "mtime": 1796677781.7503145,
+    "seen": 1796677915.767638,
+    "ast_hash": "42abcae1eda41d236c9ac08440d98f1c",
     "semantic_hash": ""
   },
   "tests/browser/specs/fonts-and-offline.spec.js": {
@@ -348,8 +348,8 @@
     "semantic_hash": ""
   },
   "tests/browser/specs/a11y.spec.js": {
-    "mtime": 1796676956.9582093,
-    "seen": 1796677163.9756641,
+    "mtime": 1796677716.0644987,
+    "seen": 1796677915.767642,
     "ast_hash": "e1ca3c72d7986e4ae45b5ff0b268fa81",
     "semantic_hash": ""
   },
@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "tests/browser/render-cards.mjs": {
-    "mtime": 1796202905.2741234,
-    "seen": 1796202941.334313,
-    "ast_hash": "362df52d68e663a8654331789a18e94c",
+    "mtime": 1796677891.14957,
+    "seen": 1796677915.767639,
+    "ast_hash": "744d71f6af4ca7d73c5db3235584a56f",
     "semantic_hash": ""
   },
   "assets/og/card.html": {
@@ -378,14 +378,14 @@
     "semantic_hash": ""
   },
   "assets/og-fix.png": {
-    "mtime": 1796202905.26442,
-    "seen": 1796202941.3343492,
+    "mtime": 1796677893.3612907,
+    "seen": 1796677915.767679,
     "ast_hash": "48caddc7797fbc7c8f58f3b07aaea5e3",
     "semantic_hash": ""
   },
   "assets/og-kana.png": {
-    "mtime": 1796202905.2664607,
-    "seen": 1796202941.33435,
+    "mtime": 1796677893.4522116,
+    "seen": 1796677915.76768,
     "ast_hash": "cceccc014a2cf1966da5643ff549a296",
     "semantic_hash": ""
   },
@@ -393,6 +393,12 @@
     "mtime": 1796649859.031862,
     "seen": 1796676414.132591,
     "ast_hash": "422f7522f541f0b9ea7d2389ad94dea9",
+    "semantic_hash": ""
+  },
+  "tests/browser/serve.mjs": {
+    "mtime": 1796677781.6947868,
+    "seen": 1796677915.767641,
+    "ast_hash": "7400e379b21d459094ae0f2138e14734",
     "semantic_hash": ""
   },
   "tests/browser/package-lock.json": {

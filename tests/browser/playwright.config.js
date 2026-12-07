@@ -28,10 +28,8 @@ export default defineConfig({
     })),
   ),
   webServer: {
-    command: "python3 -m http.server 8798 --bind 127.0.0.1 --directory ../..",
+    command: "node serve.mjs",
     url: "http://127.0.0.1:8798/index.html",
     reuseExistingServer: !process.env.CI,
-    stdout: "ignore",
-    stderr: "ignore", // http.server logs every request
   },
 });

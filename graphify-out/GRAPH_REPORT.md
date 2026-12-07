@@ -1,17 +1,17 @@
 # Graph Report - Oops-Wrong-Layout  (2026-12-07)
 
 ## Corpus Check
-- 45 files · ~52,101 words
+- 46 files · ~52,290 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: .woff2 11, (none) 4, .webmanifest 1)
 
 ## Summary
-- 423 nodes · 532 edges · 31 communities (25 shown, 6 thin omitted)
+- 431 nodes · 542 edges · 32 communities (27 shown, 5 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ae0bb6df`
+- Built from commit: `6798a3e7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -44,8 +44,9 @@
 - Product
 - site.test.cjs
 - bench.cjs
-- render-cards.mjs
+- serve.mjs
 - phone-speed.spec.js
+- checks.yml
 
 ## God Nodes (most connected - your core abstractions)
 1. `Components` - 16 edges
@@ -74,11 +75,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (31 total, 6 thin omitted)
+## Communities (32 total, 5 thin omitted)
 
 ### Community 0 - "steps"
-Cohesion: 0.06
-Nodes (37): if, needs, runs-on, defaults, runs-on, steps, strategy, steps (+29 more)
+Cohesion: 0.08
+Nodes (31): if, needs, runs-on, container, defaults, runs-on, steps, strategy (+23 more)
 
 ### Community 1 - "Layout Fix Page Logic"
 Cohesion: 0.12
@@ -169,32 +170,40 @@ Cohesion: 0.15
 Nodes (11): assert, cached, fs, lazy, localRefs(), path, read(), root (+3 more)
 
 ### Community 28 - "bench.cjs"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (7): { convertText, convertMixed, keyUsage, romajiSegments }, fs, path, root, rows, sandbox, vm
+
+### Community 29 - "serve.mjs"
+Cohesion: 0.18
+Nodes (5): root, server, port, root, types
 
 ### Community 30 - "phone-speed.spec.js"
 Cohesion: 0.67
 Nodes (3): measure(), measured(), PAGES
 
+### Community 31 - "checks.yml"
+Cohesion: 0.20
+Nodes (9): name, on, pull_request, push, workflow_dispatch, permissions, contents, branches (+1 more)
+
 ## Knowledge Gaps
 - **7 isolated node(s):** `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction`, `Keyboard layout tables`, `Layout Fix page` (+2 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 242 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 247 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Project standards` connect `Layout Engine and Project Rules` to `layouts.js`, `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+  _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **What connects `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `steps` be split into smaller, more focused modules?**
-  _Cohesion score 0.059743954480796585 - nodes in this community are weakly interconnected._
-- **Why does `Design System: Oops/Wrong Layout` connect `Design System: Oops/Wrong Layout` to `Project Docs and Agent Notes`?**
+  _Cohesion score 0.07526881720430108 - nodes in this community are weakly interconnected._
+- **Why does `@playwright/test` connect `helpers.js` to `package.json`, `serve.mjs`, `phone-speed.spec.js`?**
   _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Should `Layout Fix Page Logic` be split into smaller, more focused modules?**
   _Cohesion score 0.1206896551724138 - nodes in this community are weakly interconnected._
-- **Why does `@playwright/test` connect `helpers.js` to `package.json`, `render-cards.mjs`, `phone-speed.spec.js`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+- **Why does `Design System: Oops/Wrong Layout` connect `Design System: Oops/Wrong Layout` to `Project Docs and Agent Notes`?**
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._
 - **Should `Project Docs and Agent Notes` be split into smaller, more focused modules?**
   _Cohesion score 0.09462365591397849 - nodes in this community are weakly interconnected._
