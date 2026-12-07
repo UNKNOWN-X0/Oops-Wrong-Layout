@@ -10,8 +10,6 @@ import { paste } from "./helpers.js";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
 test.describe.configure({ timeout: 90_000 }); // axe is heavy, and WebKit under load is slow (#62)
-// The tablet layout repeats the phone and desktop ones for these scans.
-test.beforeEach(({}, info) => test.skip(info.project.name.endsWith("tablet"), "phone and desktop cover the layouts"));
 
 // Serious and critical findings, as "rule: target" lines, so a failure names what to fix.
 async function findings(page, options = {}) {
@@ -53,9 +51,8 @@ for (const lang of ["en", "th", "ja"]) {
 // once per engine at desktop width.
 for (const paper of ["parchment", "carbon", "ledger", "blueprint", "kraft"]) {
   for (const mode of ["light", "dark"]) {
-    test(`contrast holds on ${paper} ${mode}`, async ({ page }, info) => {
+    test(`contrast holds on ${paper} ${mode}`, { tag: "@desktop-only" }, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" }); // measure settled colours, not mid-animation
-      test.skip(!info.project.name.endsWith("desktop"), "contrast does not depend on width");
       await page.addInitScript(([p, m]) => {
         localStorage.setItem("paper", p);
         localStorage.setItem("mode", m);

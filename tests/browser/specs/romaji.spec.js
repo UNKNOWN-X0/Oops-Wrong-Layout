@@ -10,13 +10,13 @@ const strip = (page) =>
     ),
   );
 
-test("konnichiwa is spelled with は wherever it stands as a word", async ({ page }) => {
+test("konnichiwa is spelled with は wherever it stands as a word", { tag: "@desktop-only" }, async ({ page }) => {
   await page.goto("/romaji.html");
   await paste(page, "#romajiInput", "konnichiwa sensei");
   expect(await result(page, "kanaOutput")).toBe("こんにちは せんせい");
 });
 
-test("the mora strip shows each chunk and always joins to the output", async ({ page }) => {
+test("the mora strip shows each chunk and always joins to the output", { tag: "@layout" }, async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/romaji.html");
   expect(await page.isHidden("#mora")).toBe(true);

@@ -6,7 +6,7 @@ import { paste, result, pickers, watchErrors } from "./helpers.js";
 
 const site = "http://127.0.0.1:8798";
 
-test("no request leaves the site, and script fonts load only when needed", async ({ page }) => {
+test("no request leaves the site, and script fonts load only when needed", { tag: "@desktop-only" }, async ({ page }) => {
   const outside = [];
   const fonts = new Set();
   page.on("request", (r) => {
@@ -31,7 +31,7 @@ test("no request leaves the site, and script fonts load only when needed", async
   expect(outside).toEqual([]);
 });
 
-test("installable, then both pages load and convert offline", async ({ page, context, browserName }) => {
+test("installable, then both pages load and convert offline", { tag: "@desktop-only" }, async ({ page, context, browserName }) => {
   const errors = watchErrors(page);
   await page.goto("/index.html");
   expect(await page.evaluate(async () => !!(await navigator.serviceWorker.ready).active)).toBe(true);

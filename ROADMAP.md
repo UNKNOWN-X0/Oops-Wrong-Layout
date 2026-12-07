@@ -16,8 +16,6 @@ The foundations and their follow-ups (#42 to #44, #61 to #63) shipped; the next 
 
 Show more of the mechanism, and fit how people actually type.
 
-**Trim the browser test matrix** (stated 2026-12-07, [#67](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/67)). Every spec runs in 6 projects; only layout specs need all three widths. Run the rest at fewer widths, WebKit always included. *Done when* the `browser` CI job takes about half its current time and every spec still runs in both engines.
-
 **Romaji: the spellings IME typists use** (stated 2026-12-01, [#45](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/45)). Accept `si`, `tu`, `hu`, `xa`/`ltu` small kana and `-` for ー alongside Hepburn, so text typed the usual way converts fully. *Done when* `tukue`, `syasin`, `ra-men` and `xtu` convert as an IME would, with tests.
 
 **Kana → Romaji: the reverse direction** (stated 2026-12-01, [#46](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/46)). A direction switch on the Romaji page, with a pure `kanaToRomaji` handling っ, ん, ー and the は exceptions. *Done when* こんにちは, キュート and きって give `konnichiwa`, `kyuuto`, `kitte`, and every test word round-trips.
