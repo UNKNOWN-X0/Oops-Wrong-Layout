@@ -30,7 +30,7 @@ for (const [locale, lang, title] of [
 ]) {
   test.describe(locale, () => {
     test.use({ locale });
-    test(`a ${locale} browser gets the ${lang} interface, fully translated`, async ({ page }) => {
+    test(`a ${locale} browser gets the ${lang} interface, fully translated`, { tag: "@layout" }, async ({ page }) => {
       await page.goto("/index.html?from=us&to=thai");
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.locator("h1")).toHaveText(title);
@@ -47,7 +47,7 @@ for (const [locale, lang, title] of [
 
 test.describe("manual choice", () => {
   test.use({ locale: "en-US" });
-  test("a manual language applies live, keeps the text, persists, and Auto undoes it", async ({ page }) => {
+  test("a manual language applies live, keeps the text, persists, and Auto undoes it", { tag: "@desktop-only" }, async ({ page }) => {
     test.slow(); // the longest test here: the settings panel twice and a reload (#62)
     await page.goto("/index.html?from=us&to=thai");
     await paste(page, "#input", "l;ylfu");

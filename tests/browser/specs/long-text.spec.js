@@ -35,9 +35,8 @@ async function keystrokeCost(page, { url, box, update, words, mixed = false }) {
   return costs[Math.floor(costs.length / 2)];
 }
 
-test.describe("a keystroke in 100 KB of text", () => {
-  test.beforeEach(async ({ page }, info) => {
-    test.skip(!info.project.name.endsWith("desktop"), "speed does not depend on width");
+test.describe("a keystroke in 100 KB of text", { tag: "@desktop-only" }, () => {
+  test.beforeEach(async ({ page }) => {
     test.setTimeout(90_000);
     await page.emulateMedia({ reducedMotion: "reduce" });
   });

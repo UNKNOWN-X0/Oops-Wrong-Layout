@@ -3,7 +3,7 @@
 import { test, expect } from "@playwright/test";
 import { setPair, paste, result, announced, pickers, watchErrors, expectNoOverflow } from "./helpers.js";
 
-test("the pair restores from the URL, follows every change, and never carries the text", async ({ page }) => {
+test("the pair restores from the URL, follows every change, and never carries the text", { tag: "@desktop-only" }, async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/index.html?from=us&to=russian");
   expect(await pickers(page)).toEqual(["us", "russian"]);
@@ -28,7 +28,7 @@ test("the pair restores from the URL, follows every change, and never carries th
   expect(errors).toEqual([]);
 });
 
-test("Auto-detect swaps a backwards non-Latin pair and keeps the text", async ({ page }) => {
+test("Auto-detect swaps a backwards non-Latin pair and keeps the text", { tag: "@desktop-only" }, async ({ page }) => {
   await page.goto("/index.html?from=thai&to=us");
   await paste(page, "#input", "l;ylfu");
   await page.click("#autoBtn");
@@ -36,7 +36,7 @@ test("Auto-detect swaps a backwards non-Latin pair and keeps the text", async ({
   expect(await page.inputValue("#input")).toBe("l;ylfu");
 });
 
-test("Auto-detect between two Latin layouts: swap, keep, or say it can't tell (#29)", async ({ page }) => {
+test("Auto-detect between two Latin layouts: swap, keep, or say it can't tell (#29)", { tag: "@desktop-only" }, async ({ page }) => {
   const en = "the weather is nice and the children are playing in the garden today";
   await page.goto("/index.html?from=dvorak&to=us");
   await paste(page, "#input", await page.evaluate((s) => convertText(s, "dvorak", "us").text, en));
@@ -57,7 +57,7 @@ test("Auto-detect between two Latin layouts: swap, keep, or say it can't tell (#
   expect(await page.evaluate(() => location.search)).toBe("?from=us&to=french"); // unchanged: nothing was swapped
 });
 
-test("Mixed text keeps the parts already right, shows each decision, and reverses one (#12)", async ({ page }) => {
+test("Mixed text keeps the parts already right, shows each decision, and reverses one (#12)", { tag: "@layout" }, async ({ page }) => {
   const errors = watchErrors(page);
   const chips = () => page.evaluate(() => [...document.querySelectorAll("#runs li")].map((li) => `${li.className}:${li.querySelector(".k").textContent}`));
   await page.goto("/index.html?from=thai&to=us");

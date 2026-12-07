@@ -11,7 +11,7 @@ const capOf = (page, slot) =>
   }, slot);
 const L = 34; // the l key in SLOTS order
 
-test("converts as you type and lists every layout", async ({ page }) => {
+test("converts as you type and lists every layout", { tag: "@layout" }, async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/index.html?from=us&to=thai");
   await expect(page.locator("#toLayout option")).toHaveCount(15);
@@ -21,7 +21,7 @@ test("converts as you type and lists every layout", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("a key shows the Shift level the text used most (#4)", async ({ page }) => {
+test("a key shows the Shift level the text used most (#4)", { tag: "@desktop-only" }, async ({ page }) => {
   await page.goto("/index.html?from=us&to=thai");
   await page.locator("#input").pressSequentially("L");
   await expect.poll(() => capOf(page, L)).toEqual(["L", "ศ", true]);
@@ -59,14 +59,14 @@ for (const [layout, typed, meant, font] of [
   });
 }
 
-test("Arabic لا is the B key, as Windows and macOS type it (#28)", async ({ page }) => {
+test("Arabic لا is the B key, as Windows and macOS type it (#28)", { tag: "@desktop-only" }, async ({ page }) => {
   await page.goto("/index.html?from=arabic&to=us");
   await paste(page, "#input", "شلاخعف");
   expect(await result(page)).toBe("about");
   expect(await capOf(page, 41)).toEqual(["لا", "b", true]);
 });
 
-test("Persian's zero-width joiner key is named on the key map", async ({ page }) => {
+test("Persian's zero-width joiner key is named on the key map", { tag: "@desktop-only" }, async ({ page }) => {
   await page.goto("/index.html?from=persian&to=us");
   const named = await page.evaluate(() =>
     [...document.querySelectorAll("#keyboard .cap .from")].map((e) => e.textContent).filter((t) => /zw/.test(t)),
@@ -95,13 +95,13 @@ async function strikes(page, query, text) {
   return page.evaluate(() => window.__struck.filter((k, i, all) => k !== all[i - 1]).join(" "));
 }
 
-test("strikes follow the result through dead keys (#27)", async ({ page }) => {
+test("strikes follow the result through dead keys (#27)", { tag: "@desktop-only" }, async ({ page }) => {
   expect(await strikes(page, "from=greek&to=us", "άλφα")).toBe("΄ α λ φ α");
   expect(await strikes(page, "from=us&to=greek", ";alfa")).toBe("a l f a");
   expect(await strikes(page, "from=us&to=thai", "l;ylfu")).toBe("l ; y l f u");
 });
 
-test("Korean syllables split into the keys that typed them (#20)", async ({ page }) => {
+test("Korean syllables split into the keys that typed them (#20)", { tag: "@desktop-only" }, async ({ page }) => {
   await page.goto("/index.html?from=korean&to=us");
   await paste(page, "#input", "한글");
   expect(await result(page)).toBe("gksrmf");

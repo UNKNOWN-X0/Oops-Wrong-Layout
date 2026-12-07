@@ -16,10 +16,15 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: { baseURL: "http://127.0.0.1:8798", trace: "retain-on-failure" },
+  // Width only matters for layout (#67). Every test runs at desktop width;
+  // phone skips tests tagged @desktop-only (width can't change their result);
+  // tablet runs only tests tagged @layout. Both engines run everywhere.
   projects: engines.flatMap((browserName) =>
     Object.entries(widths).map(([size, width]) => ({
       name: `${browserName}-${size}`,
       use: { browserName, viewport: { width, height: 1000 }, hasTouch: size === "phone" },
+      ...(size === "phone" && { grepInvert: /@desktop-only/ }),
+      ...(size === "tablet" && { grep: /@layout/ }),
     })),
   ),
   webServer: {
