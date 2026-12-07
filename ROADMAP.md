@@ -10,13 +10,13 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 ## Now
 
-The foundations (#42 browser tests, #43 accessibility, #44 speed) shipped; what is left of them is below.
-
-**Latin auto-detect test under load** (stated 2026-12-02, [#62](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/62)). One browser test failed once under heavy parallel load and passes alone; find the cause from a trace and make it wait on the state it checks. *Done when* the suite passes `--repeat-each=5` under load and the cause is written down.
+The foundations and their follow-ups (#42 to #44, #61 to #63) shipped; the next items move up from Next as they start.
 
 ## Next
 
 Show more of the mechanism, and fit how people actually type.
+
+**Trim the browser test matrix** (stated 2026-12-07, [#67](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/67)). Every spec runs in 6 projects; only layout specs need all three widths. Run the rest at fewer widths, WebKit always included. *Done when* the `browser` CI job takes about half its current time and every spec still runs in both engines.
 
 **Romaji: the spellings IME typists use** (stated 2026-12-01, [#45](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/45)). Accept `si`, `tu`, `hu`, `xa`/`ltu` small kana and `-` for ー alongside Hepburn, so text typed the usual way converts fully. *Done when* `tukue`, `syasin`, `ra-men` and `xtu` convert as an IME would, with tests.
 

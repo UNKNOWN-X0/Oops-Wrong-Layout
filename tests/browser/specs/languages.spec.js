@@ -19,46 +19,51 @@ const leftovers = (page) =>
     return [...out];
   });
 
+// Each locale gets its own context through test.use, so Playwright builds one
+// context per test and closes it outside the test's time budget. Opening a
+// second context by hand next to the default one doubled the browsers and its
+// close stalled WebKit under load (#62).
 for (const [locale, lang, title] of [
   ["th-TH", "th", "แก้แป้นผิดภาษา"],
   ["ja-JP", "ja", "配列ミス修正"],
   ["en-GB", "en", "Layout Fix"],
 ]) {
-  test(`a ${locale} browser gets the ${lang} interface, fully translated`, async ({ browser, page: base }) => {
-    const context = await browser.newContext({ locale, viewport: base.viewportSize() });
-    const page = await context.newPage();
-    await page.goto("/index.html?from=us&to=thai");
-    await expect(page.locator("html")).toHaveAttribute("lang", lang);
-    await expect(page.locator("h1")).toHaveText(title);
-    await paste(page, "#input", "l;ylfu");
-    if (lang !== "en") expect(await leftovers(page)).toEqual([]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.goto("/romaji.html");
-    await paste(page, "#romajiInput", "kitte qx");
-    if (lang !== "en") expect(await leftovers(page)).toEqual([]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await context.close();
+  test.describe(locale, () => {
+    test.use({ locale });
+    test(`a ${locale} browser gets the ${lang} interface, fully translated`, async ({ page }) => {
+      await page.goto("/index.html?from=us&to=thai");
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator("h1")).toHaveText(title);
+      await paste(page, "#input", "l;ylfu");
+      if (lang !== "en") expect(await leftovers(page)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.goto("/romaji.html");
+      await paste(page, "#romajiInput", "kitte qx");
+      if (lang !== "en") expect(await leftovers(page)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    });
   });
 }
 
-test("a manual language applies live, keeps the text, persists, and Auto undoes it", async ({ browser, page: base }) => {
-  const context = await browser.newContext({ locale: "en-US", viewport: base.viewportSize() });
-  const page = await context.newPage();
-  await page.goto("/index.html?from=us&to=thai");
-  await paste(page, "#input", "l;ylfu");
-  await page.click("#settingsBtn");
-  await page.click('label:has(input[name="lang"][value="th"])');
-  await expect(page.locator("h1")).toHaveText("แก้แป้นผิดภาษา");
-  expect(await page.inputValue("#input")).toBe("l;ylfu");
-  expect(await result(page)).toBe("สวัสดี");
-  await expect(page.locator("#toLayoutBtn .select-value")).toHaveText("ไทย (เกษมณี)");
-  await expect(page.locator("#status")).toContainText("แปลงแล้ว");
-  await expect(page.locator("#langLabel")).toHaveText("ภาษา");
-  await page.reload();
-  await expect(page.locator("h1")).toHaveText("แก้แป้นผิดภาษา");
-  await page.click("#settingsBtn");
-  await page.click('label:has(input[name="lang"][value="auto"])');
-  await expect(page.locator("h1")).toHaveText("Layout Fix");
-  expect(await page.evaluate(() => localStorage.getItem("lang"))).toBeNull();
-  await context.close();
+test.describe("manual choice", () => {
+  test.use({ locale: "en-US" });
+  test("a manual language applies live, keeps the text, persists, and Auto undoes it", async ({ page }) => {
+    test.slow(); // the longest test here: the settings panel twice and a reload (#62)
+    await page.goto("/index.html?from=us&to=thai");
+    await paste(page, "#input", "l;ylfu");
+    await page.click("#settingsBtn");
+    await page.click('label:has(input[name="lang"][value="th"])');
+    await expect(page.locator("h1")).toHaveText("แก้แป้นผิดภาษา");
+    expect(await page.inputValue("#input")).toBe("l;ylfu");
+    expect(await result(page)).toBe("สวัสดี");
+    await expect(page.locator("#toLayoutBtn .select-value")).toHaveText("ไทย (เกษมณี)");
+    await expect(page.locator("#status")).toContainText("แปลงแล้ว");
+    await expect(page.locator("#langLabel")).toHaveText("ภาษา");
+    await page.reload();
+    await expect(page.locator("h1")).toHaveText("แก้แป้นผิดภาษา");
+    await page.click("#settingsBtn");
+    await page.click('label:has(input[name="lang"][value="auto"])');
+    await expect(page.locator("h1")).toHaveText("Layout Fix");
+    expect(await page.evaluate(() => localStorage.getItem("lang"))).toBeNull();
+  });
 });

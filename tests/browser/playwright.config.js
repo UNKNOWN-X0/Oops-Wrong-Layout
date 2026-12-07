@@ -9,6 +9,9 @@ const engines = ["chromium", "webkit"];
 export default defineConfig({
   testDir: "./specs",
   fullyParallel: true,
+  // WebKit starves under more parallel browsers than this and heavy tests time
+  // out without anything being wrong (#62); CI runners have two cores anyway
+  workers: process.env.CI ? 2 : 3,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
