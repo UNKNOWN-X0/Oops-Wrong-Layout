@@ -35,8 +35,14 @@ jobs:
           fi
 
   # Both pages in Chromium and WebKit at phone, tablet and desktop widths.
-  browser:
+  # The browser suite, split across three parallel shards (#67): each runs a
+  # third of the tests in Chromium and WebKit.
+  browser-shard:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     defaults:
       run:
         working-directory: tests/browser
@@ -47,10 +53,20 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
-      - run: npx playwright test
+      - run: npx playwright test --shard=${{ matrix.shard }}/3
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: tests/browser/playwright-report
           retention-days: 7
+
+  # The required check. It always runs and fails unless every shard passed:
+  # a job skipped because a shard failed would otherwise count as passing.
+  browser:
+    if: always()
+    needs: browser-shard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every shard passed
+        run: test "${{ needs.browser-shard.result }}" = "success"
