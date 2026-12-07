@@ -34,10 +34,6 @@ Show more of the mechanism, and fit how people actually type.
 
 **CHANGELOG and a visible version number** (stated 2026-12-01, [#52](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/52)). Record Phase 1 as 1.0.0, show the version in the footer from one constant shared with the offline cache. *Done when* the CHANGELOG lists Phase 1, the footer shows the version, and the PR checklist asks for an entry.
 
-**Measure speed on a slow phone** (stated 2026-12-02, [#63](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/63)). #44 was measured on a laptop; measure with 4× and 6× CPU throttling (and a real phone if at hand) and fix what is slow. *Done when* a 20 KB keystroke stays under 50 ms at 4× on both pages and STANDARDS states the phone target.
-
-**Check the share cards in real apps** (stated 2026-12-02, [#61](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/61)). The Open Graph cards pass CI but no app has fetched them; run both links through the Facebook and LinkedIn inspectors and a few chat apps. *Done when* both links unfurl with the right card in at least four apps. Needs real accounts, so the owner runs it.
-
 **Native-speaker review of Thai and Japanese** (stated 2026-12-01, [#35](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/35)). The interface copy in both languages was written without a native speaker; have each reviewed and fix the strings in place. *Done when* both reviews are merged and the agreed product terms are in STANDARDS.md. Needs native speakers, so the owner arranges it.
 
 **Check installing in Safari and on a phone** (stated 2026-12-01, [#30](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/30)). Install was checked only in Chromium; add to Dock in macOS Safari, add to Home Screen on iOS, and install on Android, then fix what turns up. *Done when* all three install with the right icon and name and load offline. Needs real devices, so the owner runs it.
