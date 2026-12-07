@@ -67,6 +67,7 @@ These hold for every feature, old or new.
 ## Speed
 
 - **A keystroke stays under 50 ms** in 100 KB of text on a mid-range laptop, in Chromium and WebKit, on both pages, with Mixed text on or off (measured 2026-12-02: 25 ms or less in every case). `tests/browser/specs/long-text.spec.js` guards it in CI with a loose 200 ms ceiling, because CI machines are slow and shared; `node tests/bench.cjs` times the engines alone.
+- **On a phone:** a keystroke in 20 KB of text stays under 50 ms with the CPU slowed 4× (a mid-range phone) on both pages; Mixed text, which re-splits the whole text, stays under 80 ms. Measured 2026-12-07 in Chromium at 390 px: Layout Fix 23 ms, Romaji 39 ms, Mixed text 58 ms; at 6× (a low-end phone) 42, 91 and 90 ms. `MEASURE=1 npx playwright test specs/phone-speed.spec.js --project=chromium-phone` reruns the measurement; it is not a CI gate, because runners vary too much.
 - **Update only what changed.** The result is one block per line and only changed lines are rewritten; chip strips reuse unchanged chips and contain each chip's layout; the mora strip stops at 2,000 chips and sums up the rest. Avoid `push(...bigArray)` and per-character objects on the hot path. `content-visibility` is not used: it made WebKit far slower here.
 
 ## Accessibility
