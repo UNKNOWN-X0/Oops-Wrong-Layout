@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const server = spawn("python3", ["-m", "http.server", "8797", "--bind", "127.0.0.1", "--directory", root], { stdio: "ignore" });
+const server = spawn("node", [path.join(root, "tests/browser/serve.mjs")], { stdio: "ignore", env: { ...process.env, PORT: "8797" } });
 await new Promise((resolve) => setTimeout(resolve, 800));
 
 try {

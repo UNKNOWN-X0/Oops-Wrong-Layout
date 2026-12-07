@@ -37,8 +37,14 @@ jobs:
   # Both pages in Chromium and WebKit at phone, tablet and desktop widths.
   # The browser suite, split across three parallel shards (#67): each runs a
   # third of the tests in Chromium and WebKit.
+  # They run in Playwright's own image, which already holds the browsers and
+  # their system packages: installing WebKit's packages per run once took 7 min
+  # on a slow mirror. Keep the tag in step with @playwright/test.
   browser-shard:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.0-noble
+      options: --ipc=host
     strategy:
       fail-fast: false
       matrix:
@@ -48,11 +54,7 @@ jobs:
         working-directory: tests/browser
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
       - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test --shard=${{ matrix.shard }}/3
       - uses: actions/upload-artifact@v4
         if: failure()
