@@ -24,8 +24,11 @@ async function findings(page, options = {}) {
 // One context per test through test.use (locale, scheme, reduced motion), not a
 // second one opened by hand next to the default: that doubled the browsers and
 // its close stalled WebKit under load (#62).
+// Structure scans run in light mode only: the page structure is the same in
+// dark, and dark colours are covered below by the contrast checks on every
+// paper in both modes (#67: the dark scans doubled the suite's slowest part).
 for (const lang of ["en", "th", "ja"]) {
-  for (const scheme of ["light", "dark"]) {
+  for (const scheme of ["light"]) {
     test.describe(`${lang} ${scheme}`, () => {
       test.use({ locale: { en: "en-US", th: "th-TH", ja: "ja-JP" }[lang], colorScheme: scheme, reducedMotion: "reduce" });
 
