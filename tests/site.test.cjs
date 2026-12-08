@@ -10,7 +10,7 @@ const root = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 // Run sw.js with a stub `self` just to read its FILES list.
-const sandbox = { self: { addEventListener() {} } };
+const sandbox = { self: { addEventListener() {} }, importScripts: (file) => vm.runInContext(read(file), sandbox) };
 vm.createContext(sandbox);
 vm.runInContext(read("sw.js"), sandbox);
 const cached = new Set(vm.runInContext("FILES", sandbox));
@@ -61,4 +61,11 @@ test("each page has a complete share card whose image exists at 1200 × 630", ()
     const png = fs.readFileSync(file);
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], `${page}: image size`); // PNG IHDR width, height
   }
+});
+
+test("the version in version.js is the newest release in the CHANGELOG", () => {
+  const version = read("version.js").match(/const VERSION = "([^"]+)"/)?.[1];
+  assert.match(version ?? "", /^\d+\.\d+\.\d+$/, "version.js holds a semantic version");
+  const newest = read("CHANGELOG.md").match(/^## \[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$/m)?.[1];
+  assert.equal(version, newest, "bump version.js and add its CHANGELOG entry together");
 });

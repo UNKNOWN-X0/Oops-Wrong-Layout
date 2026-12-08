@@ -53,3 +53,11 @@ test("installable, then both pages load and convert offline", { tag: "@desktop-o
   await context.setOffline(false);
   expect(errors).toEqual([]);
 });
+
+test("the footer shows the release version on both pages", { tag: "@desktop-only" }, async ({ page }) => {
+  for (const url of ["/index.html", "/romaji.html"]) {
+    await page.goto(url);
+    await expect(page.locator(".credit .version")).toHaveText(/^v\d+\.\d+\.\d+$/);
+    expect(await page.locator(".credit .version").textContent()).toBe(`v${await page.evaluate(() => VERSION)}`);
+  }
+});

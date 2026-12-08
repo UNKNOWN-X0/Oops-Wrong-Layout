@@ -109,3 +109,4 @@ A change is finished when all of these hold:
 - **Checks:** every check above passed, or the report says which did not run and why.
 - **Docs match the code:** README, PRODUCT.md, DESIGN.md and this file are updated in the same change when behaviour, design tokens or rules change.
 - **Commit message** is imperative, says what changed and why, and keeps unrelated work out.
+- **CHANGELOG:** a change people will notice gets a line under `## [Unreleased]` in CHANGELOG.md. A release moves those lines under a new `## [X.Y.Z] - date` heading, sets the same version in `version.js` (the footer and the offline cache name follow it; `tests/site.test.cjs` checks they agree), and gets an annotated tag `vX.Y.Z` and a GitHub release built from its entry.
