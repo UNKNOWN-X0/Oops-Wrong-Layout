@@ -4,7 +4,7 @@ All notable changes to Oops/Wrong Layout are recorded here. The format follows [
 
 ## [Unreleased]
 
-## [1.1.0] - 2026-12-08
+## [1.3.0] - 2026-12-08
 
 ### Added
 
@@ -25,9 +25,9 @@ All notable changes to Oops/Wrong Layout are recorded here. The format follows [
 
 Behind the scenes: browser tests for both pages in Chromium and WebKit, an accessibility audit and a speed guard now run on every pull request ([#56](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/56), [#68](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/68) to [#72](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/72)).
 
-## [1.0.0] - 2026-12-01
+## [1.2.0] - 2026-12-01
 
-The first release: everything in the first roadmap.
+Everything in the first roadmap.
 
 ### Added
 
@@ -53,7 +53,36 @@ The first release: everything in the first roadmap.
 - Key strikes follow the result through dead keys ([#31](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/31)).
 - Thai and Hebrew Shift rows match the real keyboards.
 
-[Unreleased]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.1.0...HEAD
+## [1.1.0] - 2026-11-18
+
+Both tools redesigned.
+
+### Added
+
+- **Built around the mechanism:** a live keyboard key map on Layout Fix and a kana chart on Romaji → Kana light up what your text used, and the result types itself out.
+- **Display settings:** Mode (System, Light, Dark) and Paper (Parchment, Carbon Copy, Ledger Green, Blueprint, Kraft), each paper in light and dark; saved choices from before carry over.
+- **Styled layout pickers** with keyboard support and a home-row preview, and a new keycap logo.
+- Engine tests and the project's STANDARDS, ROADMAP, PRODUCT and DESIGN documents.
+
+### Fixed
+
+- A quick second click during the theme wipe no longer closes the settings panel.
+
+## [1.0.0] - 2026-10-23
+
+The first release, as Layout Fix.
+
+### Added
+
+- **Layout Fix** converts text between keyboard layouts by matching physical key positions: English, Thai, German, Russian, Ukrainian, French, Spanish and Hebrew.
+- **Romaji → Kana** converts typed Japanese romaji into hiragana or katakana.
+- Static HTML, CSS and JavaScript, with no build step or package to install.
+
+[Unreleased]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.3.0...HEAD
+
+[1.3.0]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.2.0...v1.3.0
+
+[1.2.0]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.1.0...v1.2.0
 
 [1.1.0]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.0.0...v1.1.0
 
