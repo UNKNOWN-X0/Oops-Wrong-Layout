@@ -362,3 +362,4 @@ document.addEventListener("keydown", (e) => {
 els.autoBtn.addEventListener("click", autoDetect);
 els.mixedBtn.addEventListener("click", () => setMixed(!mixed));
 wireCopy(els.copyBtn, () => writer.value, els.announce);
+wirePaste(document.getElementById("pasteBtn"), els.input, els.announce);

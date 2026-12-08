@@ -758,6 +758,9 @@ h1 {
 .btn:hover {
   border-color: var(--line-strong);
 }
+.btn[hidden] {
+  display: none; /* .btn's inline-flex would otherwise override the hidden attribute */
+}
 .btn:active {
   transform: translateY(1px);
 }
@@ -879,6 +882,16 @@ h1 {
 }
 .text-in {
   resize: none;
+}
+/* Paste sits in its own row under box A, at the right like Copy in box B: in
+   the flow rather than over the box, so it never covers long text */
+.paste-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+.paste-wrap:has(> [hidden]) {
+  display: none;
 }
 .text-in:focus,
 .text-out:focus {

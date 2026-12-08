@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "script.js": {
-    "mtime": 1796201241.388264,
-    "seen": 1796201298.895446,
-    "ast_hash": "73d5c7beb42305584ff72edaed194cee",
+    "mtime": 1796719805.7713563,
+    "seen": 1796720162.82973,
+    "ast_hash": "5311d6895af268bd3fafe7f3db46870d",
     "semantic_hash": ""
   },
   "theme.js": {
@@ -36,21 +36,21 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796719042.5415626,
-    "seen": 1796719400.012356,
-    "ast_hash": "6d4ff8ce1eb0d510f00e66b13c0c21e6",
+    "mtime": 1796719906.8005362,
+    "seen": 1796720162.829768,
+    "ast_hash": "535060b8ad95721d93457c14320804e4",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796719005.2447908,
-    "seen": 1796719400.012374,
-    "ast_hash": "e6456f35a77a284210180e0fd53f6c44",
+    "mtime": 1796719805.769632,
+    "seen": 1796720162.8297842,
+    "ast_hash": "0662c556962e6ee7754538ced862d472",
     "semantic_hash": ""
   },
   "romaji.html": {
-    "mtime": 1796719005.2456446,
-    "seen": 1796719400.012376,
-    "ast_hash": "06b9a9e26d630dc58a059a4f22215696",
+    "mtime": 1796719805.7715378,
+    "seen": 1796720162.829786,
+    "ast_hash": "696a5a47614513d1dd826827f4c11ddc",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "typewriter.js": {
-    "mtime": 1796201241.3897326,
-    "seen": 1796201298.895461,
-    "ast_hash": "8c2994e8e5ddeadf93d50bd9bcb6743c",
+    "mtime": 1796719805.7709458,
+    "seen": 1796720162.8297548,
+    "ast_hash": "8a0e37f562dd179742bb02b777e7a59c",
     "semantic_hash": ""
   },
   ".impeccable/surfaces/index-html.md": {
@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1796201241.3759463,
-    "seen": 1796201298.895466,
-    "ast_hash": "032ce683f0108673e123fbd9d5929231",
+    "mtime": 1796719906.8017569,
+    "seen": 1796720162.8297641,
+    "ast_hash": "3a63f5992e2c2cac2dd9b5503a9f735e",
     "semantic_hash": ""
   },
   "PRODUCT.md": {
@@ -126,14 +126,14 @@
     "semantic_hash": ""
   },
   "ROADMAP.md": {
-    "mtime": 1796719042.5449855,
-    "seen": 1796719400.0123572,
-    "ast_hash": "45d32a29bf7c4bd3be48010b4a08893d",
+    "mtime": 1796719906.8022869,
+    "seen": 1796720162.829769,
+    "ast_hash": "ed96696dea0d9169d20a288e46bfece6",
     "semantic_hash": ""
   },
   "STANDARDS.md": {
-    "mtime": 1796719042.542903,
-    "seen": 1796719400.012359,
+    "mtime": 1796719546.316304,
+    "seen": 1796720162.829771,
     "ast_hash": "9fe05aed37767e9ea17a1244e1b1072e",
     "semantic_hash": ""
   },
@@ -186,20 +186,20 @@
     "semantic_hash": ""
   },
   "offline.js": {
-    "mtime": 1796719005.2442594,
-    "seen": 1796719400.012217,
+    "mtime": 1796719546.3305445,
+    "seen": 1796720162.829729,
     "ast_hash": "363df49a7de733a219a0ac849c3b6cd1",
     "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1796719005.2438118,
-    "seen": 1796719400.012223,
+    "mtime": 1796719546.3329022,
+    "seen": 1796720162.829731,
     "ast_hash": "62dac52ff79389587255088bc745537f",
     "semantic_hash": ""
   },
   "tests/site.test.cjs": {
-    "mtime": 1796719023.959782,
-    "seen": 1796719400.0122838,
+    "mtime": 1796719546.3365884,
+    "seen": 1796720162.8297532,
     "ast_hash": "8f6de0115d2edd736ba29039833b68cf",
     "semantic_hash": ""
   },
@@ -234,9 +234,9 @@
     "semantic_hash": ""
   },
   "i18n.js": {
-    "mtime": 1796201241.3873293,
-    "seen": 1796201298.8954408,
-    "ast_hash": "c28856241509a4d1a0c386bafbbcc3a1",
+    "mtime": 1796719805.771769,
+    "seen": 1796720162.829723,
+    "ast_hash": "0fd99ad67b860075e99a47fd6be74dd4",
     "semantic_hash": ""
   },
   "fonts/OFL-NotoSansKR.txt": {
@@ -270,8 +270,8 @@
     "semantic_hash": ""
   },
   ".github/pull_request_template.md": {
-    "mtime": 1796719042.543471,
-    "seen": 1796719400.0123038,
+    "mtime": 1796719546.30575,
+    "seen": 1796720162.829758,
     "ast_hash": "af0cfcbe965228a3e2f818a29932f51e",
     "semantic_hash": ""
   },
@@ -282,8 +282,8 @@
     "semantic_hash": ""
   },
   "CONTRIBUTING.md": {
-    "mtime": 1796719042.544154,
-    "seen": 1796719400.012348,
+    "mtime": 1796719546.3108158,
+    "seen": 1796720162.8297632,
     "ast_hash": "80c88fe182164acd3b54c127ceb04aad",
     "semantic_hash": ""
   },
@@ -306,8 +306,8 @@
     "semantic_hash": ""
   },
   "tests/browser/specs/fonts-and-offline.spec.js": {
-    "mtime": 1796719042.545674,
-    "seen": 1796719400.0122519,
+    "mtime": 1796719546.3342288,
+    "seen": 1796720162.82974,
     "ast_hash": "a4d115588f728a7fa06801013b479e55",
     "semantic_hash": ""
   },
@@ -402,15 +402,21 @@
     "semantic_hash": ""
   },
   "version.js": {
-    "mtime": 1796719005.2218664,
-    "seen": 1796719400.0123,
-    "ast_hash": "59b9bd7c129b6abfd0f79845d33ac819",
+    "mtime": 1796719741.9060826,
+    "seen": 1796720162.829756,
+    "ast_hash": "f465ed35792d37be201c74d3c691bd28",
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1796719366.6083717,
-    "seen": 1796719400.012334,
-    "ast_hash": "3a053a25e576ee1faada4a65a72753af",
+    "mtime": 1796719825.3616593,
+    "seen": 1796720162.829761,
+    "ast_hash": "97f161974d1f684d4ece779ddc096b93",
+    "semantic_hash": ""
+  },
+  "tests/browser/specs/paste.spec.js": {
+    "mtime": 1796719825.3679676,
+    "seen": 1796720162.829746,
+    "ast_hash": "72baeab879e9f56d0384dcd60973e4ce",
     "semantic_hash": ""
   },
   "tests/browser/package-lock.json": {

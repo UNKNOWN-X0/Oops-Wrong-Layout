@@ -1,17 +1,17 @@
 # Graph Report - Oops-Wrong-Layout  (2026-12-08)
 
 ## Corpus Check
-- 48 files · ~53,029 words
+- 49 files · ~53,698 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 18 file(s) not represented in the graph (top: .woff2 11, (none) 5, .webmanifest 1)
 
 ## Summary
-- 443 nodes · 553 edges · 34 communities (28 shown, 6 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.88)
+- 452 nodes · 567 edges · 33 communities (27 shown, 6 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 14 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d87f2fb8`
+- Built from commit: `8554437b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,47 +40,46 @@
 - contact_links
 - pull_request_template.md
 - helpers.js
-- package.json
+- Components
 - Product
 - site.test.cjs
 - bench.cjs
 - serve.mjs
 - phone-speed.spec.js
-- checks.yml
-- [1.0.0] - 2026-12-01
+- Changelog
 
 ## God Nodes (most connected - your core abstractions)
-1. `Components` - 16 edges
-2. `@playwright/test` - 14 edges
+1. `Components` - 17 edges
+2. `@playwright/test` - 15 edges
 3. `README` - 13 edges
 4. `Project standards` - 12 edges
-5. `paste()` - 9 edges
-6. `Design System: Oops/Wrong Layout` - 9 edges
+5. `Design System: Oops/Wrong Layout` - 9 edges
+6. `paste()` - 9 edges
 7. `Product` - 9 edges
 8. `doConvert()` - 8 edges
-9. `Contributor Covenant Code of Conduct` - 8 edges
-10. `enhanceSelect()` - 7 edges
+9. `result()` - 8 edges
+10. `Contributor Covenant Code of Conduct` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `typeahead()` --indirect_call--> `typed()`  [INFERRED]
   custom-select.js → tests/browser/specs/helpers.js
-- `Layout data` --references--> `composeHangul()`  [INFERRED]
-  STANDARDS.md → layouts.js
-- `Layout data` --references--> `splitHangul()`  [INFERRED]
-  STANDARDS.md → layouts.js
 - `Kana data` --references--> `romajiSegments()`  [INFERRED]
   STANDARDS.md → kana.js
 - `Kana data` --references--> `romajiToKana()`  [INFERRED]
   STANDARDS.md → kana.js
+- `Layout data` --references--> `composeHangul()`  [INFERRED]
+  STANDARDS.md → layouts.js
+- `Layout data` --references--> `splitHangul()`  [INFERRED]
+  STANDARDS.md → layouts.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (34 total, 6 thin omitted)
+## Communities (33 total, 6 thin omitted)
 
 ### Community 0 - "steps"
-Cohesion: 0.08
-Nodes (31): if, needs, runs-on, container, defaults, runs-on, steps, strategy (+23 more)
+Cohesion: 0.05
+Nodes (40): if, needs, runs-on, container, defaults, runs-on, steps, strategy (+32 more)
 
 ### Community 1 - "Layout Fix Page Logic"
 Cohesion: 0.12
@@ -123,7 +122,7 @@ Cohesion: 0.12
 Nodes (15): description, label, options, placeholder, value, body, attributes, id (+7 more)
 
 ### Community 13 - "Typed-Out Result and Copy"
-Cohesion: 0.33
+Cohesion: 0.29
 Nodes (8): createTypewriter(), set(), show(), stop(), hasMod(), reducedMotion, splitGraphemes(), wireCopy()
 
 ### Community 15 - "Layout Picker (Custom Select)"
@@ -135,8 +134,8 @@ Cohesion: 0.20
 Nodes (4): jis_level1_kanji(), ks_hangul(), main(), unicodes()
 
 ### Community 18 - "Design System: Oops/Wrong Layout"
-Cohesion: 0.06
-Nodes (35): Buttons, Code Table (signature), Colors, Components, Copied Slip, Design System: Oops/Wrong Layout, Display Settings, Do: (+27 more)
+Cohesion: 0.11
+Nodes (19): Colors, Design System: Oops/Wrong Layout, Do:, Do's and Don'ts, Don't:, Elevation & Depth, Hierarchy, Layout (+11 more)
 
 ### Community 19 - "i18n.js"
 Cohesion: 0.27
@@ -155,12 +154,12 @@ Cohesion: 0.33
 Nodes (5): blank_issues_enabled, contact_links, about, name, url
 
 ### Community 24 - "helpers.js"
-Cohesion: 0.16
-Nodes (14): @playwright/test, engines, widths, TAGS, announced(), expectNoOverflow(), modKey(), paste() (+6 more)
+Cohesion: 0.10
+Nodes (25): @axe-core/playwright, @playwright/test, description, devDependencies, @axe-core/playwright@^4.10.0, @playwright/test@1.65.0, name, private (+17 more)
 
-### Community 25 - "package.json"
-Cohesion: 0.18
-Nodes (11): @axe-core/playwright, description, devDependencies, @axe-core/playwright@^4.10.0, @playwright/test@1.65.0, name, private, scripts (+3 more)
+### Community 25 - "Components"
+Cohesion: 0.12
+Nodes (17): Buttons, Code Table (signature), Components, Copied Slip, Display Settings, Footer Credit, Inputs / Fields, Key Hint (+9 more)
 
 ### Community 26 - "Product"
 Cohesion: 0.22
@@ -182,33 +181,29 @@ Nodes (5): root, server, port, root, types
 Cohesion: 0.67
 Nodes (3): measure(), measured(), PAGES
 
-### Community 31 - "checks.yml"
-Cohesion: 0.20
-Nodes (9): name, on, pull_request, push, workflow_dispatch, permissions, contents, branches (+1 more)
-
-### Community 32 - "[1.0.0] - 2026-12-01"
-Cohesion: 0.18
-Nodes (10): [1.0.0] - 2026-12-01, [1.1.0] - 2026-12-08, Added, Added, Changed, Changed, Changelog, Fixed (+2 more)
+### Community 32 - "Changelog"
+Cohesion: 0.12
+Nodes (16): [1.0.0] - 2026-10-23, [1.1.0] - 2026-11-18, [1.2.0] - 2026-12-01, [1.3.0] - 2026-12-08, Added, Added, Added, Added (+8 more)
 
 ## Knowledge Gaps
 - **7 isolated node(s):** `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction`, `Keyboard layout tables`, `Layout Fix page` (+2 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 255 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 260 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Project standards` connect `Layout Engine and Project Rules` to `layouts.js`, `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
 - **What connects `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `steps` be split into smaller, more focused modules?**
-  _Cohesion score 0.07526881720430108 - nodes in this community are weakly interconnected._
-- **Why does `Design System: Oops/Wrong Layout` connect `Design System: Oops/Wrong Layout` to `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+  _Cohesion score 0.054878048780487805 - nodes in this community are weakly interconnected._
+- **Why does `Design System: Oops/Wrong Layout` connect `Design System: Oops/Wrong Layout` to `Components`, `Project Docs and Agent Notes`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **Should `Layout Fix Page Logic` be split into smaller, more focused modules?**
   _Cohesion score 0.1206896551724138 - nodes in this community are weakly interconnected._
-- **Why does `@playwright/test` connect `helpers.js` to `package.json`, `serve.mjs`, `phone-speed.spec.js`?**
+- **Why does `@playwright/test` connect `helpers.js` to `serve.mjs`, `phone-speed.spec.js`?**
   _High betweenness centrality (0.038) - this node is a cross-community bridge._
 - **Should `Project Docs and Agent Notes` be split into smaller, more focused modules?**
   _Cohesion score 0.09462365591397849 - nodes in this community are weakly interconnected._

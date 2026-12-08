@@ -422,6 +422,9 @@ Quiet paper buttons with one inked exception.
 - **Disabled:** 45% opacity, not-allowed cursor; Copy stays disabled until there is a result.
 - **Copied:** the copy icon is replaced by a check that draws itself in (0.4s), and turns back after 1.4s.
 
+### Paste Button
+A regular button (sheet, light rule, Control type) with the clipboard icon, in its own row under box A at the right, mirroring Copy under box B. It sits in the flow, not over the box, so it never covers long text. It shows only where the browser can read the clipboard, never takes the accent (that marks Copy), and announces the result: pasted, empty clipboard, or a refusal with the way forward.
+
 ### Copied Slip
 A small paper tag (label type, sheet fill, strong-rule outline, 4px corners) that rises out of the top of the Copy button like paper off the platen: clipped from the bottom, it unrolls, holds, and lifts away over 1.4s. A polite live region announces the copy (or the hand-copy fallback) for screen readers.
 

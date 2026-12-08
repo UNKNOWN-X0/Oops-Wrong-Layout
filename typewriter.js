@@ -105,6 +105,31 @@ function createTypewriter(outEl, { placeholder = "", onStroke } = {}) {
 const hasMod = (e) => (isApple ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey) && !e.altKey;
 for (const kbd of document.querySelectorAll("kbd.mod")) kbd.textContent = isApple ? "⌘" : "Ctrl";
 
+// Paste reads the clipboard into the input box, locally (the text never leaves
+// the browser), and converts it like any paste. Shown only where the browser
+// can read the clipboard; a refusal or an empty clipboard is announced.
+function wirePaste(button, input, statusEl) {
+  if (!navigator.clipboard?.readText) return; // stays hidden
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    let text;
+    try {
+      text = await navigator.clipboard.readText();
+    } catch {
+      statusEl.textContent = t("paste.fail");
+      return;
+    }
+    if (!text) {
+      statusEl.textContent = t("paste.empty");
+      return;
+    }
+    input.value = text;
+    input.dispatchEvent(new InputEvent("input", { inputType: "insertFromPaste" }));
+    input.focus();
+    statusEl.textContent = t("paste.done");
+  });
+}
+
 // Copy with a "Copied" slip that slides out of the button; ⌘/Ctrl+Enter copies too.
 function wireCopy(button, getText, statusEl) {
   const slip = button.parentElement.querySelector(".slip");

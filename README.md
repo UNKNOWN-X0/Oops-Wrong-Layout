@@ -19,6 +19,7 @@ Two small, dependency-free browser tools for a keyboard gone wrong: fix text typ
 - **Romaji → Kana (`romaji.html`):** converts typed Japanese romaji into hiragana or katakana.
 - **The mechanism on screen:** Layout Fix shows a live key map, each key carrying the character you typed (top-left) and the one you meant (bottom-right), with the keys your text used lit up; a key you mostly typed with Shift shows its Shift characters; Romaji → Kana shows a mora strip, each romaji chunk above the kana it became (small っ and ん included), and lights the kana in your result on a kana chart.
 - **Mixed text:** when only some words were typed in the wrong layout, keeps the ones that already look right, shows every decision, and lets you reverse each.
+- **Paste in one tap:** a Paste button under the input box reads the clipboard and converts it; the text stays in your browser.
 - **Typed out, like a typewriter:** pasted text types itself into the result while the matching keys strike; Copy confirms with a check and a small "Copied" slip.
 - **Display settings:** Mode (System, Light, Dark), Paper (Parchment, Carbon Copy, Ledger Green, Blueprint, Kraft), each paper in light and dark, and Language, remembered on your device.
 - **In English, Thai and Japanese:** the interface follows your browser's language, with a manual choice in Display settings.

@@ -1,17 +1,17 @@
-# Graph Report - Oops-Wrong-Layout  (2026-12-07)
+# Graph Report - Oops-Wrong-Layout  (2026-12-08)
 
 ## Corpus Check
-- 46 files · ~52,290 words
+- 48 files · ~53,029 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 17 file(s) not represented in the graph (top: .woff2 11, (none) 4, .webmanifest 1)
+- Unclassified: 18 file(s) not represented in the graph (top: .woff2 11, (none) 5, .webmanifest 1)
 
 ## Summary
-- 431 nodes · 542 edges · 32 communities (27 shown, 5 thin omitted)
+- 443 nodes · 553 edges · 34 communities (28 shown, 6 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6798a3e7`
+- Built from commit: `d87f2fb8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -47,6 +47,7 @@
 - serve.mjs
 - phone-speed.spec.js
 - checks.yml
+- [1.0.0] - 2026-12-01
 
 ## God Nodes (most connected - your core abstractions)
 1. `Components` - 16 edges
@@ -75,7 +76,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (32 total, 5 thin omitted)
+## Communities (34 total, 6 thin omitted)
 
 ### Community 0 - "steps"
 Cohesion: 0.08
@@ -185,25 +186,29 @@ Nodes (3): measure(), measured(), PAGES
 Cohesion: 0.20
 Nodes (9): name, on, pull_request, push, workflow_dispatch, permissions, contents, branches (+1 more)
 
+### Community 32 - "[1.0.0] - 2026-12-01"
+Cohesion: 0.18
+Nodes (10): [1.0.0] - 2026-12-01, [1.1.0] - 2026-12-08, Added, Added, Changed, Changed, Changelog, Fixed (+2 more)
+
 ## Knowledge Gaps
 - **7 isolated node(s):** `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction`, `Keyboard layout tables`, `Layout Fix page` (+2 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 247 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 255 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Project standards` connect `Layout Engine and Project Rules` to `layouts.js`, `Project Docs and Agent Notes`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **What connects `Romaji-to-kana tests`, `Keyboard layout round-trip tests`, `Auto-detect conversion direction` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.07526881720430108 - nodes in this community are weakly interconnected._
-- **Why does `@playwright/test` connect `helpers.js` to `package.json`, `serve.mjs`, `phone-speed.spec.js`?**
+- **Why does `Design System: Oops/Wrong Layout` connect `Design System: Oops/Wrong Layout` to `Project Docs and Agent Notes`?**
   _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Should `Layout Fix Page Logic` be split into smaller, more focused modules?**
   _Cohesion score 0.1206896551724138 - nodes in this community are weakly interconnected._
-- **Why does `Design System: Oops/Wrong Layout` connect `Design System: Oops/Wrong Layout` to `Project Docs and Agent Notes`?**
+- **Why does `@playwright/test` connect `helpers.js` to `package.json`, `serve.mjs`, `phone-speed.spec.js`?**
   _High betweenness centrality (0.038) - this node is a cross-community bridge._
 - **Should `Project Docs and Agent Notes` be split into smaller, more focused modules?**
   _Cohesion score 0.09462365591397849 - nodes in this community are weakly interconnected._
