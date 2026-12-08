@@ -1,0 +1,410 @@
+{
+  "kana-data.js": {
+    "mtime": 1792756186.0268085,
+    "seen": 1792796627.811287,
+    "ast_hash": "632da904e9a519558859c37bfab7fb36",
+    "semantic_hash": "632da904e9a519558859c37bfab7fb36"
+  },
+  "kana.js": {
+    "mtime": 1796116134.5423179,
+    "seen": 1796116562.59985,
+    "ast_hash": "c81d3375330f21765c4d464f3f934ef2",
+    "semantic_hash": ""
+  },
+  "layouts.js": {
+    "mtime": 1796201241.3876758,
+    "seen": 1796201298.895444,
+    "ast_hash": "a6871f1f76162b88cc629a20cd6d4a51",
+    "semantic_hash": ""
+  },
+  "script.js": {
+    "mtime": 1796201241.388264,
+    "seen": 1796201298.895446,
+    "ast_hash": "73d5c7beb42305584ff72edaed194cee",
+    "semantic_hash": ""
+  },
+  "theme.js": {
+    "mtime": 1796137188.1338253,
+    "seen": 1796137633.71938,
+    "ast_hash": "74ad96f0d58693c03821958325db14ef",
+    "semantic_hash": ""
+  },
+  "NOTICE.md": {
+    "mtime": 1796138657.1441395,
+    "seen": 1796155101.486994,
+    "ast_hash": "b9cac362ab5cbc715a4aebf6a28779ec",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796639760.9680784,
+    "seen": 1796649526.619874,
+    "ast_hash": "63bf2f8acd6fe83885bc73303d7811de",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1796202905.2727675,
+    "seen": 1796202941.334347,
+    "ast_hash": "2244de4e26a16031a485127abbbd1fc2",
+    "semantic_hash": ""
+  },
+  "romaji.html": {
+    "mtime": 1796202905.2738256,
+    "seen": 1796202941.334348,
+    "ast_hash": "46ab8c3de22b9249213d2d1bc4ba5a73",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796676690.938905,
+    "seen": 1796677163.97568,
+    "ast_hash": "07639301b2a3d6ec864015dfaee706ca",
+    "semantic_hash": ""
+  },
+  ".impeccable/design.json": {
+    "mtime": 1794437301.2252717,
+    "seen": 1794437559.687815,
+    "ast_hash": "d364cf0d1d1c71ac3823ac2a818dc9c9",
+    "semantic_hash": ""
+  },
+  "typewriter.js": {
+    "mtime": 1796201241.3897326,
+    "seen": 1796201298.895461,
+    "ast_hash": "8c2994e8e5ddeadf93d50bd9bcb6743c",
+    "semantic_hash": ""
+  },
+  ".impeccable/surfaces/index-html.md": {
+    "mtime": 1794436333.5275927,
+    "seen": 1794436721.262969,
+    "ast_hash": "83a1293e514239c8430d2f9511a1713f",
+    "semantic_hash": ""
+  },
+  "DESIGN.md": {
+    "mtime": 1796201241.3759463,
+    "seen": 1796201298.895466,
+    "ast_hash": "032ce683f0108673e123fbd9d5929231",
+    "semantic_hash": ""
+  },
+  "PRODUCT.md": {
+    "mtime": 1796138657.144423,
+    "seen": 1796155101.486995,
+    "ast_hash": "4057fcc4de83a27d942c15d7bb8324a9",
+    "semantic_hash": ""
+  },
+  "custom-select.js": {
+    "mtime": 1796160135.5236478,
+    "seen": 1796200847.840321,
+    "ast_hash": "08dafc2b4290ea43f34a8a0f33336dab",
+    "semantic_hash": ""
+  },
+  "icons/apple-touch-icon.png": {
+    "mtime": 1794437292.6419332,
+    "seen": 1794437559.687833,
+    "ast_hash": "0264c26b43848631452a964019c87802",
+    "semantic_hash": ""
+  },
+  "icons/favicon-32.png": {
+    "mtime": 1794437292.5656497,
+    "seen": 1794437559.687834,
+    "ast_hash": "b1e7b1bca7cfe983066d1f98bc306ad6",
+    "semantic_hash": ""
+  },
+  "icons/favicon.svg": {
+    "mtime": 1794437291.576722,
+    "seen": 1794437559.687835,
+    "ast_hash": "1d7cfd374bd13099548709e6bcb6dcce",
+    "semantic_hash": ""
+  },
+  "icons/icon-512.png": {
+    "mtime": 1794437292.7230163,
+    "seen": 1794437559.687835,
+    "ast_hash": "53ba41eb8e003f15e556578a4907a499",
+    "semantic_hash": ""
+  },
+  "tests/engines.test.cjs": {
+    "mtime": 1796201241.389491,
+    "seen": 1796201298.895458,
+    "ast_hash": "8edc3b76b52ebc4a691000a374f21b3c",
+    "semantic_hash": ""
+  },
+  "ROADMAP.md": {
+    "mtime": 1796676690.9412098,
+    "seen": 1796677163.975688,
+    "ast_hash": "08705b8ab32bff238cf4d4384028bdeb",
+    "semantic_hash": ""
+  },
+  "STANDARDS.md": {
+    "mtime": 1796677910.0091472,
+    "seen": 1796677915.7676659,
+    "ast_hash": "1269362d8ff3726168739929831fcbed",
+    "semantic_hash": ""
+  },
+  "assets/preview.png": {
+    "mtime": 1795051214.4678555,
+    "seen": 1795076491.288224,
+    "ast_hash": "6ba4ee88fc17c8ac127b488ab116e87b",
+    "semantic_hash": ""
+  },
+  ".github/workflows/checks.yml": {
+    "mtime": 1796677781.750448,
+    "seen": 1796677915.7676249,
+    "ast_hash": "21a9fb9551ab669f095b6af910c782b4",
+    "semantic_hash": ""
+  },
+  "fonts/subset.py": {
+    "mtime": 1796138657.1513464,
+    "seen": 1796155101.486975,
+    "ast_hash": "0247370a839a1e640f78614afa0c2910",
+    "semantic_hash": ""
+  },
+  "fonts/OFL-MartianMono.txt": {
+    "mtime": 1796114404.9507847,
+    "seen": 1796114588.363643,
+    "ast_hash": "abf9dae1c80991606e5fb8e9a42070fe",
+    "semantic_hash": ""
+  },
+  "fonts/OFL-NotoSansHebrew.txt": {
+    "mtime": 1796114404.9509323,
+    "seen": 1796114588.363644,
+    "ast_hash": "7882143d530dbe277055ce240ee92558",
+    "semantic_hash": ""
+  },
+  "fonts/OFL-NotoSansJP.txt": {
+    "mtime": 1796114404.9512286,
+    "seen": 1796114588.3636448,
+    "ast_hash": "9e6561baca2756628871baf0c1e23539",
+    "semantic_hash": ""
+  },
+  "fonts/OFL-NotoSansThai.txt": {
+    "mtime": 1796114404.951544,
+    "seen": 1796114588.363646,
+    "ast_hash": "d7c94b25f07127276c3e513f9f9d2b33",
+    "semantic_hash": ""
+  },
+  "fonts/OFL-PublicSans.txt": {
+    "mtime": 1796114404.9517705,
+    "seen": 1796114588.363647,
+    "ast_hash": "6c7a59073b7b657f78cb8df70552c9a3",
+    "semantic_hash": ""
+  },
+  "offline.js": {
+    "mtime": 1796115360.6594234,
+    "seen": 1796115622.303176,
+    "ast_hash": "132fc4c0facc3f6e42c86eed71000686",
+    "semantic_hash": ""
+  },
+  "sw.js": {
+    "mtime": 1796138657.1573112,
+    "seen": 1796155101.4869828,
+    "ast_hash": "945fc8f0e1c156f4d9e1097a2dfe3161",
+    "semantic_hash": ""
+  },
+  "tests/site.test.cjs": {
+    "mtime": 1796202905.274429,
+    "seen": 1796202941.334323,
+    "ast_hash": "9dae2db4cc0166137efd087c16957eef",
+    "semantic_hash": ""
+  },
+  "icons/icon-192.png": {
+    "mtime": 1796115360.6584277,
+    "seen": 1796115622.303205,
+    "ast_hash": "cdfd1dbbafbbcdb0c3c0cf7bd4c985df",
+    "semantic_hash": ""
+  },
+  "fonts/OFL-NotoSans.txt": {
+    "mtime": 1796116639.3132777,
+    "seen": 1796135747.383996,
+    "ast_hash": "ead60c8cdf357c455cf69725c35c3b2d",
+    "semantic_hash": ""
+  },
+  "fonts/OFL-NotoSansArabic.txt": {
+    "mtime": 1796116639.3141487,
+    "seen": 1796135747.383997,
+    "ast_hash": "f319a2b8bcf8e25835957d7835f177b0",
+    "semantic_hash": ""
+  },
+  "fonts/OFL-NotoSansDevanagari.txt": {
+    "mtime": 1796116639.314599,
+    "seen": 1796135747.383998,
+    "ast_hash": "e13edde515de034b8074223fadcff8a9",
+    "semantic_hash": ""
+  },
+  "fonts/OFL-NotoSansSC.txt": {
+    "mtime": 1796136516.835304,
+    "seen": 1796137149.478393,
+    "ast_hash": "9e6561baca2756628871baf0c1e23539",
+    "semantic_hash": ""
+  },
+  "i18n.js": {
+    "mtime": 1796201241.3873293,
+    "seen": 1796201298.8954408,
+    "ast_hash": "c28856241509a4d1a0c386bafbbcc3a1",
+    "semantic_hash": ""
+  },
+  "fonts/OFL-NotoSansKR.txt": {
+    "mtime": 1796138657.1477334,
+    "seen": 1796155101.487005,
+    "ast_hash": "9e6561baca2756628871baf0c1e23539",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/bug-report.yml": {
+    "mtime": 1796155141.984943,
+    "seen": 1796155563.570086,
+    "ast_hash": "ae1f3c1d972ca1ace6c8370458c146ec",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/config.yml": {
+    "mtime": 1796155141.985217,
+    "seen": 1796155563.57009,
+    "ast_hash": "decd519734d7fae34e43ad1ae04f51c2",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/feature-request.yml": {
+    "mtime": 1796155141.98615,
+    "seen": 1796155563.570092,
+    "ast_hash": "7fd91f87694f7d77657a670e7cde38b8",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/wrong-mapping.yml": {
+    "mtime": 1796155141.9863677,
+    "seen": 1796155563.5700932,
+    "ast_hash": "43c8de0ebbbc12e83f2b067123d695b9",
+    "semantic_hash": ""
+  },
+  ".github/pull_request_template.md": {
+    "mtime": 1796155141.9865673,
+    "seen": 1796155563.5701098,
+    "ast_hash": "5425316eeace00aee7ec6b932f4e74e7",
+    "semantic_hash": ""
+  },
+  "CODE_OF_CONDUCT.md": {
+    "mtime": 1796155141.9870493,
+    "seen": 1796155563.570112,
+    "ast_hash": "5548c9f1cd24923f7a98f19301c11ba8",
+    "semantic_hash": ""
+  },
+  "CONTRIBUTING.md": {
+    "mtime": 1796201657.2586126,
+    "seen": 1796202329.9162629,
+    "ast_hash": "78f117a4c33e8d25366c4cedaef2f1b4",
+    "semantic_hash": ""
+  },
+  "SECURITY.md": {
+    "mtime": 1796155141.9885662,
+    "seen": 1796155563.570118,
+    "ast_hash": "4f9e36def1775fda9d541e822d68c100",
+    "semantic_hash": ""
+  },
+  "tests/browser/package.json": {
+    "mtime": 1796157787.2804062,
+    "seen": 1796159732.283656,
+    "ast_hash": "3646050efeef1a967f864188d970dcdb",
+    "semantic_hash": ""
+  },
+  "tests/browser/playwright.config.js": {
+    "mtime": 1796677781.7503145,
+    "seen": 1796677915.767638,
+    "ast_hash": "42abcae1eda41d236c9ac08440d98f1c",
+    "semantic_hash": ""
+  },
+  "tests/browser/specs/fonts-and-offline.spec.js": {
+    "mtime": 1796676690.9594922,
+    "seen": 1796677163.9756649,
+    "ast_hash": "600e33b12153d68f20a687203bb1be8a",
+    "semantic_hash": ""
+  },
+  "tests/browser/specs/helpers.js": {
+    "mtime": 1796201241.3890204,
+    "seen": 1796201298.895452,
+    "ast_hash": "a7e8f75bba959642e4c3e71d220f7faf",
+    "semantic_hash": ""
+  },
+  "tests/browser/specs/languages.spec.js": {
+    "mtime": 1796676690.9599252,
+    "seen": 1796677163.975667,
+    "ast_hash": "7358a9326fd199c3b4fb3d8fe21d7ad3",
+    "semantic_hash": ""
+  },
+  "tests/browser/specs/layout-fix.spec.js": {
+    "mtime": 1796676690.960656,
+    "seen": 1796677163.975668,
+    "ast_hash": "d859d70e12c0436404cffe898f418791",
+    "semantic_hash": ""
+  },
+  "tests/browser/specs/romaji.spec.js": {
+    "mtime": 1796676690.9625266,
+    "seen": 1796677163.975671,
+    "ast_hash": "e4eebd1c42dd7fbbb84da9f5659237a2",
+    "semantic_hash": ""
+  },
+  "tests/browser/specs/shortcuts.spec.js": {
+    "mtime": 1796649859.0329502,
+    "seen": 1796676414.132593,
+    "ast_hash": "987cc36b95be6bcba17f1e9292a2687f",
+    "semantic_hash": ""
+  },
+  "tests/browser/specs/url-and-detect.spec.js": {
+    "mtime": 1796676690.9629288,
+    "seen": 1796677163.9756732,
+    "ast_hash": "8c09b8c63c5e6a003502d281e01a8ceb",
+    "semantic_hash": ""
+  },
+  "tests/browser/specs/a11y.spec.js": {
+    "mtime": 1796677716.0644987,
+    "seen": 1796677915.767642,
+    "ast_hash": "e1ca3c72d7986e4ae45b5ff0b268fa81",
+    "semantic_hash": ""
+  },
+  "tests/bench.cjs": {
+    "mtime": 1796201241.388808,
+    "seen": 1796201298.895447,
+    "ast_hash": "720077b72d49ef0422496a85fc198a07",
+    "semantic_hash": ""
+  },
+  "tests/browser/specs/long-text.spec.js": {
+    "mtime": 1796676690.9620638,
+    "seen": 1796677163.975669,
+    "ast_hash": "80fd5f9e4a1d5aeaeac48e8097b4bc6f",
+    "semantic_hash": ""
+  },
+  "tests/browser/render-cards.mjs": {
+    "mtime": 1796677891.14957,
+    "seen": 1796677915.767639,
+    "ast_hash": "744d71f6af4ca7d73c5db3235584a56f",
+    "semantic_hash": ""
+  },
+  "assets/og/card.html": {
+    "mtime": 1796202905.2668993,
+    "seen": 1796202941.334337,
+    "ast_hash": "ec926be921f510f0fec771fbcbf1a3d4",
+    "semantic_hash": ""
+  },
+  "assets/og-fix.png": {
+    "mtime": 1796677893.3612907,
+    "seen": 1796677915.767679,
+    "ast_hash": "48caddc7797fbc7c8f58f3b07aaea5e3",
+    "semantic_hash": ""
+  },
+  "assets/og-kana.png": {
+    "mtime": 1796677893.4522116,
+    "seen": 1796677915.76768,
+    "ast_hash": "cceccc014a2cf1966da5643ff549a296",
+    "semantic_hash": ""
+  },
+  "tests/browser/specs/phone-speed.spec.js": {
+    "mtime": 1796649859.031862,
+    "seen": 1796676414.132591,
+    "ast_hash": "422f7522f541f0b9ea7d2389ad94dea9",
+    "semantic_hash": ""
+  },
+  "tests/browser/serve.mjs": {
+    "mtime": 1796677781.6947868,
+    "seen": 1796677915.767641,
+    "ast_hash": "7400e379b21d459094ae0f2138e14734",
+    "semantic_hash": ""
+  },
+  "tests/browser/package-lock.json": {
+    "mtime": 1796157787.2801502,
+    "seen": 1796159732.2836962,
+    "ast_hash": "dc76b2213742b39417d6db23eaa0992d",
+    "semantic_hash": ""
+  }
+}

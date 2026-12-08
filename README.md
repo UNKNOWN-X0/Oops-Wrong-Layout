@@ -129,6 +129,7 @@ The **Checks** workflow runs them, plus a syntax check of every script, on each 
 index.html          Layout Fix page
 romaji.html         Romaji → Kana page (its page script is inline)
 style.css           shared styling: five papers, each in light and dark
+version.js          the release version: the footer shows it, the offline cache is named after it
 i18n.js             interface strings in English, Thai and Japanese (both pages)
 theme.js            Display settings: Mode, Paper and Language
 custom-select.js    styled layout pickers (the hidden <select> keeps the value)
@@ -155,6 +156,7 @@ assets/og-*.png     share preview cards (og:image); assets/og/card.html is their
 | [PRODUCT.md](PRODUCT.md) | Who the tools are for and what they must never claim |
 | [DESIGN.md](DESIGN.md) | The visual system: tokens, type, components, motion |
 | [STANDARDS.md](STANDARDS.md) | Engineering and quality rules, and the definition of done |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each release |
 | [ROADMAP.md](ROADMAP.md) | Where the project is heading next, with an issue per item |
 | [NOTICE.md](NOTICE.md) | Third-party font and logo-glyph licences |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to report a problem or send a change |

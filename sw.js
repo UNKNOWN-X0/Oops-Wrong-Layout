@@ -1,8 +1,10 @@
 // sw.js — keeps both tools working offline. Every file the pages use is cached
 // on install; requests are answered from the cache at once and refreshed from
-// the network in the background, so a new release shows on the next visit
-// without a version bump. Bump CACHE only to drop files that no longer exist.
-const CACHE = "oops-wrong-layout-v1";
+// the network in the background, so a new release shows on the next visit.
+// The cache is named after the release (version.js), so a release also drops
+// files that no longer exist.
+importScripts("version.js");
+const CACHE = `oops-wrong-layout-${VERSION}`;
 const FILES = [
   "./",
   "index.html",
@@ -16,6 +18,7 @@ const FILES = [
   "custom-select.js",
   "typewriter.js",
   "script.js",
+  "version.js",
   "offline.js",
   "manifest.webmanifest",
   "icons/favicon.svg",

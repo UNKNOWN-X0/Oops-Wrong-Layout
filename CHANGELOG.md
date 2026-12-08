@@ -1,0 +1,60 @@
+# Changelog
+
+All notable changes to Oops/Wrong Layout are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Each release has an annotated tag `vX.Y.Z` and a GitHub release built from its entry. The version shown in the page footer comes from `version.js`.
+
+## [Unreleased]
+
+## [1.1.0] - 2026-12-08
+
+### Added
+
+- Share preview cards: links to either page unfurl with their own card in chat apps and social sites ([#60](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/60)).
+- The version number in the page footer, from one constant shared with the offline cache ([#52](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/52)).
+
+### Changed
+
+- Typing stays instant in long text: a keystroke in 100 KB took up to 1.7 s on the Romaji page and now takes 25 ms or less; on a phone-speed CPU, 20 KB stays under 50 ms ([#58](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/58), [#66](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/66)).
+- The mora strip shows the first 2,000 chunks and sums up the rest in one "+N more" chip ([#58](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/58)).
+- The result is drawn one line at a time, so only the line you are typing in changes ([#58](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/58)).
+
+### Fixed
+
+- The layout pickers' screen-reader names now include the home-row preview they show ([#57](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/57)).
+- Mixed text chips read their visible label first, then the hint ([#57](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/57)).
+- On the Blueprint paper in dark mode, legends on much-used keys meet 4.5:1 contrast (they were 3.6:1) ([#57](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/57)).
+
+Behind the scenes: browser tests for both pages in Chromium and WebKit, an accessibility audit and a speed guard now run on every pull request ([#56](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/56), [#68](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/68) to [#72](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/72)).
+
+## [1.0.0] - 2026-12-01
+
+The first release: everything in the first roadmap.
+
+### Added
+
+- **Fifteen layouts:** English (US QWERTY, Dvorak, Colemak), Thai (Kedmanee), German, Russian, Ukrainian, French, Spanish, Hebrew, Greek, Arabic, Persian, Hindi (InScript) and Korean (2-set), with dead keys for Greek, French, German and Spanish, and Korean syllables built from their keys ([#26](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/26), [#32](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/32), [#39](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/39)).
+- **Mixed text:** keeps the words that already look right and converts the rest, showing every decision so you can reverse it ([#37](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/37)).
+- **Auto-detect between two Latin layouts,** or a clear "can't tell" ([#38](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/38)).
+- **Interface in English, Thai and Japanese,** following the browser, with a choice in Display settings ([#36](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/36)).
+- **Install as an app and use offline** ([#21](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/21), [#41](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/41)).
+- **Shareable links** that open with the layout pair picked, never carrying your text ([#18](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/18)).
+- **Keyboard shortcuts:** ⌘/Ctrl+Enter copies, ⌘/Ctrl+Shift+S swaps ([#22](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/22)).
+- **Shift legends on the key map** for keys typed with Shift ([#17](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/17)).
+- **Mora strip:** each romaji chunk above the kana it became ([#24](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/24)).
+- **Bundled fonts** for every script, kanji and Hangul included, so the pages make no request to another site ([#16](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/16), [#34](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/34)).
+
+### Changed
+
+- Arabic لا is the B key, as Windows and macOS type it ([#33](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/33)).
+- konnichiwa and konbanwa are spelled with は wherever they stand as a word ([#23](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/23)).
+
+### Fixed
+
+- A trailing `nn` gives one ん, as IME typists expect ([#15](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/15)).
+- Key strikes follow the result through dead keys ([#31](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/31)).
+- Thai and Hebrew Shift rows match the real keyboards.
+
+[Unreleased]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.1.0...HEAD
+
+[1.1.0]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.0.0...v1.1.0
+
+[1.0.0]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/releases/tag/v1.0.0
