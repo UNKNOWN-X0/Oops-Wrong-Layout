@@ -51,6 +51,7 @@
       <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" /></symbol>
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" /></symbol>
     </svg>
 
     <header class="top">
@@ -113,6 +114,11 @@
             <span class="count" id="inCount"></span>
           </div>
           <textarea id="input" class="text-in" placeholder="Paste or type the garbled text" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+          <div class="paste-wrap">
+            <button id="pasteBtn" class="btn" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-paste" /></svg><span data-i18n="paste">Paste</span>
+            </button>
+          </div>
         </div>
         <div class="pane">
           <div class="pane-head">

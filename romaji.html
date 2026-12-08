@@ -46,6 +46,7 @@
       <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" /></symbol>
     </svg>
 
     <header class="top">
@@ -96,6 +97,11 @@
             <span class="count" id="inCount"></span>
           </div>
           <textarea id="romajiInput" class="text-in" placeholder="e.g. konnichiwa, kyuuto, kitte" data-i18n-attr="placeholder:kana.placeholder" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+          <div class="paste-wrap">
+            <button id="pasteBtn" class="btn" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-paste" /></svg><span data-i18n="paste">Paste</span>
+            </button>
+          </div>
         </div>
         <div class="pane">
           <div class="pane-head">
@@ -334,6 +340,7 @@
         });
       }
       wireCopy(copyBtn, () => writer.value, announce);
+      wirePaste(document.getElementById("pasteBtn"), romajiInput, announce);
       document.addEventListener("langchange", () => {
         writer.setPlaceholder(t("kana.outPlaceholder"));
         renderChart();

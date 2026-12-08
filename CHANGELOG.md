@@ -4,6 +4,10 @@ All notable changes to Oops/Wrong Layout are recorded here. The format follows [
 
 ## [Unreleased]
 
+### Added
+
+- A Paste button under each input box reads the clipboard in one tap and converts it; the text stays in your browser ([#50](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/50)).
+
 ## [1.3.0] - 2026-12-08
 
 ### Added

@@ -26,8 +26,6 @@ Show more of the mechanism, and fit how people actually type.
 
 **Download all fonts for offline use** (stated 2026-12-01, [#49](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/49)). A Display settings button caches the kanji and Hangul fonts (about 1 MB) that otherwise load on first use. *Done when* one tap makes every bundled font available offline, with a test.
 
-**Paste button for phones** (stated 2026-12-01, [#50](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/50)). One tap reads the clipboard locally into box A and converts. *Done when* on a phone one tap pastes and converts, and where the clipboard cannot be read the button is hidden or explains why.
-
 **More layouts, batch 2** (stated 2026-12-01, [#51](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/51)). Turkish, Italian, Portuguese, Czech, Bulgarian, Georgian, Thai Pattachote and Japanese kana input, read from xkeyboard-config. *Done when* all eight convert both ways with tests and the README lists them.
 
 **Native-speaker review of Thai and Japanese** (stated 2026-12-01, [#35](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/35)). The interface copy in both languages was written without a native speaker; have each reviewed and fix the strings in place. *Done when* both reviews are merged and the agreed product terms are in STANDARDS.md. Needs native speakers, so the owner arranges it.
