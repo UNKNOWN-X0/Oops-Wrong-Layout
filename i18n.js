@@ -119,6 +119,8 @@ const STRINGS = {
     "kana.rules.h": "Spelling rules",
     "kana.rules.p":
       "Doubled consonants become a small tsu (<code>kitte</code> → きって). ん is used before a consonant or at the end of a word; type <code>n'</code> for ん before a vowel or y (<code>gen'in</code> → げんいん), and a doubled n is ん before an n syllable (<code>kanna</code> → かんな). In katakana, repeated vowels contract into the long-vowel mark (<code>kyuuto</code> → キュート). <code>konnichiwa</code> and <code>konbanwa</code> are spelled with は, matching real usage.",
+    "kana.ime.p":
+      "Spellings from Japanese keyboards work too: <code>si</code> し, <code>tu</code> つ, <code>hu</code> ふ, <code>zya</code> じゃ, <code>thi</code> てぃ. Put <code>x</code> or <code>l</code> before a kana to make it small (<code>xa</code> → ぁ, <code>xtu</code> → っ). A hyphen straight after kana becomes ー (<code>ra-men</code> → ラーメン).",
     "kana.keys.p": 'Shortcut: <kbd class="mod">{mod}</kbd> <kbd>Enter</kbd> copies the result.',
     "kana.pinyin.h": "Why no pinyin → hanzi",
     "kana.pinyin.p":
@@ -231,6 +233,8 @@ const STRINGS = {
     "kana.rules.h": "กฎการสะกด",
     "kana.rules.p":
       "พยัญชนะซ้อนจะกลายเป็นสึตัวเล็ก (<code>kitte</code> → きって) ใช้ ん ก่อนพยัญชนะหรือท้ายคำ พิมพ์ <code>n'</code> เพื่อให้ได้ ん ก่อนสระหรือ y (<code>gen'in</code> → げんいん) และ n ซ้อนคือ ん ก่อนพยางค์ที่ขึ้นต้นด้วย n (<code>kanna</code> → かんな) ในคาตากานะ สระซ้ำจะย่อเป็นเครื่องหมายเสียงยาว (<code>kyuuto</code> → キュート) <code>konnichiwa</code> และ <code>konbanwa</code> สะกดด้วย は ตามการใช้จริง",
+    "kana.ime.p":
+      "พิมพ์แบบคีย์บอร์ดญี่ปุ่นก็ได้: <code>si</code> し, <code>tu</code> つ, <code>hu</code> ふ, <code>zya</code> じゃ, <code>thi</code> てぃ ใส่ <code>x</code> หรือ <code>l</code> ไว้หน้าคานะเพื่อให้เป็นตัวเล็ก (<code>xa</code> → ぁ, <code>xtu</code> → っ) ขีดกลางที่ตามหลังคานะทันทีจะกลายเป็น ー (<code>ra-men</code> → ラーメン)",
     "kana.keys.p": 'ปุ่มลัด: <kbd class="mod">{mod}</kbd> <kbd>Enter</kbd> คัดลอกผลลัพธ์',
     "kana.pinyin.h": "ทำไมไม่มีพินอิน → อักษรจีน",
     "kana.pinyin.p":
@@ -359,6 +363,8 @@ const STRINGS = {
     "kana.rules.h": "つづりのルール",
     "kana.rules.p":
       "子音が重なると小さい「っ」になります（<code>kitte</code> → きって）。ん は子音の前と語末で使われます。母音や y の前で ん にするには <code>n'</code> と打ちます（<code>gen'in</code> → げんいん）。n を重ねると、n で始まる音の前の ん になります（<code>kanna</code> → かんな）。カタカナでは、同じ母音が続くと長音符「ー」になります（<code>kyuuto</code> → キュート）。<code>konnichiwa</code> と <code>konbanwa</code> は、実際の書き方どおり「は」でつづります。",
+    "kana.ime.p":
+      "日本語入力のつづりも使えます: <code>si</code> し、<code>tu</code> つ、<code>hu</code> ふ、<code>zya</code> じゃ、<code>thi</code> てぃ。<code>x</code> か <code>l</code> を前に付けると小さいかなになります（<code>xa</code> → ぁ、<code>xtu</code> → っ）。かなのすぐ後のハイフンは「ー」になります（<code>ra-men</code> → ラーメン）。",
     "kana.keys.p": 'ショートカット: <kbd class="mod">{mod}</kbd> <kbd>Enter</kbd> で結果をコピーします。',
     "kana.pinyin.h": "ピンイン → 漢字がない理由",
     "kana.pinyin.p":

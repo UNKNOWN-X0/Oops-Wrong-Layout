@@ -78,9 +78,12 @@ konnichiwa  →  こんにちは
 kitte       →  きって      (doubled consonant → small っ)
 gen'in      →  げんいん    (apostrophe forces an explicit ん)
 kyuuto      →  キュート    (katakana contracts repeated vowels into ー)
+ra-men      →  ラーメン    (a hyphen straight after kana → ー)
 ```
 
-Handles the standard Hepburn conventions: doubled consonants → small tsu, ん before a consonant or at word-end (a trailing `nn` is also one ん), `n'` for an explicit ん before a vowel or y, a doubled `n` for ん before an n syllable (`kanna` → かんな), and — in katakana only — repeated vowels contract into the long-vowel mark.
+Handles the standard Hepburn conventions: doubled consonants → small tsu, ん before a consonant or at word-end (a trailing `nn` is also one ん), `n'` for an explicit ん before a vowel or y, a doubled `n` for ん before an n syllable (`kanna` → かんな), and — in katakana only — repeated vowels contract into the long-vowel mark. `tch` gives a small tsu too (`matcha` → まっちゃ).
+
+The spellings Japanese keyboards accept work as well, checked against the table of [Mozc](https://github.com/google/mozc), Google's open-source input method: `si` し, `tu` つ, `hu` ふ, `zya` じゃ, `thi` てぃ, `wi` うぃ, and small kana with `x` or `l` in front (`xa` ぁ, `xtu` っ). A hyphen straight after kana becomes ー, so `tanaka-san` gives たなかーさん, as it does in an input method; anywhere else (`3-4`) it stays a hyphen.
 
 **Why no Mandarin pinyin?** Kana conversion works because romaji → kana is a direct, one-to-one mapping. Pinyin isn't: a single syllable maps to several unrelated Chinese characters (`ma` → 妈 / 麻 / 马 / 骂, depending on tone and meaning), so a real converter needs a dictionary and a candidate picker — a genuinely different kind of tool, not an extension of this one.
 
@@ -140,7 +143,7 @@ sw.js               service worker: caches the site so it works offline
 manifest.webmanifest  install name, colours and icons
 script.js           Layout Fix wiring and the key map
 layouts.js          keyboard layout tables + conversion engine
-kana-data.js        Hepburn romaji → kana lookup table
+kana-data.js        romaji → kana lookup table (Hepburn and keyboard spellings)
 kana.js             romaji → kana conversion engine
 fonts/              bundled font subsets (Latin, Cyrillic, Greek, Thai, Hebrew, Arabic, Devanagari, kana, kanji, Hangul), their licences, and subset.py to rebuild them
 icons/              keycap logo: favicon.svg plus PNG sizes
