@@ -4,6 +4,8 @@ All notable changes to Oops/Wrong Layout are recorded here. The format follows [
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-29
+
 ### Added
 
 - Romaji → Kana accepts the spellings Japanese keyboards do: `thi`, `wi`, `jya` and more, small kana with `x` or `l` in front (`xa`, `xtu`), and `matcha` with its small っ ([#45](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/45)).
