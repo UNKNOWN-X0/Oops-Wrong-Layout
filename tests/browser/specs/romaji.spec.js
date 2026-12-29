@@ -24,6 +24,46 @@ test("keyboard spellings convert, and the strip shows them as typed (#45)", { ta
   expect(await strip(page)).toEqual(["pa>パ", "->ー", "thi>ティ", "->ー", "|xtu>ッ", "|>3", ">-", ">4"]);
 });
 
+const switchTo = (page, direction) => page.check(`input[name="direction"][value="${direction}"]`);
+
+test("Kana → Romaji: the direction switch turns the page round and back (#46)", { tag: "@layout" }, async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/romaji.html");
+  await paste(page, "#romajiInput", "konnichiwa kitte");
+  await switchTo(page, "romaji");
+  // the result moved into box A and reads back as what was typed
+  expect(await page.inputValue("#romajiInput")).toBe("こんにちは きって");
+  expect(await result(page, "kanaOutput")).toBe("konnichiwa kitte");
+  expect(await strip(page)).toEqual(["こんにちは>konnichiwa", "|き>ki", "っ>t", "て>te"]);
+  await expect(page.locator("#kanaTypeField")).toBeHidden();
+  await expect(page.locator("#inLabel")).toHaveText("A · Kana");
+  await expect(page.locator("#kanaOutput")).toHaveAttribute("lang", "ja-Latn");
+
+  await paste(page, "#romajiInput", "キュート 東京");
+  expect(await result(page, "kanaOutput")).toBe("kyuuto 東京");
+  await expect(page.locator("#chartKind")).toHaveText("Katakana"); // the chart follows the text's script
+  expect(await page.locator("#chart .cap.used .to").allTextContents()).toEqual(["キ", "ト"]);
+  await expect(page.locator("#status .warn")).toContainText("2"); // two kanji it can't read
+  await expectNoOverflow(page);
+
+  await switchTo(page, "kana");
+  await expect(page.locator("#kanaTypeField")).toBeVisible();
+  await expect(page.locator("#chartKind")).toHaveText("Hiragana");
+  expect(await result(page, "kanaOutput")).toBe("きゅうと 東京");
+  expect(errors).toEqual([]);
+});
+
+test("Kana → Romaji keeps its side names when the language changes (#46)", { tag: "@desktop-only" }, async ({ page }) => {
+  await page.goto("/romaji.html");
+  await switchTo(page, "romaji");
+  await page.click("#settingsBtn");
+  await page.click('label:has(input[name="lang"][value="th"])');
+  await expect(page.locator("#inLabel")).toHaveText("A · คานะ");
+  await expect(page.locator("#outLabel")).toHaveText("B · โรมาจิ");
+  await expect(page.locator("#romajiInput")).toHaveAttribute("placeholder", /こんにちは/);
+  await expect(page.locator("#kanaOutput")).toContainText("โรมาจิจะแสดงที่นี่");
+});
+
 test("the mora strip shows each chunk and always joins to the output", { tag: "@layout" }, async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/romaji.html");

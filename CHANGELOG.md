@@ -4,6 +4,10 @@ All notable changes to Oops/Wrong Layout are recorded here. The format follows [
 
 ## [Unreleased]
 
+### Added
+
+- Kana → Romaji: a Direction switch on the Romaji page reads hiragana and katakana back as Hepburn romaji (`キュート` → `kyuuto`), with the strip and the chart showing how ([#46](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/46)).
+
 ## [1.5.0] - 2026-12-29
 
 ### Added

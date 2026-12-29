@@ -106,3 +106,71 @@ function hepburn(word, kanaType) {
 
   return segments;
 }
+
+// ---------- the reverse direction: kana -> romaji ----------
+// Each kana's Hepburn spelling: the first one KANA_TABLE lists for it. ぢ and づ
+// are read ji and zu, so those two come back as じ and ず.
+const ROMAJI_OF = new Map([
+  ["ぢ", "ji"],
+  ["づ", "zu"],
+]);
+for (const [romaji, { hira }] of Object.entries(KANA_TABLE)) if (!ROMAJI_OF.has(hira)) ROMAJI_OF.set(hira, romaji);
+const WORD_OF = new Map(Object.entries(WORD_EXCEPTIONS).map(([romaji, { hira }]) => [hira, romaji]));
+
+// Katakana and hiragana sit at a fixed distance in Unicode; ー and the rest stay.
+const toHiragana = (text) => text.replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+
+function kanaToRomaji(input) {
+  return kanaSegments(input)
+    .map(([, romaji]) => romaji)
+    .join("");
+}
+
+// The conversion as [source, output] pairs, like romajiSegments.
+function kanaSegments(input) {
+  const segments = [];
+  // Words are runs of kana, so an exception matches only when it stands alone.
+  for (const [, word, other] of input.matchAll(/([ぁ-ゖァ-ヶー]+)|([^ぁ-ゖァ-ヶー]+)/g)) {
+    if (other) {
+      for (const ch of other) segments.push([ch, ch]);
+      continue;
+    }
+    const hira = toHiragana(word);
+    if (WORD_OF.has(hira)) segments.push([word, WORD_OF.get(hira)]);
+    else for (const segment of readKana(word, hira)) segments.push(segment);
+  }
+  return segments;
+}
+
+// One run of kana. っ and ん depend on what follows them, so they are filled in
+// on a second pass, from the end.
+function readKana(word, hira) {
+  const segments = [];
+  let vowel = null; // the vowel ー would lengthen
+  for (let i = 0; i < word.length; ) {
+    const len = ROMAJI_OF.has(hira.slice(i, i + 2)) && i + 1 < word.length ? 2 : 1;
+    const source = word.slice(i, i + len);
+    const kana = hira.slice(i, i + len);
+    i += len;
+    if (kana === "ー") {
+      // after ん or っ there is no vowel to repeat; a leading ー stays as it is
+      segments.push([source, vowel ?? (segments.length ? "-" : source)]);
+      continue;
+    }
+    const romaji = kana === "ん" ? "n" : (ROMAJI_OF.get(kana) ?? source);
+    segments.push([source, romaji]);
+    vowel = kana === "ん" || kana === "っ" || romaji === source ? null : romaji.at(-1);
+  }
+  let next = ""; // the romaji after this kana
+  for (let i = segments.length - 1; i >= 0; i--) {
+    const kana = toHiragana(segments[i][0]);
+    if (kana === "ん" && /^(?:[aiueoy]|n(?:$|'))/.test(next) && segments[i + 1]) {
+      segments[i][1] = "n'";
+    } else if (kana === "っ") {
+      if (next.startsWith("ch")) segments[i][1] = "t";
+      else if (SOKUON_CONSONANTS.has(next[0])) segments[i][1] = next[0];
+    }
+    next = segments[i][1];
+  }
+  return segments;
+}

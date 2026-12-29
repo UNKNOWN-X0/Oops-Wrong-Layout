@@ -24,7 +24,7 @@ Users visit either standalone page in a browser, enter or paste text, choose set
 
 ## Capabilities and Constraints
 
-- Two static pages: `index.html` (keyboard layout conversion) and `romaji.html` (romaji to kana).
+- Two static pages: `index.html` (keyboard layout conversion) and `romaji.html` (romaji to kana, and kana to romaji).
 - Vanilla HTML, CSS, and JavaScript; no build step or runtime dependencies.
 - Installable as a web app (manifest plus a service worker) and usable offline; pages opened from disk work without it.
 - Existing conversion engines, supported layouts, and conversion behavior are product functionality to preserve.

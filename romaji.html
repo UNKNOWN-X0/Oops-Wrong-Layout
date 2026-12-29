@@ -77,11 +77,18 @@
     <main>
       <div class="intro reveal" style="--r: 0">
         <h1 data-i18n="kana.h1">Romaji → Kana</h1>
-        <p data-i18n="kana.intro">Type Japanese in romaji, get hiragana or katakana back. Sokuon, ん and long vowels are handled automatically.</p>
+        <p data-i18n="kana.intro">Type Japanese in romaji, get hiragana or katakana back. Sokuon, ん and long vowels are handled automatically. Switch direction to read kana as romaji.</p>
       </div>
 
       <div class="controls reveal" style="--r: 1">
-        <div class="field" role="radiogroup" aria-labelledby="kanaTypeLabel">
+        <div class="field" role="radiogroup" aria-labelledby="directionLabel">
+          <span class="label" id="directionLabel" data-i18n="kana.direction">Direction</span>
+          <div class="segmented">
+            <label><input type="radio" name="direction" value="kana" checked /><span data-i18n="kana.h1">Romaji → Kana</span></label>
+            <label><input type="radio" name="direction" value="romaji" /><span data-i18n="rev.h1">Kana → Romaji</span></label>
+          </div>
+        </div>
+        <div class="field" id="kanaTypeField" role="radiogroup" aria-labelledby="kanaTypeLabel">
           <span class="label" id="kanaTypeLabel" data-i18n="kana.output">Output</span>
           <div class="segmented">
             <label><input type="radio" name="kanaType" value="hiragana" checked /><span data-i18n="kana.hira">Hiragana ひらがな</span></label>
@@ -93,7 +100,7 @@
       <div class="panes reveal" style="--r: 2">
         <div class="pane">
           <div class="pane-head">
-            <label for="romajiInput" data-i18n="kana.paneA">A · Romaji</label>
+            <label id="inLabel" for="romajiInput" data-i18n="kana.paneA">A · Romaji</label>
             <span class="count" id="inCount"></span>
           </div>
           <textarea id="romajiInput" class="text-in" placeholder="e.g. konnichiwa, kyuuto, kitte" data-i18n-attr="placeholder:kana.placeholder" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
@@ -141,6 +148,7 @@
           <h2 data-i18n="kana.rules.h">Spelling rules</h2>
           <p data-i18n-html="kana.rules.p"></p>
           <p data-i18n-html="kana.ime.p"></p>
+          <p data-i18n-html="rev.p"></p>
           <p data-i18n-html="kana.keys.p"></p>
         </div>
         <div>
@@ -168,7 +176,11 @@
       const chart = document.getElementById("chart");
       const status = document.getElementById("status");
       const announce = document.getElementById("announce");
+      const output = document.getElementById("kanaOutput");
       const kanaType = () => document.querySelector('input[name="kanaType"]:checked').value;
+      const reverse = () => document.querySelector('input[name="direction"]:checked').value === "romaji";
+      // The chart's script: the chosen output, or in reverse whichever the text uses more.
+      let chartType = kanaType();
 
       // Gojūon chart: one column per consonant group, one row per vowel.
       const GROUPS = [
@@ -192,7 +204,7 @@
       const cells = [];
 
       function renderChart() {
-        const key = kanaType() === "katakana" ? "kata" : "hira";
+        const key = chartType === "katakana" ? "kata" : "hira";
         const nodes = [document.createElement("span")];
         for (const [g] of GROUPS) {
           const ax = document.createElement("span");
@@ -237,11 +249,11 @@
         cell.classList.add("strike");
       }
 
-      let outChars = [];
+      let outChars = []; // the kana struck as each output character is typed
       const writer = createTypewriter(document.getElementById("kanaOutput"), {
         placeholder: t("kana.outPlaceholder"),
         onStroke: (start, end) => {
-          for (let i = start; i < end; i++) strike(outChars[i]);
+          for (let i = start; i < end; i++) for (const ch of outChars[i] ?? "") strike(ch);
         },
       });
 
@@ -266,12 +278,17 @@
       // tens of thousands of chips, and drawing them made long text slow to type into.
       const mora = document.getElementById("mora");
       const MORA_MAX = 2000;
-      function renderMora(segments) {
+      const unread = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/u; // Japanese the reverse can't read
+      function renderMora(segments, rev) {
+        if (mora.classList.toggle("rev", rev) !== mora._rev) {
+          mora._rev = rev;
+          mora.replaceChildren(); // the chips' languages swap sides
+        }
         let count = 0;
         let hidden = 0;
         let gap = false;
-        for (const [romaji, kana] of segments) {
-          if (/^\s$/.test(romaji)) {
+        for (const [source, made] of segments) {
+          if (/^\s$/.test(source)) {
             gap = count > 0;
             continue;
           }
@@ -279,21 +296,22 @@
             hidden++;
             continue;
           }
-          const same = romaji === kana;
-          const kind = (same ? (/[a-z']/i.test(romaji) ? "latin" : "pass") : "") + (gap ? " word" : "");
+          const same = source === made;
+          const kind = (same ? ((rev ? unread : /[a-z']/i).test(source) ? "latin" : "pass") : "") + (gap ? " word" : "");
           gap = false;
           let li = mora.children[count++];
           if (!li) {
             li = document.createElement("li");
-            li.innerHTML = '<span class="r"></span><span class="k" lang="ja"></span>';
+            li.innerHTML = '<span class="r"></span><span class="k"></span>';
+            li.querySelector(rev ? ".r" : ".k").lang = "ja";
             mora.append(li);
           }
-          const key = `${kind}\u0000${romaji}\u0000${kana}`;
+          const key = `${kind}\u0000${source}\u0000${made}`;
           if (li._key === key) continue;
           li._key = key;
           li.className = kind.trim();
-          li.querySelector(".r").textContent = same && kind.startsWith("pass") ? "\u00a0" : romaji;
-          li.querySelector(".k").textContent = kana;
+          li.querySelector(".r").textContent = same && kind.startsWith("pass") ? "\u00a0" : source;
+          li.querySelector(".k").textContent = made;
         }
         if (hidden) {
           let more = mora.children[count++];
@@ -308,26 +326,58 @@
 
       function convert({ animate = false } = {}) {
         const text = romajiInput.value;
+        const rev = reverse();
         // the strip and the output come from the same segments, so they always agree
-        const segments = text ? romajiSegments(text, kanaType()) : [];
-        const result = segments.map(([, kana]) => kana).join("");
-        renderMora(segments);
-        outChars = Array.from(result);
+        const segments = !text ? [] : rev ? kanaSegments(text) : romajiSegments(text, kanaType());
+        const result = segments.map(([, made]) => made).join("");
+        const kana = rev ? text : result; // the side the chart lights
+        const type = !rev
+          ? kanaType()
+          : (text.match(/[ァ-ヶ]/g) || []).length > (text.match(/[ぁ-ゖ]/g) || []).length
+            ? "katakana"
+            : "hiragana";
+        if (type !== chartType) {
+          chartType = type;
+          renderChart();
+        }
+        renderMora(segments, rev);
+        // in reverse a kana is struck with the first letter of its romaji
+        outChars = rev ? segments.flatMap(([source, made]) => Array.from(made, (_, i) => (i ? "" : source))) : Array.from(result);
         lookup = byKana();
         writer.set(result, { animate });
         document.getElementById("inCount").textContent = t("chars", Array.from(text).length);
         document.getElementById("outCount").textContent = t("chars", outChars.length);
         copyBtn.disabled = !result;
-        updateHeat(result);
+        updateHeat(kana);
         if (!text) {
-          status.innerHTML = `<span class="message">${t("kana.empty")}</span>`;
+          status.innerHTML = `<span class="message">${t(rev ? "rev.empty" : "kana.empty")}</span>`;
         } else {
-          const leftover = (result.match(/[a-z]/gi) || []).length;
+          const leftover = (result.match(rev ? new RegExp(unread, "gu") : /[a-z]/gi) || []).length;
+          const count = rev ? (text.match(/[ぁ-ゖァ-ヶー]/g) || []).length : outChars.length;
           status.innerHTML =
-            `<span class="lead">${t("kana.count")} <b>${outChars.length}</b></span>` +
-            `<span class="${leftover ? "warn" : ""}">${t("kana.latin")} <b>${leftover}</b></span>` +
+            `<span class="lead">${t("kana.count")} <b>${count}</b></span>` +
+            `<span class="${leftover ? "warn" : ""}">${t(rev ? "rev.left" : "kana.latin")} <b>${leftover}</b></span>` +
             `<span class="rule">${t("kana.rule")}</span>`;
         }
+      }
+
+      // Everything on the page that names a side, set for the chosen direction.
+      function applyDirection() {
+        const rev = reverse();
+        const label = (id, key) => {
+          const el = document.getElementById(id);
+          el.dataset.i18n = key; // so a language change keeps the right side's name
+          el.textContent = t(key);
+        };
+        label("inLabel", rev ? "rev.paneA" : "kana.paneA");
+        label("outLabel", rev ? "rev.paneB" : "kana.paneB");
+        document.getElementById("kanaTypeField").hidden = rev;
+        romajiInput.placeholder = t(rev ? "rev.placeholder" : "kana.placeholder");
+        romajiInput.lang = rev ? "ja" : "ja-Latn";
+        output.lang = rev ? "ja-Latn" : "ja";
+        mora.setAttribute("aria-label", t(rev ? "rev.moraAria" : "kana.moraAria"));
+        chart.setAttribute("aria-label", t(rev ? "rev.chartAria" : "kana.chartAria"));
+        writer.setPlaceholder(t(rev ? "rev.outPlaceholder" : "kana.outPlaceholder"));
       }
 
       romajiInput.addEventListener("input", (e) => {
@@ -335,18 +385,24 @@
         convert({ animate: !single && !String(e.inputType).startsWith("delete") });
       });
       for (const radio of document.querySelectorAll('input[name="kanaType"]')) {
+        radio.addEventListener("change", () => convert({ animate: true }));
+      }
+      for (const radio of document.querySelectorAll('input[name="direction"]')) {
         radio.addEventListener("change", () => {
-          renderChart();
+          // the result becomes the text to convert, so switching goes back, as Swap does on Layout Fix
+          if (writer.value) romajiInput.value = writer.value;
+          applyDirection();
           convert({ animate: true });
         });
       }
       wireCopy(copyBtn, () => writer.value, announce);
       wirePaste(document.getElementById("pasteBtn"), romajiInput, announce);
       document.addEventListener("langchange", () => {
-        writer.setPlaceholder(t("kana.outPlaceholder"));
+        applyDirection();
         renderChart();
         convert();
       });
+      applyDirection();
       renderChart();
       convert();
     </script>

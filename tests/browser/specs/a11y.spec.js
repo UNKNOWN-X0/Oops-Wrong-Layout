@@ -45,6 +45,9 @@ for (const lang of ["en", "th", "ja"]) {
         await page.goto("/romaji.html");
         await paste(page, "#romajiInput", "kitte to shinbun qx"); // mora strip with a Latin chip
         expect(await findings(page)).toEqual([]);
+        await page.check('input[name="direction"][value="romaji"]');
+        await paste(page, "#romajiInput", "きって 東京"); // the reverse strip with a kanji chip
+        expect(await findings(page)).toEqual([]);
       });
     });
   }

@@ -590,6 +590,9 @@ h1 {
   max-width: 300px;
   min-width: 0;
 }
+.field[hidden] {
+  display: none; /* .field's flex would otherwise override the hidden attribute */
+}
 .label,
 .field label {
   font: 500 11px var(--mono);
@@ -1152,6 +1155,15 @@ kbd {
 .mora .k {
   font: 18px/1.35 var(--script), var(--ui), sans-serif;
   color: var(--ink);
+}
+/* Kana → Romaji: the kana on top is the larger line, the romaji under it the small one */
+.mora.rev .r {
+  font: 18px/1.35 var(--script), var(--ui), sans-serif;
+  color: var(--ink);
+}
+.mora.rev .k {
+  font: 500 11px var(--mono);
+  color: var(--muted);
 }
 .mora li.latin .r,
 .mora li.latin .k {
