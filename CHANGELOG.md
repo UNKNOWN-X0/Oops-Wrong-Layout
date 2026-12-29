@@ -4,22 +4,16 @@ All notable changes to Oops/Wrong Layout are recorded here. The format follows [
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-29
+
 ### Added
 
 - Romaji → Kana accepts the spellings Japanese keyboards do: `thi`, `wi`, `jya` and more, small kana with `x` or `l` in front (`xa`, `xtu`), and `matcha` with its small っ ([#45](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/45)).
-
-### Changed
-
-- On the Romaji page, a hyphen straight after kana becomes ー (`ra-men` → ラーメン), so `tanaka-san` now gives たなかーさん ([#45](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/45)).
-
-## [1.4.0] - 2026-12-29
-
-### Added
-
 - A Paste button under each input box reads the clipboard in one tap and converts it; the text stays in your browser ([#50](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/50)).
 
 ### Changed
 
+- On the Romaji page, a hyphen straight after kana becomes ー (`ra-men` → ラーメン), so `tanaka-san` now gives たなかーさん ([#45](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/45)).
 - The Thai interface reads more naturally after a native speaker's review: keyboard layouts (ผังแป้นพิมพ์) and keys (ปุ่ม) now have separate words, and Layout Fix is called แก้พิมพ์ผิดภาษา ([#77](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/pull/77)).
 
 ### Fixed
@@ -100,9 +94,9 @@ The first release, as Layout Fix.
 - **Romaji → Kana** converts typed Japanese romaji into hiragana or katakana.
 - Static HTML, CSS and JavaScript, with no build step or package to install.
 
-[Unreleased]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.5.0...HEAD
 
-[1.4.0]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.3.0...v1.4.0
+[1.5.0]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.3.0...v1.5.0
 
 [1.3.0]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.2.0...v1.3.0
 
