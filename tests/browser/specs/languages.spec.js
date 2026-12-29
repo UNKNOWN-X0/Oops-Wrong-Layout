@@ -24,7 +24,7 @@ const leftovers = (page) =>
 // second context by hand next to the default one doubled the browsers and its
 // close stalled WebKit under load (#62).
 for (const [locale, lang, title] of [
-  ["th-TH", "th", "แก้แป้นผิดภาษา"],
+  ["th-TH", "th", "แก้พิมพ์ผิดภาษา"],
   ["ja-JP", "ja", "配列ミス修正"],
   ["en-GB", "en", "Layout Fix"],
 ]) {
@@ -53,14 +53,14 @@ test.describe("manual choice", () => {
     await paste(page, "#input", "l;ylfu");
     await page.click("#settingsBtn");
     await page.click('label:has(input[name="lang"][value="th"])');
-    await expect(page.locator("h1")).toHaveText("แก้แป้นผิดภาษา");
+    await expect(page.locator("h1")).toHaveText("แก้พิมพ์ผิดภาษา");
     expect(await page.inputValue("#input")).toBe("l;ylfu");
     expect(await result(page)).toBe("สวัสดี");
     await expect(page.locator("#toLayoutBtn .select-value")).toHaveText("ไทย (เกษมณี)");
     await expect(page.locator("#status")).toContainText("แปลงแล้ว");
     await expect(page.locator("#langLabel")).toHaveText("ภาษา");
     await page.reload();
-    await expect(page.locator("h1")).toHaveText("แก้แป้นผิดภาษา");
+    await expect(page.locator("h1")).toHaveText("แก้พิมพ์ผิดภาษา");
     await page.click("#settingsBtn");
     await page.click('label:has(input[name="lang"][value="auto"])');
     await expect(page.locator("h1")).toHaveText("Layout Fix");
