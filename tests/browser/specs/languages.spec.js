@@ -45,6 +45,27 @@ for (const [locale, lang, title] of [
   });
 }
 
+// A label that wraps fills its 44 px button from edge to edge (#78). 360 px is
+// the narrowest common phone.
+for (const lang of ["en", "th", "ja"]) {
+  test.describe(`narrow phone, ${lang}`, () => {
+    test.use({ locale: lang, viewport: { width: 360, height: 800 } });
+    test(`every button label in the controls row stays on one line (${lang})`, { tag: "@desktop-only" }, async ({ page }) => {
+      await page.goto("/index.html?from=us&to=thai");
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      for (const id of ["#autoBtn", "#mixedBtn"]) {
+        const label = await page.locator(id).evaluate((el) => {
+          const text = document.createRange();
+          text.selectNodeContents(el);
+          return text.getBoundingClientRect().height;
+        });
+        expect(label, `${id} label height`).toBeLessThan(30); // one line is 17 to 23 px, two are 34 or more
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    });
+  });
+}
+
 test.describe("manual choice", () => {
   test.use({ locale: "en-US" });
   test("a manual language applies live, keeps the text, persists, and Auto undoes it", { tag: "@desktop-only" }, async ({ page }) => {
