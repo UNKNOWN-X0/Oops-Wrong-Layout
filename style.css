@@ -749,6 +749,7 @@ h1 {
   background: var(--surface);
   color: var(--ink);
   font: 500 15px var(--ui);
+  white-space: nowrap; /* a row of buttons wraps between buttons, never inside a label */
   cursor: pointer;
   transition:
     border-color 0.15s,

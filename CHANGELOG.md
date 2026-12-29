@@ -8,6 +8,10 @@ All notable changes to Oops/Wrong Layout are recorded here. The format follows [
 
 - A Paste button under each input box reads the clipboard in one tap and converts it; the text stays in your browser ([#50](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/50)).
 
+### Fixed
+
+- On phones, the Auto-detect and Mixed text labels stay on one line in every language; Mixed text moves to its own row when both don't fit ([#78](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/78)).
+
 ## [1.3.0] - 2026-12-08
 
 ### Added
