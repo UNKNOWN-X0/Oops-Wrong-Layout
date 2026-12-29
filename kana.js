@@ -115,6 +115,7 @@ const ROMAJI_OF = new Map([
   ["づ", "zu"],
 ]);
 for (const [romaji, { hira }] of Object.entries(KANA_TABLE)) if (!ROMAJI_OF.has(hira)) ROMAJI_OF.set(hira, romaji);
+const SMALL_KANA = new Set("ぁぃぅぇぉゃゅょゎ"); // the second kana of every two-kana entry
 const WORD_OF = new Map(Object.entries(WORD_EXCEPTIONS).map(([romaji, { hira }]) => [hira, romaji]));
 
 // Katakana and hiragana sit at a fixed distance in Unicode; ー and the rest stay.
@@ -126,19 +127,28 @@ function kanaToRomaji(input) {
     .join("");
 }
 
-// The conversion as [source, output] pairs, like romajiSegments.
+// The conversion as [source, output] pairs, like romajiSegments. The words of
+// the last call are kept, so a keystroke in a long text reads only the word it
+// changed; callers must not edit the pairs.
+let lastWords = new Map();
 function kanaSegments(input) {
   const segments = [];
+  const words = new Map();
   // Words are runs of kana, so an exception matches only when it stands alone.
   for (const [, word, other] of input.matchAll(/([ぁ-ゖァ-ヶー]+)|([^ぁ-ゖァ-ヶー]+)/g)) {
     if (other) {
       for (const ch of other) segments.push([ch, ch]);
       continue;
     }
-    const hira = toHiragana(word);
-    if (WORD_OF.has(hira)) segments.push([word, WORD_OF.get(hira)]);
-    else for (const segment of readKana(word, hira)) segments.push(segment);
+    let read = words.get(word) ?? lastWords.get(word);
+    if (!read) {
+      const hira = toHiragana(word);
+      read = WORD_OF.has(hira) ? [[word, WORD_OF.get(hira)]] : readKana(word, hira);
+    }
+    words.set(word, read);
+    for (const segment of read) segments.push(segment);
   }
+  lastWords = words;
   return segments;
 }
 
@@ -148,10 +158,10 @@ function readKana(word, hira) {
   const segments = [];
   let vowel = null; // the vowel ー would lengthen
   for (let i = 0; i < word.length; ) {
-    const len = ROMAJI_OF.has(hira.slice(i, i + 2)) && i + 1 < word.length ? 2 : 1;
-    const source = word.slice(i, i + len);
-    const kana = hira.slice(i, i + len);
-    i += len;
+    const pair = SMALL_KANA.has(hira[i + 1]) && ROMAJI_OF.has(hira[i] + hira[i + 1]);
+    const kana = pair ? hira[i] + hira[i + 1] : hira[i];
+    const source = pair ? word[i] + word[i + 1] : word[i];
+    i += kana.length;
     if (kana === "ー") {
       // after ん or っ there is no vowel to repeat; a leading ー stays as it is
       segments.push([source, vowel ?? (segments.length ? "-" : source)]);
@@ -163,10 +173,10 @@ function readKana(word, hira) {
   }
   let next = ""; // the romaji after this kana
   for (let i = segments.length - 1; i >= 0; i--) {
-    const kana = toHiragana(segments[i][0]);
-    if (kana === "ん" && /^(?:[aiueoy]|n(?:$|'))/.test(next) && segments[i + 1]) {
+    const kana = segments[i][0];
+    if ((kana === "ん" || kana === "ン") && /^(?:[aiueoy]|n(?:$|'))/.test(next) && segments[i + 1]) {
       segments[i][1] = "n'";
-    } else if (kana === "っ") {
+    } else if (kana === "っ" || kana === "ッ") {
       if (next.startsWith("ch")) segments[i][1] = "t";
       else if (SOKUON_CONSONANTS.has(next[0])) segments[i][1] = next[0];
     }

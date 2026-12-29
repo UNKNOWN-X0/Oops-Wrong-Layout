@@ -341,19 +341,21 @@
           renderChart();
         }
         renderMora(segments, rev);
-        // in reverse a kana is struck with the first letter of its romaji
-        outChars = rev ? segments.flatMap(([source, made]) => Array.from(made, (_, i) => (i ? "" : source))) : Array.from(result);
+        // in reverse a kana is struck with the first letter of its romaji; only the
+        // animation strikes, so plain typing in long text skips building the list
+        outChars = !rev ? Array.from(result) : animate ? segments.flatMap(([source, made]) => Array.from(made, (_, i) => (i ? "" : source))) : [];
+        const outCount = rev ? Array.from(result).length : outChars.length;
         lookup = byKana();
         writer.set(result, { animate });
         document.getElementById("inCount").textContent = t("chars", Array.from(text).length);
-        document.getElementById("outCount").textContent = t("chars", outChars.length);
+        document.getElementById("outCount").textContent = t("chars", outCount);
         copyBtn.disabled = !result;
         updateHeat(kana);
         if (!text) {
           status.innerHTML = `<span class="message">${t(rev ? "rev.empty" : "kana.empty")}</span>`;
         } else {
           const leftover = (result.match(rev ? new RegExp(unread, "gu") : /[a-z]/gi) || []).length;
-          const count = rev ? (text.match(/[ぁ-ゖァ-ヶー]/g) || []).length : outChars.length;
+          const count = rev ? (text.match(/[ぁ-ゖァ-ヶー]/g) || []).length : outCount;
           status.innerHTML =
             `<span class="lead">${t("kana.count")} <b>${count}</b></span>` +
             `<span class="${leftover ? "warn" : ""}">${t(rev ? "rev.left" : "kana.latin")} <b>${leftover}</b></span>` +
