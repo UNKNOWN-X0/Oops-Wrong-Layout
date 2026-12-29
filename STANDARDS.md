@@ -85,6 +85,7 @@ These hold for every feature, old or new.
 
 - **Every interface string lives in `i18n.js`**, in English, Thai and Japanese. Markup names its string with `data-i18n`, `data-i18n-html` or `data-i18n-attr`; scripts call `t(key)`. A new string gets all three languages in the same change (English is the fallback, never a silent gap), and dynamic text re-renders on `langchange`. Brand and paper names stay in English.
 - Use the product's terms: **Typed as / Should have been**, **Layout Fix**, **Romaji → Kana**, **key map**, **kana chart**, **Display settings**, **Mode**, **Paper**.
+- Thai product terms: Layout Fix = **แก้พิมพ์ผิดภาษา**, Typed as = **ผังที่ใช้**, Should have been = **ผังที่ต้องการ**, key map = **ผังปุ่มบนแป้นพิมพ์**, kana chart = **ตารางคานะ**, mora strip = **แถบโมรา** (โรมาจิแต่ละช่วงเหนือคานะ), Display settings = **ตั้งค่าการแสดงผล**, Mixed text = **ข้อความปนภาษา**; keep keyboard-layout names distinct from physical keyboards. Use **ปุ่มเติมเครื่องหมาย (dead key)** and **สึตัวเล็ก (っ)** in explanatory copy.
 - Controls name their action ("Copy", "Swap layouts", "Auto-detect direction"). Messages name the problem and the way forward.
 - Make no claims the engines cannot back (see Product invariants).
 
