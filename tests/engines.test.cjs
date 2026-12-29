@@ -14,8 +14,8 @@ for (const file of ["layouts.js", "kana-data.js", "kana.js"]) {
   // const/function declarations stay in the script scope; expose what we need.
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
 }
-const { LAYOUTS, SLOTS, convertText, convertMixed, latinDirection, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS } = vm.runInContext(
-  "({ LAYOUTS, SLOTS, convertText, convertMixed, latinDirection, keyUsage, scriptScore, romajiToKana, romajiSegments, KANA_TABLE, SOKUON_CONSONANTS })",
+const { LAYOUTS, SLOTS, convertText, convertMixed, latinDirection, keyUsage, scriptScore, romajiToKana, romajiSegments, kanaToRomaji, kanaSegments, KANA_TABLE, SOKUON_CONSONANTS } = vm.runInContext(
+  "({ LAYOUTS, SLOTS, convertText, convertMixed, latinDirection, keyUsage, scriptScore, romajiToKana, romajiSegments, kanaToRomaji, kanaSegments, KANA_TABLE, SOKUON_CONSONANTS })",
   sandbox,
 );
 const keys = Object.keys(LAYOUTS);
@@ -469,6 +469,62 @@ test("mora segments always join back to the input and to the output (seeded)", (
       assert.equal(pairs.map(([, k]) => k).join(""), romajiToKana(text, type), JSON.stringify(text));
       assert.ok(pairs.every(([r]) => r.length > 0), "no empty chunk");
     }
+  }
+});
+
+// Kana → Romaji (#46)
+test("kana → romaji reads Hepburn, in either script", () => {
+  for (const [kana, romaji] of [
+    ["こんにちは", "konnichiwa"],
+    ["コンバンハ", "konbanwa"],
+    ["キュート", "kyuuto"],
+    ["きって", "kitte"],
+    ["まっちゃ", "matcha"],
+    ["ざっし", "zasshi"],
+    ["しんぶん", "shinbun"],
+    ["げんいん", "gen'in"],
+    ["かんや", "kan'ya"],
+    ["かんな", "kanna"],
+    ["ラーメン", "raamen"],
+    ["パーティー", "paathii"],
+    ["アーー", "aaa"],
+    ["ふじさん", "fujisan"],
+    ["つづく はなぢ", "tsuzuku hanaji"],
+    ["あっ", "axtu"],
+    ["んー", "n-"],
+    ["んん", "n'n"],
+    ["っっか", "kkka"],
+  ]) {
+    assert.equal(kanaToRomaji(kana), romaji, kana);
+  }
+});
+
+test("kana → romaji: the は words match only as whole words; anything else passes through", () => {
+  assert.equal(kanaToRomaji("こんにちは、せんせい！"), "konnichiwa、sensei！");
+  assert.equal(kanaToRomaji("こんにちはせんせい"), "konnichihasensei");
+  assert.equal(kanaToRomaji("東京タワー 3-4 ok"), "東京tawaa 3-4 ok");
+  assert.equal(kanaToRomaji("ーゐ"), "ーゐ");
+  assert.equal(kanaToRomaji(""), "");
+});
+
+test("kana → romaji → kana gives the same kana (every table entry, words, seeded text)", () => {
+  const lossy = /[ぢづ]/; // read ji and zu
+  for (const { hira, kata } of Object.values(KANA_TABLE)) {
+    if (lossy.test(hira)) continue;
+    assert.equal(romajiToKana(kanaToRomaji(hira), "hiragana"), hira);
+    assert.equal(romajiToKana(kanaToRomaji(kata), "katakana"), kata);
+  }
+  for (const word of ["kitte", "zasshi", "shinbun", "gen'in", "kanna", "hon", "kyouto", "okaasan", "konnichiwa", "konbanwa", "matcha", "tsukue"]) {
+    assert.equal(kanaToRomaji(romajiToKana(word, "hiragana")), word);
+    assert.equal(kanaToRomaji(romajiToKana(word, "katakana")), word);
+  }
+  const random = rng(46);
+  const units = [...new Set(Object.values(KANA_TABLE).map((e) => e.hira))].filter((k) => !lossy.test(k)).concat("ん", "っ", " ", "、");
+  for (let n = 0; n < 3000; n++) {
+    const text = Array.from({ length: 1 + Math.floor(random() * 12) }, () => units[Math.floor(random() * units.length)]).join("");
+    const pairs = kanaSegments(text);
+    assert.equal(pairs.map(([k]) => k).join(""), text, text);
+    assert.equal(romajiToKana(kanaToRomaji(text), "hiragana"), text, `${text} → ${kanaToRomaji(text)}`);
   }
 });
 

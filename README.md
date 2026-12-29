@@ -16,7 +16,7 @@ Two small, dependency-free browser tools for a keyboard gone wrong: fix text typ
 ## Features
 
 - **Layout Fix (`index.html`):** undoes text typed in the wrong keyboard layout, across fifteen layouts.
-- **Romaji → Kana (`romaji.html`):** converts typed Japanese romaji into hiragana or katakana.
+- **Romaji → Kana (`romaji.html`):** converts typed Japanese romaji into hiragana or katakana, and kana back into romaji.
 - **The mechanism on screen:** Layout Fix shows a live key map, each key carrying the character you typed (top-left) and the one you meant (bottom-right), with the keys your text used lit up; a key you mostly typed with Shift shows its Shift characters; Romaji → Kana shows a mora strip, each romaji chunk above the kana it became (small っ and ん included), and lights the kana in your result on a kana chart.
 - **Mixed text:** when only some words were typed in the wrong layout, keeps the ones that already look right, shows every decision, and lets you reverse each.
 - **Paste in one tap:** a Paste button under the input box reads the clipboard and converts it; the text stays in your browser.
@@ -85,6 +85,8 @@ Handles the standard Hepburn conventions: doubled consonants → small tsu, ん 
 
 The spellings Japanese keyboards accept work as well, checked against the table of [Mozc](https://github.com/google/mozc), Google's open-source input method: `si` し, `tu` つ, `hu` ふ, `zya` じゃ, `thi` てぃ, `wi` うぃ, and small kana with `x` or `l` in front (`xa` ぁ, `xtu` っ). A hyphen straight after kana becomes ー, so `tanaka-san` gives たなかーさん, as it does in an input method; anywhere else (`3-4`) it stays a hyphen.
 
+**Kana → Romaji.** The Direction switch reads hiragana and katakana back as Hepburn: `きって` → `kitte`, `げんいん` → `gen'in`, `ラーメン` → `raamen`. The result converts back to the same kana, with a few exceptions: `ぢ` and `づ` read `ji` and `zu` and come back as `じ` and `ず`; a `ー` in hiragana comes back as a vowel; and a doubled vowel in katakana comes back as `ー`. `こんにちは` and `こんばんは` are read with *wa* only when they stand alone. Kanji stay as they are, since reading them needs a dictionary.
+
 **Why no Mandarin pinyin?** Kana conversion works because romaji → kana is a direct, one-to-one mapping. Pinyin isn't: a single syllable maps to several unrelated Chinese characters (`ma` → 妈 / 麻 / 马 / 骂, depending on tone and meaning), so a real converter needs a dictionary and a candidate picker — a genuinely different kind of tool, not an extension of this one.
 
 ### Known limitations
@@ -144,7 +146,7 @@ manifest.webmanifest  install name, colours and icons
 script.js           Layout Fix wiring and the key map
 layouts.js          keyboard layout tables + conversion engine
 kana-data.js        romaji → kana lookup table (Hepburn and keyboard spellings)
-kana.js             romaji → kana conversion engine
+kana.js             romaji → kana and kana → romaji conversion engine
 fonts/              bundled font subsets (Latin, Cyrillic, Greek, Thai, Hebrew, Arabic, Devanagari, kana, kanji, Hangul), their licences, and subset.py to rebuild them
 icons/              keycap logo: favicon.svg plus PNG sizes
 tests/              engine tests (Node's built-in runner)

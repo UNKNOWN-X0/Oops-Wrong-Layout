@@ -7,8 +7,9 @@ import { test, expect } from "@playwright/test";
 
 const CEILING_MS = 200;
 
-async function keystrokeCost(page, { url, box, update, words, mixed = false }) {
+async function keystrokeCost(page, { url, box, update, words, mixed = false, direction, key = "a" }) {
   await page.goto(url);
+  if (direction) await page.check(`input[name="direction"][value="${direction}"]`);
   await page.evaluate(
     ({ box, update, words, mixed }) => {
       let text = "";
@@ -30,7 +31,7 @@ async function keystrokeCost(page, { url, box, update, words, mixed = false }) {
     },
     { box, update, words, mixed },
   );
-  for (let n = 0; n < 5; n++) await page.keyboard.type("a");
+  for (let n = 0; n < 5; n++) await page.keyboard.type(key);
   const costs = await page.evaluate(() => window.__cost.sort((a, b) => a - b));
   return costs[Math.floor(costs.length / 2)];
 }
@@ -54,5 +55,11 @@ test.describe("a keystroke in 100 KB of text", { tag: "@desktop-only" }, () => {
     // past 2,000 chips the strip sums up the rest in one chip
     await expect(page.locator("#mora li")).toHaveCount(2001);
     await expect(page.locator("#mora li.more")).toHaveText(/^\+[\d,]+ more$/);
+  });
+  test("Kana → Romaji with the mora strip", async ({ page }) => {
+    const words = ["こんにちは", "きって", "しんぶん", "ありがとう", "せんせい", "キュート"];
+    const ms = await keystrokeCost(page, { url: "/romaji.html", box: "romajiInput", update: "convert", direction: "romaji", key: "か", words });
+    expect(ms).toBeLessThan(CEILING_MS);
+    await expect(page.locator("#mora li")).toHaveCount(2001);
   });
 });

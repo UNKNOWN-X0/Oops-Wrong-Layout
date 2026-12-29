@@ -47,6 +47,7 @@ These hold for every feature, old or new.
 
 - `romajiSegments()` is the single source of a conversion: `romajiToKana()` joins its kana, and the mora strip draws its chips from it, so the two cannot disagree. Its romaji always joins back to the input (a seeded test checks both joins).
 - A spelling beyond Hepburn must match Mozc's `romanji-hiragana.tsv`; one that Mozc doesn't have is not added.
+- Kana → Romaji is `KANA_TABLE` reversed: `ROMAJI_OF` takes the first spelling listed for a kana, so the Hepburn spelling comes before the others in the table. Everything it converts must round-trip, except the cases the README lists.
 - Every `KANA_TABLE` entry carries `hira`, `kata` and the `vowel` it ends on (the long-vowel rule needs it).
 - Every spelling rule in the Romaji page notes has a test in `tests/engines.test.cjs`, and every `KANA_TABLE` entry is tested on its own automatically.
 - Spelling exceptions that no phonetic rule can derive (こんにちは, こんばんは) are whole-word overrides in `kana.js` (`WORD_EXCEPTIONS`), matched against each word of the input, and listed in the page notes and README.

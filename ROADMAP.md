@@ -12,8 +12,6 @@ Keep both tools small, instant and honest about how they work, and make the mech
 
 For v1.6.0:
 
-**Kana → Romaji: the reverse direction** (stated 2026-12-01, [#46](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/46)). A direction switch on the Romaji page, with a pure `kanaToRomaji` handling っ, ん, ー and the は exceptions. *Done when* こんにちは, キュート and きって give `konnichiwa`, `kyuuto`, `kitte`, and every test word round-trips.
-
 **Kana chart: the spellings each kana accepts** (stated 2026-12-01, [#48](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/48)). Select a chart cell to see every spelling that produces it, generated from the engine. *Done when* し lists `shi` and `si`, and っ lists the doubled consonant, `xtu` and `ltu`.
 
 ## Next
