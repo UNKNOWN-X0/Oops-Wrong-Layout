@@ -4,6 +4,8 @@ All notable changes to Oops/Wrong Layout are recorded here. The format follows [
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-29
+
 ### Added
 
 - A Paste button under each input box reads the clipboard in one tap and converts it; the text stays in your browser ([#50](https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/issues/50)).
@@ -90,7 +92,9 @@ The first release, as Layout Fix.
 - **Romaji → Kana** converts typed Japanese romaji into hiragana or katakana.
 - Static HTML, CSS and JavaScript, with no build step or package to install.
 
-[Unreleased]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.4.0...HEAD
+
+[1.4.0]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.3.0...v1.4.0
 
 [1.3.0]: https://github.com/UNKNOWN-X0/Oops-Wrong-Layout/compare/v1.2.0...v1.3.0
 
