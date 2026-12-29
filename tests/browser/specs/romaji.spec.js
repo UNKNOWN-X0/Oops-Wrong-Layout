@@ -16,6 +16,14 @@ test("konnichiwa is spelled with は wherever it stands as a word", { tag: "@des
   expect(await result(page, "kanaOutput")).toBe("こんにちは せんせい");
 });
 
+test("keyboard spellings convert, and the strip shows them as typed (#45)", { tag: "@desktop-only" }, async ({ page }) => {
+  await page.goto("/romaji.html");
+  await page.check('input[value="katakana"]');
+  await paste(page, "#romajiInput", "pa-thi- xtu 3-4");
+  expect(await result(page, "kanaOutput")).toBe("パーティー ッ 3-4");
+  expect(await strip(page)).toEqual(["pa>パ", "->ー", "thi>ティ", "->ー", "|xtu>ッ", "|>3", ">-", ">4"]);
+});
+
 test("the mora strip shows each chunk and always joins to the output", { tag: "@layout" }, async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/romaji.html");

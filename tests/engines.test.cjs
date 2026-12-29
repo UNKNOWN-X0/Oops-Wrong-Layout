@@ -297,7 +297,7 @@ test("rule: konnichiwa and konbanwa are spelled with は wherever they stand as 
   }
   assert.equal(romajiToKana("konnichiwa sensei", "hiragana"), "こんにちは せんせい");
   assert.equal(romajiToKana("konbanwa minna", "hiragana"), "こんばんは みんな");
-  assert.equal(romajiToKana("Konnichiwa, Tanaka-san!", "katakana"), "コンニチハ, タナカ-サン!");
+  assert.equal(romajiToKana("Konnichiwa, Tanaka-san!", "katakana"), "コンニチハ, タナカーサン!");
   assert.equal(romajiToKana("sensei\nkonbanwa", "hiragana"), "せんせい\nこんばんは");
   // only the whole word: a longer word that starts the same is spelled phonetically
   assert.equal(romajiToKana("konnichiwasan", "hiragana"), "こんにちわさん");
@@ -309,9 +309,42 @@ test("a sentence without exception words converts exactly as the Hepburn rules a
   assert.equal(romajiToKana("raamen to koohii", "katakana"), "ラーメン ト コーヒー");
 });
 
+test("rule: the spellings a Japanese keyboard accepts", () => {
+  for (const [romaji, hira] of [
+    ["tukue", "つくえ"],
+    ["syasin", "しゃしん"],
+    ["hutari", "ふたり"],
+    ["zisyo", "じしょ"],
+    ["tuduku", "つづく"],
+    ["xtu", "っ"],
+    ["kakko xtu", "かっこ っ"],
+    ["axtsuto", "あっと"],
+    ["fixa", "ふぃぁ"],
+  ]) {
+    assert.equal(romajiToKana(romaji, "hiragana"), hira, romaji);
+  }
+  assert.equal(romajiToKana("pa-thi-", "katakana"), "パーティー");
+  assert.equal(romajiToKana("webusaito", "katakana"), "ウェブサイト");
+});
+
+test("rule: tch is a small tsu before ch", () => {
+  assert.equal(romajiToKana("matcha", "hiragana"), "まっちゃ");
+  assert.equal(romajiToKana("kotchi", "katakana"), "コッチ");
+  assert.equal(romajiToKana("tc", "hiragana"), "tc");
+});
+
+test("rule: a hyphen straight after kana is ー, anywhere else a hyphen", () => {
+  assert.equal(romajiToKana("ra-men", "katakana"), "ラーメン");
+  assert.equal(romajiToKana("ra-men", "hiragana"), "らーめん");
+  assert.equal(romajiToKana("sutoroberi-", "katakana"), "ストロベリー");
+  assert.equal(romajiToKana("a--", "hiragana"), "あーー");
+  for (const same of ["-", "3-4", "- 5", "q-", "漢-"]) assert.equal(romajiToKana(same, "hiragana"), same);
+  assert.equal(romajiToKana("a - i", "hiragana"), "あ - い");
+});
+
 test("romaji is matched without regard to case; other characters pass through", () => {
   assert.equal(romajiToKana("KITTE", "hiragana"), "きって");
-  assert.equal(romajiToKana("Tokyo-eki, 3!", "hiragana"), "ときょ-えき, 3!");
+  assert.equal(romajiToKana("Tokyo-eki, 3!", "hiragana"), "ときょーえき, 3!");
 });
 
 test("Hebrew keeps letter case: Shift gives Latin capitals, as real Hebrew keyboards do", () => {

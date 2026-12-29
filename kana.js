@@ -1,13 +1,14 @@
 // kana.js
 // Converts romaji (Latin-letter Japanese input) into hiragana or katakana,
-// following standard Hepburn typing conventions:
-//   - doubled consonant -> small tsu (kitte -> きって)
+// following Hepburn and the spellings a Japanese keyboard (IME) accepts:
+//   - doubled consonant -> small tsu (kitte -> きって), also t before ch (matcha -> まっちゃ)
 //   - "n" before a consonant, or at the end of the word -> ん
 //   - "nn" -> ん + continue (konnichiwa -> こんにちは); a trailing "nn" is one ん,
 //     as IME typists end a word (honn -> ほん)
 //   - "n'" -> ん explicitly, the way to get ん before a vowel or y (gen'in -> げんいん)
 //   - repeated vowel: hiragana spells it out (kyuu -> きゅう),
 //     katakana contracts it to a long-vowel mark (kyuu -> キュー)
+//   - "-" straight after kana -> ー in both scripts (ra-men -> ラーメン)
 
 // A few extremely common words are spelled with は (historical particle
 // spelling) but typed and pronounced "wa". No phonetic rule derives them, so
@@ -34,7 +35,11 @@ function romajiSegments(input, kanaType) {
   // exceptions match per word.
   for (const [, word, other] of input.matchAll(/([a-zA-Z']+)|([^a-zA-Z']+)/g)) {
     if (other) {
-      for (const ch of other) segments.push([ch, ch]);
+      for (const ch of other) {
+        // after anything but converted kana (3-4, a - b) a hyphen is just a hyphen
+        const [source, kana] = segments.at(-1) ?? [];
+        segments.push([ch, ch === "-" && source !== kana ? "ー" : ch]);
+      }
       continue;
     }
     const exception = WORD_EXCEPTIONS[word.toLowerCase()];
@@ -64,8 +69,8 @@ function hepburn(word, kanaType) {
     const c0 = lower[0];
     const c1 = lower[1];
 
-    // sokuon: doubled consonant (not n) -> small tsu, consume one letter
-    if (c1 && c0 === c1 && c0 !== "n" && SOKUON_CONSONANTS.has(c0)) {
+    // sokuon: doubled consonant (not n), or Hepburn's tch -> small tsu, consume one letter
+    if ((c1 && c0 === c1 && c0 !== "n" && SOKUON_CONSONANTS.has(c0)) || lower.startsWith("tch")) {
       take(1, tsu);
       continue;
     }
@@ -87,8 +92,8 @@ function hepburn(word, kanaType) {
       // else fall through to normal table lookup (na, ni, nya, ...)
     }
 
-    // greedy longest-match against the mora table (3, then 2, then 1 letters)
-    const len = [3, 2, 1].find((l) => lower.length >= l && KANA_TABLE[lower.slice(0, l)]);
+    // greedy longest-match against the mora table (4 letters down to 1)
+    const len = [4, 3, 2, 1].find((l) => lower.length >= l && KANA_TABLE[lower.slice(0, l)]);
     if (len) {
       const entry = KANA_TABLE[lower.slice(0, len)];
       // bare-vowel repeat in katakana -> long-vowel mark instead of the vowel kana

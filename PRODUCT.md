@@ -16,7 +16,7 @@ Provide two small browser tools for converting text between keyboard layouts and
 
 ## Positioning
 
-Layout Fix remaps physical key positions between keyboard layouts, so conversion is mechanical, reversible where the layouts allow, and does not depend on a dictionary or language guess. Romaji → Kana uses explicit Hepburn mappings and spelling rules.
+Layout Fix remaps physical key positions between keyboard layouts, so conversion is mechanical, reversible where the layouts allow, and does not depend on a dictionary or language guess. Romaji → Kana uses explicit mappings and spelling rules: Hepburn, plus the spellings Japanese keyboards accept.
 
 ## Operating Context
 

@@ -1,6 +1,7 @@
 // kana-data.js
-// Hepburn romaji -> kana table. Keys are romaji mora (1-3 letters), matched
-// longest-first. Each entry carries the vowel it ends on, used by the
+// Romaji -> kana table: Hepburn, plus the spellings a Japanese keyboard (IME)
+// accepts, as in Mozc's romanji-hiragana.tsv. Keys are romaji mora (1-4 letters),
+// matched longest-first. Each entry carries the vowel it ends on, used by the
 // katakana long-vowel rule (kyuu -> キュー) in kana.js.
 
 const KANA_TABLE = {
@@ -148,6 +149,54 @@ const KANA_TABLE = {
   she: { hira: "しぇ", kata: "シェ", vowel: "e" },
   je: { hira: "じぇ", kata: "ジェ", vowel: "e" },
   che: { hira: "ちぇ", kata: "チェ", vowel: "e" },
+  wi: { hira: "うぃ", kata: "ウィ", vowel: "i" },
+  we: { hira: "うぇ", kata: "ウェ", vowel: "e" },
+  ye: { hira: "いぇ", kata: "イェ", vowel: "e" },
+  thi: { hira: "てぃ", kata: "ティ", vowel: "i" },
+  dhi: { hira: "でぃ", kata: "ディ", vowel: "i" },
+  dhu: { hira: "でゅ", kata: "デュ", vowel: "u" },
+  twu: { hira: "とぅ", kata: "トゥ", vowel: "u" },
+  dwu: { hira: "どぅ", kata: "ドゥ", vowel: "u" },
+  tsa: { hira: "つぁ", kata: "ツァ", vowel: "a" },
+  tsi: { hira: "つぃ", kata: "ツィ", vowel: "i" },
+  tse: { hira: "つぇ", kata: "ツェ", vowel: "e" },
+  tso: { hira: "つぉ", kata: "ツォ", vowel: "o" },
+  fyu: { hira: "ふゅ", kata: "フュ", vowel: "u" },
+
+  // other spellings a Japanese keyboard (IME) accepts for the same kana
+  jya: { hira: "じゃ", kata: "ジャ", vowel: "a" },
+  jyu: { hira: "じゅ", kata: "ジュ", vowel: "u" },
+  jyo: { hira: "じょ", kata: "ジョ", vowel: "o" },
+  cya: { hira: "ちゃ", kata: "チャ", vowel: "a" },
+  cyu: { hira: "ちゅ", kata: "チュ", vowel: "u" },
+  cyo: { hira: "ちょ", kata: "チョ", vowel: "o" },
+  dya: { hira: "ぢゃ", kata: "ヂャ", vowel: "a" },
+  dyu: { hira: "ぢゅ", kata: "ヂュ", vowel: "u" },
+  dyo: { hira: "ぢょ", kata: "ヂョ", vowel: "o" },
+
+  // small kana on their own: x or l before the kana they shrink
+  xa: { hira: "ぁ", kata: "ァ", vowel: "a" },
+  la: { hira: "ぁ", kata: "ァ", vowel: "a" },
+  xi: { hira: "ぃ", kata: "ィ", vowel: "i" },
+  li: { hira: "ぃ", kata: "ィ", vowel: "i" },
+  xu: { hira: "ぅ", kata: "ゥ", vowel: "u" },
+  lu: { hira: "ぅ", kata: "ゥ", vowel: "u" },
+  xe: { hira: "ぇ", kata: "ェ", vowel: "e" },
+  le: { hira: "ぇ", kata: "ェ", vowel: "e" },
+  xo: { hira: "ぉ", kata: "ォ", vowel: "o" },
+  lo: { hira: "ぉ", kata: "ォ", vowel: "o" },
+  xya: { hira: "ゃ", kata: "ャ", vowel: "a" },
+  lya: { hira: "ゃ", kata: "ャ", vowel: "a" },
+  xyu: { hira: "ゅ", kata: "ュ", vowel: "u" },
+  lyu: { hira: "ゅ", kata: "ュ", vowel: "u" },
+  xyo: { hira: "ょ", kata: "ョ", vowel: "o" },
+  lyo: { hira: "ょ", kata: "ョ", vowel: "o" },
+  xwa: { hira: "ゎ", kata: "ヮ", vowel: "a" },
+  lwa: { hira: "ゎ", kata: "ヮ", vowel: "a" },
+  xtu: { hira: "っ", kata: "ッ", vowel: "u" },
+  xtsu: { hira: "っ", kata: "ッ", vowel: "u" },
+  ltu: { hira: "っ", kata: "ッ", vowel: "u" },
+  ltsu: { hira: "っ", kata: "ッ", vowel: "u" },
 };
 
 // Consonant letters that can double up before another mora to trigger the
